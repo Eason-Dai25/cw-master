@@ -21,15 +21,15 @@ Before downloading, follow [GitHub Releases latest](https://github.com/Eason-Dai
 
 - Version: `v3.7.2`
 - Package: https://github.com/Eason-Dai25/cw-master/releases/download/v3.7.2/cw-master-v3.7.2.zip
-- ZIP SHA-256: `66ee39c8c1781061bc71f482906ce47b3f1c22633efa5fbf2f3613d72ccf71c9`
-- Source: https://github.com/Eason-Dai25/cw-master/tree/3ef65f5a11420e2dbbc2cd5479f23b8fe62d6259/cw-master
+- ZIP SHA-256: `755e5ce7ba3e8e2dc9fd6f23e26b9b008d4b97c12706e7d89aa6f078c0609c08`
+- Source: https://github.com/Eason-Dai25/cw-master/tree/0b36b710a7f32309e9bdfe900e280e5bfa9c43ca/cw-master
 
 Stage outside all scanned skill directories on the target volume. Download into a fresh temporary directory over HTTPS. Verify the ZIP's SHA-256 **before** extracting. Stop on a mismatch. Extract only the single `cw-master/` tree. Reject absolute paths, traversal, duplicate paths, links and special files. Apply the same checks to any older ZIP used for comparison.
 
 If the release download is unavailable or the host requires a native installer, use the pinned source above. For example, with the bundled Codex skill installer, run this from its scripts directory, substituting a new empty staging directory for STAGING.
 
 ```sh
-python install-skill-from-github.py --repo Eason-Dai25/cw-master --ref 3ef65f5a11420e2dbbc2cd5479f23b8fe62d6259 --path cw-master --dest STAGING
+python install-skill-from-github.py --repo Eason-Dai25/cw-master --ref 0b36b710a7f32309e9bdfe900e280e5bfa9c43ca --path cw-master --dest STAGING
 ```
 
 Alternatively, fetch that exact commit using Git, confirm its full commit ID and export just its `cw-master/` subtree. Do not substitute a moving branch or compare a GitHub source archive against the release ZIP hash. No downloaded code, dependency installation, credentials or coursework files are needed to install this skill.
