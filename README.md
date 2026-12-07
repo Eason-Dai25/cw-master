@@ -48,8 +48,8 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 | --- | --- |
 | [拆解题目](cw-master/references/review.md) | 按题号列出要回答的问题、分值、需要的证据和必交文件。 |
 | [核对课件](cw-master/references/course-materials.md) | 只看本学期讲义。Q2 哪些方法是老师指定的，哪些只是课堂示例？ |
-| [安排修改顺序](cw-master/references/priorities.md) | 只剩 30 分钟，还能写 80 个英文单词。先改哪里？哪些可以保留？ |
 | [撰写 CW](cw-master/references/writing.md) | 根据题目、评分表和所附材料，从零写出完整初稿。按要求组织各节，标出需要我补充的资料。 |
+| [安排修改顺序](cw-master/references/priorities.md) | 只剩 30 分钟，还能写 80 个英文单词。先改哪里？哪些可以保留？ |
 | [修改报告](cw-master/references/writing.md) | 在副本里精简第 3 节。保留英文语气、关键数字、引用和结论成立的条件。 |
 | [测试程序](cw-master/references/project-tests.md) | 先检查运行风险，再在隔离副本中测试边界输入。逐项核对结果和报告截图。 |
 | [独立复评](cw-master/references/independent-review.md) | 按同一份评分表重新评阅修改稿，再对照原稿，指出已解决的问题和退步的地方。 |
