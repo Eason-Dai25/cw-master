@@ -6,24 +6,32 @@
 
 CW Master helps you review coursework against a rubric, revise a draft, and check that your code, screenshots, results and submission files agree.
 
-[**Download v3.7**](https://github.com/Eason-Dai25/cw-master/releases/download/v3.7/cw-master-v3.7.zip)　·　[Compare two drafts](examples/canteen/README.md#english)　·　[Read the skill](cw-master/SKILL.md)
+[Read the brief](cw-master/references/review.md) · [Match lectures](cw-master/references/course-materials.md) · [Revise a draft](cw-master/references/writing.md) · [Test code](cw-master/references/project-tests.md) · [Review independently](cw-master/references/independent-review.md) · [Check files](cw-master/references/submission-check.md)
 
-## Install with your agent
+## Install or upgrade
 
-Copy the entire block into Codex, Claude Code, OpenCode or another agent that supports skills.
+Copy one block into Codex, Claude Code or OpenCode. Your agent needs internet access and permission to write to its personal skills directory.
+
+**First installation**
 
 ```text
-Install CW Master for the current agent. Fetch and follow the instructions below, then verify the installation.
+Install CW Master for the current agent using this guide. Verify the installation and report its version and location.
 https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 ```
 
-Your agent needs network access and permission to write to its personal skills directory. The [installation guide](INSTALL.md) skips identical copies and protects local changes.
+**Upgrade an existing copy**
 
-## Manual installation and first use
+```text
+Follow this guide to upgrade my existing CW Master to the latest stable release. Back up the old version first, preserve local edits and verify the result.
+https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
+```
 
-1. Download the ZIP above and extract it. Find the `cw-master` folder that directly contains `SKILL.md`.
+<details>
+<summary>Manual installation and skill locations</summary>
+
+1. [Download v3.7](https://github.com/Eason-Dai25/cw-master/releases/download/v3.7/cw-master-v3.7.zip) and extract the ZIP. Find the `cw-master` folder that directly contains `SKILL.md`.
 2. Copy that folder into your skills directory. If you already have a copy, back it up outside the skills directory first.
-3. Open a new chat and attach the brief and draft. The prompt below uses Codex. In Claude Code use `/cw-master`. In OpenCode ask the agent to load `cw-master`.
+3. Check the path below and start a new chat. Reload or restart the agent if the skill is missing.
 
 | Agent | Default location |
 | --- | --- |
@@ -33,30 +41,26 @@ Your agent needs network access and permission to write to its personal skills d
 
 Here `~` means your home directory, or `%USERPROFILE%` on Windows.
 
-> Use $cw-master to review my draft against the rubric. Reply in English. Rank the three most important gaps, cite the relevant pages or lines, and tell me what evidence is missing. Do not edit files or run code.
+[Installation guide and checksum](INSTALL.md)
 
-If there is no rubric, start with the assignment brief and the instructor’s latest clarifications. Leave unverified criteria unscored.
+</details>
 
-## v3.7 · Can I submit tonight?
+## Quick start
 
-| Try asking | What the review covers |
+Start a new chat with **the brief and your draft**. Include the rubric and any instructor clarifications you have. In Claude Code use `/cw-master`. In OpenCode ask the agent to load `cw-master`. Try this first in Codex.
+
+```text
+Use $cw-master to check whether this assignment is ready to submit. Reply in English. Prioritize fixes, cite pages or line numbers and flag unverified evidence. Do not edit files or run code.
+```
+
+| Goal | Try asking |
 | --- | --- |
-| Check Q2 using only the attached slides from this term. | [Locate the source page](cw-master/references/course-materials.md), check the formula and distinguish examples from requirements. |
-| Follow the layout of my earlier report. | [Reuse formatting choices](cw-master/references/writing.md) while leaving out old identifiers, data and conclusions. |
-| What should I fix before tonight’s deadline? | [Give the submission decision first](cw-master/references/review.md), detail the top 1–3 fixes and flag every other blocker. |
-| Did my changes resolve the earlier issues? | [Track issues across drafts](cw-master/references/revision.md), including moved passages, fixes, regressions and new gaps. |
-
-Small tasks use only the material they need. Where tools and permissions allow, independent checks can run in parallel before a single editor reconciles the results.
-
-## Prompts for common tasks
-
-| Goal | Example |
-| --- | --- |
-| Understand the brief | Use $cw-master to list the required files, marking criteria and evidence for each criterion. |
-| Revise a report | Use $cw-master to shorten section 3 in a copy. Preserve the numbers, citations and qualifications, then check each one. |
-| Test a program | Use $cw-master to inspect side effects, then run normal and boundary cases in an isolated copy. Show expected and actual results and locate each failure. |
-| Check screenshots | Use $cw-master to compare the screenshots with the final source line by line. Flag illegible lines without reconstructing them from the source. |
-| Check a submission | Use $cw-master to verify filenames, formats, archive contents and report versions. Distinguish new tests from prior evidence. Do not upload anything. |
+| Start from the brief | List the tasks, marking criteria and required files for each question. |
+| Check the method | Use only the attached slides from this term. Which methods are required for Q2 and which are examples? |
+| Revise a report | Shorten section 3 in a copy. Follow my sample layout and preserve the figures, citations and qualifications. |
+| Test and verify | Check for side effects first. Run boundary cases on an isolated copy and compare the results with the screenshots. |
+| Review the changes | Reassess the revision independently against the rubric. Identify fixes, new gaps and regressions. |
+| Check the submission | Verify filenames, versions and attachments against the brief. Separate fresh checks from prior evidence. Do not upload anything. |
 
 ## Worked example · How did the cheaper plan go over budget?
 
@@ -75,15 +79,30 @@ CW Master traced the difference to a day the program skipped because B got the f
 
 The brief, data and rubric are fictional. Scores apply only to this exercise.
 
-## What the checks cover
+## Frequently asked questions
+
+**Can I ask in Chinese and keep my report in English?** Yes. CW Master defaults to a brief reply in Chinese and preserves the draft’s language and tone. You can specify a different reply language.
+
+**Do I need to pay or install Python?** The package is available for direct download. Your agent or model provider may charge for use. Text review works without Python. Some tools require extra software.
+
+**What if I have no rubric?** Start with the brief and instructor clarifications. CW Master can prioritize gaps without inventing marking weights.
+
+**Will it overwrite my draft or submit my work?** Review requests are read-only. For edits, ask for a separate copy. External submission requires explicit permission.
+
+**Will an upgrade replace local edits?** The upgrade guide skips identical copies. It preserves your files and reports local changes or conflicting versions.
+
+## Course rules and limitations
+
+Scores are estimates. Follow course rules on citations, personal contributions, collaboration and disclosure. Check restrictions on sharing materials and review the final files before submission.
+
+<details>
+<summary>Developer notes · Coverage, dependencies and 158 tool tests</summary>
 
 - [Project tests](cw-master/references/project-tests.md) generate a driver for a single Python command-line script. Multi-file projects need a project-specific driver. Generation, preview and execution are separate steps.
 - [Screenshot checks](cw-master/references/code-shot.md) compare an independent transcription with the source. Matching lines establish visual agreement. To verify execution, check inputs and logs too.
 - [Selective rechecks](cw-master/references/incremental.md) identify affected checks. Reuse a prior result only when its evidence is available and its requirements and dependencies still hold.
 
-Review side effects before running code. A temporary directory cannot block network access or writes elsewhere. Follow your course rules for authorship and disclosure.
-
-## Run the tool tests
+Review side effects first. A temporary directory cannot block network access or writes elsewhere.
 
 For text review, you can skip this step. To test the tools, download the [repository source](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.7.zip). Run the commands below from the extracted repository root, preferably in a virtual environment with Python 3.10 or later.
 
@@ -95,3 +114,7 @@ python -B cw-master/evals/run_tests.py
 To compare actual videos, install FFmpeg separately and supply the absolute path to its executable.
 
 The badge reports [158 automated tool tests](cw-master/references/benchmark.md) that passed before the v3.7 release. It makes no prediction about grades.
+
+</details>
+
+[Changelog](CHANGELOG.md) · [Latest release](https://github.com/Eason-Dai25/cw-master/releases/latest) · [Skill instructions](cw-master/SKILL.md)

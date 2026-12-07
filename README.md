@@ -6,24 +6,32 @@
 
 CW Master 是一款课程作业助手。把题目、评分表和草稿放在一起，让它找出缺少证据的结论、复查修改后的程序，并核对报告、截图和提交文件是否一致。
 
-[**下载 v3.7 安装包**](https://github.com/Eason-Dai25/cw-master/releases/download/v3.7/cw-master-v3.7.zip)　·　[查看作业前后对比](examples/canteen/README.md)　·　[阅读技能入口](cw-master/SKILL.md)
+[拆解题目](cw-master/references/review.md) · [匹配课件](cw-master/references/course-materials.md) · [修改报告](cw-master/references/writing.md) · [测试程序](cw-master/references/project-tests.md) · [独立复评](cw-master/references/independent-review.md) · [核对提交包](cw-master/references/submission-check.md)
 
-## 让 Agent 自动安装
+## 安装与升级
 
-复制下面整段，发给 Codex、Claude Code、OpenCode 或其他支持技能的 Agent。
+复制其中一段发给 Codex、Claude Code 或 OpenCode。Agent 需要能联网并写入个人技能目录。
+
+**首次安装**
 
 ```text
-请按这个链接里的说明为当前 Agent 安装 CW Master，安装后验证并告诉我结果。
+请按下面的说明为当前 Agent 安装 CW Master，验证后告诉我版本和安装位置。
 https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 ```
 
-Agent 需要能联网并写入个人技能目录。已安装相同版本时会跳过，遇到本地改动会保留原文件。[查看安装说明](INSTALL.md)
+**升级已有版本**
 
-## 手动安装与首次使用
+```text
+请按下面的说明检查已安装的 CW Master，备份旧版后升级到最新正式版。保留本地修改，完成后验证并报告结果。
+https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
+```
 
-1. 下载上方安装包并解压。找到直接包含 `SKILL.md` 的 `cw-master` 文件夹。
+<details>
+<summary>手动安装与目录位置</summary>
+
+1. [下载 v3.7 安装包](https://github.com/Eason-Dai25/cw-master/releases/download/v3.7/cw-master-v3.7.zip)并解压。找到直接包含 `SKILL.md` 的 `cw-master` 文件夹。
 2. 把整个文件夹复制到当前 Agent 的技能目录。若已有旧版，先把旧文件夹移到技能目录之外备份，避免两版文件混在一起。
-3. 新开对话，附上题目和草稿。下方示例使用 Codex，Claude Code 可用 `/cw-master`，OpenCode 可直接要求加载 `cw-master`。
+3. 确认下表中的路径，再新开对话。若找不到技能，重新加载或重启 Agent。
 
 | Agent | 默认安装位置 |
 | --- | --- |
@@ -33,30 +41,26 @@ Agent 需要能联网并写入个人技能目录。已安装相同版本时会�
 
 表中的 `~` 表示用户主目录，Windows 上对应 `%USERPROFILE%`。
 
-> 用 $cw-master 对照评分表只读检查这份作业。先列出最可能影响得分的三处问题，给出页码或代码行号，指出缺少的证据。不要修改文件或运行程序。
+[查看安装说明和校验值](INSTALL.md)
 
-没有评分表时，可以先提供题面和教师的最新要求。没有依据的分项应标为待核。
+</details>
 
-## v3.7 · 今晚能交吗？
+## 快速上手
 
-| 你可以这样问 | 这次检查会做什么 |
+新开对话，附上**作业题目和草稿**，有评分表或老师的补充要求就一起附上。Claude Code 用 `/cw-master`，OpenCode 可直接要求加载 `cw-master`。在 Codex 里可以这样开始。
+
+```text
+用 $cw-master 检查这份作业能不能交。先说最该改的地方，标出页码或代码行号，并告诉我哪些证据还没核实。只读，不改文件，不运行程序。
+```
+
+| 接下来想做什么 | 可以直接发给 Agent |
 | --- | --- |
-| 只看所附的本学期讲义，核对 Q2 用的方法 | [定位课件](cw-master/references/course-materials.md)，回查原页及公式，区分指定方法和课堂示范。 |
-| 参考我指定的往期报告格式整理这份草稿 | [沿用格式习惯](cw-master/references/writing.md)，不带入旧稿的身份、数据或结论。 |
-| 今晚要交，先说最该改什么 | [先报提交判断](cw-master/references/review.md)，详列最重要的 1–3 项，同时保留其他阻断项。 |
-| 改完了，旧问题解决了吗？ | [追踪同一问题](cw-master/references/revision.md)，区分移位、解决、回归和新增。 |
-
-简单任务只读必要材料。复杂任务可以并行核查互不依赖的部分，再统一复核。是否能并行取决于当前工具与授权。
-
-## 按任务选择用法
-
-| 我想做什么 | 可以直接发送的提示 |
-| --- | --- |
-| 理清要求 | 用 $cw-master 把题目拆成应交文件、评分项和每项所需的证据。 |
-| 修改报告 | 用 $cw-master 在副本里精简第 3 节，保留所有数字、引用和限制条件，改完逐项复查。 |
-| 验证程序 | 用 $cw-master 先检查副作用，再在隔离副本中运行正常输入和边界测试。列出预期值、实际值和失败位置。 |
-| 核对截图 | 用 $cw-master 逐行核对报告截图和最终源码。标出看不清的行，不要用源码补齐截图。 |
-| 检查提交包 | 用 $cw-master 按题面核对文件名、格式、压缩包内容和报告版本。区分本轮实测与沿用结果，不要上传。 |
+| 理清要求 | 列出每道题要做什么、怎么评分、要交哪些文件。 |
+| 对照课堂方法 | 只用附上的本学期讲义核对 Q2，区分老师指定的方法和课堂示范。 |
+| 修改报告 | 在副本里精简第 3 节，沿用我指定的样稿格式，保留数字、引用和限定条件。 |
+| 测试与查证 | 先检查代码副作用，再在隔离副本里测试边界输入。对照报告截图标出差异。 |
+| 改完再评 | 按原表独立复评，告诉我哪些问题已解决，有没有新增问题或退步。 |
+| 核对提交包 | 按题面逐件检查文件名、版本和附件，区分本轮实测与沿用结果。不要上传。 |
 
 ## 作业实测 · 月费更低，为什么反而超预算？
 
@@ -75,15 +79,30 @@ CW Master 复算时发现，B 有一天预测得分毫不差，程序却跳过�
 
 题目、数据和评分表均为演示设计。分数只适用于这份样例，不代表实际课程成绩。
 
-## 验证范围
+## 常见问题
+
+**可以用中文提问，保留英文正文吗？** 可以。默认用中文简答，正文保留原语言和语气，也可以指定回复语言。
+
+**需要付费或安装 Python 吗？** 安装包可以直接下载，使用的 Agent 或模型可能收费。纯文字审阅不需要 Python，运行辅助脚本时再按需准备环境。
+
+**没有评分表也能用吗？** 可以。先按题面和教师澄清查缺口。缺少评分依据时，优先给修改建议，不凭空分配分值。
+
+**会覆盖原稿或自动提交吗？** 只要求检查时保持只读。需要改稿时可指定在副本上修改。外部提交须经你明确授权。
+
+**升级会丢掉本地修改吗？** 按上面的升级指令操作。文件完全一致时跳过，检测到自定义修改或版本冲突时保留原件并说明原因。
+
+## 使用边界与学术规范
+
+估分仅供参考。引用、个人贡献、协作和披露以课程规定为准。分享材料前请先确认课程允许，提交前自行核对最终文件。
+
+<details>
+<summary>开发者说明 · 验证范围、依赖和 158 项工具测试</summary>
 
 - [项目测试](cw-master/references/project-tests.md)可以为单文件 Python 命令行程序生成测试脚本。多文件 Java 等工程需要按实际入口适配。生成脚本、预览和执行是三个步骤。
 - [截图比对](cw-master/references/code-shot.md)需要先独立读图或转录。截图相符只能说明可见内容一致，运行结果还需要输入和日志支持。
 - [增量验收](cw-master/references/incremental.md)会追踪受影响的检查项。只有旧证据可查、要求和依赖未变时，才可沿用先前结果。
 
-运行代码前检查副作用。临时目录无法阻止程序访问网络或写入外部文件。作业内容、个人贡献和披露请按课程要求如实核实。
-
-## 运行工具回归测试
+运行前检查副作用。临时目录无法阻止程序访问网络或写入外部文件。
 
 只做文字审阅时无需先跑测试。要验证全部辅助工具，请下载[仓库源码](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.7.zip)，在解压后的仓库根目录使用 Python 3.10 或更高版本。建议使用独立虚拟环境。
 
@@ -95,3 +114,7 @@ python -B cw-master/evals/run_tests.py
 如需实际比对视频，请另行安装 FFmpeg 并指定本机可执行文件的绝对路径。
 
 “158 项通过”指 v3.7 发布前的[自动化工具测试](cw-master/references/benchmark.md)，不代表作业分数。
+
+</details>
+
+[更新记录](CHANGELOG.md) · [最新正式版](https://github.com/Eason-Dai25/cw-master/releases/latest) · [技能入口](cw-master/SKILL.md)
