@@ -2,6 +2,14 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## [v4.0](https://github.com/Eason-Dai25/cw-master/releases/tag/v4.0) · 2026-12-08
+
+- 混合附件先核角色和版本，再逐项对照评分要求与证据。复评会标出原先已达标、改稿后却失去支撑的内容。
+- 只改指定范围。经允许可参考本人样稿的文风。交付前检查占位符、断引用、Word 批注和修订痕迹。
+- 修复强制复查误用旧证据、篇幅不足时润色挤掉必要删减，以及不可行任务抬高前置项优先级的问题。正式汇总改用 `readiness.py --fresh`，分数对照仍用 `--bound`。
+
+The workflow now sorts mixed inputs, tracks evidence by criterion and flags lost support after edits. It keeps small edits local, uses writing samples with permission and checks final documents for unresolved fields, comments and references. Mandatory rechecks require current evidence. Revision planning protects required changes and considers the cost of prerequisites.
+
 ## [v3.9.1](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.9.1) · 2026-12-08
 
 新稿和整稿修订默认不沿用旧 AI 使用声明与个人贡献声明。明确指定后才保留相应原文。局部修改、只读检查和纯转换不清空其他内容。终审仍核对适用的必填项。

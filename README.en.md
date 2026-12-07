@@ -1,6 +1,6 @@
 ![CW Master](assets/header.svg)
 
-[![v3.9.1](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.9.1) [![193 tests passed](assets/tests.svg)](cw-master/references/benchmark.md)
+[![v4.0](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v4.0) [![236 tests passed](assets/tests.svg)](cw-master/references/benchmark.md)
 
 [简体中文](README.md) · **English** · [Manual installation](#manual-installation) · [Quick start](#quick-start) · [Advanced prompts](#advanced-prompts) · [Changelog](CHANGELOG.md)
 
@@ -20,7 +20,7 @@ An identical installation is left untouched. If the agent finds local edits or m
 
 ### Manual installation
 
-1. [Download v3.9.1](https://github.com/Eason-Dai25/cw-master/releases/download/v3.9.1/cw-master-v3.9.1.zip) and unzip it. Find the `cw-master` folder that directly contains `SKILL.md`.
+1. [Download v4.0](https://github.com/Eason-Dai25/cw-master/releases/download/v4.0/cw-master-v4.0.zip) and unzip it. Find the `cw-master` folder that directly contains `SKILL.md`.
 2. Put that folder in your personal skills directory. When upgrading, back up the old copy outside the skills directory first. Preserve local edits and keep the two versions separate.
 3. Check the path below and start a new chat. Reload or restart the agent if the skill is missing.
 
@@ -42,11 +42,13 @@ Use $cw-master to complete this assignment.
 
 Include any rubric, lecture notes, data, template, draft or instructor feedback you have. In Claude Code, replace `$cw-master` with `/cw-master`. In OpenCode, say “Load cw-master and complete this assignment.”
 
-- **Starting from scratch?** CW Master breaks down the brief, matches relevant course materials and drafts the work in the required language and format.
-- **Already have a draft?** It checks the rubric and feedback, then revises a copy in priority order and preserves the original.
-- **Getting ready to submit?** It reviews changes, checks the report against code, screenshots and other files, and prepares the deliverables in the requested format.
+- **Starting from scratch?** CW Master [sorts the brief, notes and templates](cw-master/references/materials.md) and drafts in the required format. It checks conflicting versions before choosing a draft.
+- **Already have a draft?** It [matches evidence to each criterion](cw-master/references/coverage.md), revises a copy in priority order and checks whether supporting evidence was lost.
+- **Getting ready to submit?** It compares the report with code and screenshots, checks the submission files and [flags placeholders, broken references and comments](cw-master/references/preflight.md).
 
 If data or personal experience is missing, it completes the parts it can and tells you what to supply. Running code requires authorization. A submission rehearsal never uploads files. [See the full workflow](cw-master/references/workflow.md)
+
+A one-sentence edit stays local. To match your writing style, attach a sample of your own work and ask the agent to use it as a style reference.
 
 For a read-only review, say “**Check whether this assignment is ready to submit. Do not edit files or run code.**”
 
@@ -117,7 +119,7 @@ Excluded items remain unassessed and incur no deduction. Scores cover only the c
 
 [![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
 
-The v3.9.1 package passed [193 automated tool tests](cw-master/references/benchmark.md). To repeat them, download the [repository source](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.9.1.zip). Run these commands from its root with Python 3.10 or later, preferably in a virtual environment.
+The v4.0 package passed [236 automated tool tests](cw-master/references/benchmark.md). To repeat them, download the [repository source](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v4.0.zip). Run these commands from its root with Python 3.10 or later, preferably in a virtual environment.
 
 ```sh
 python -m pip install python-docx pypdf openpyxl Pillow
@@ -125,7 +127,7 @@ python -B cw-master/evals/run_tests.py
 python -B examples/canteen/check.py
 ```
 
-- [Version checks](cw-master/references/readiness.md) and [selective rechecks](cw-master/references/incremental.md) flag stale evidence. Matching filenames alone cannot establish that earlier tests still apply.
+- [Version checks](cw-master/references/readiness.md) and [selective rechecks](cw-master/references/incremental.md) flag stale evidence. Use `readiness.py --fresh` for final checks. Mandatory rechecks need evidence from the current review even when files are unchanged.
 - [Project tests](cw-master/references/project-tests.md) can generate a test driver for a single Python command-line program. Adapt the driver for multi-file projects. Check for side effects first. A temporary directory cannot prevent network access or writes elsewhere.
 - [Screenshot comparisons](cw-master/references/code-shot.md) require reading or transcribing the image first. Check inputs and logs to verify execution. For video comparisons, install FFmpeg and provide the absolute path to its executable.
 

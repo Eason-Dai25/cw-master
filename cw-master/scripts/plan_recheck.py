@@ -3,11 +3,13 @@ import argparse
 from graphlib import TopologicalSorter
 import hashlib
 import json
+import secrets
 import sys
 
 sys.dont_write_bytecode = True
 from check_files import checked_path, collect, unique_object, verify_location
 from check_release import mapping, paths, require
+from readiness import scan_batch
 
 
 def digest(obj):
@@ -27,7 +29,8 @@ def validate(plan):
     graph, tracked = {}, set()
     for label, item in checks.items():
         mapping(item, ("files", "needs", "test", "always"))
-        require(text(label) and text(item.get("test")), "Name each check and its test")
+        require(text(label) and label == label.strip() and text(item.get("test")),
+                "Name each check and its test")
         require(type(item.get("always", False)) is bool, "Invalid always flag")
         tracked.update(paths(item.get("files")))
         deps = item.get("needs", [])
@@ -89,12 +92,16 @@ def schedule(files, plan, prior=None, results=None, full=False):
             common.append("removed_checks")
 
     rerun, reuse, versions = {}, {}, {}
+    nonce = secrets.token_hex(16)
     context = [plan[k] for k in ("task", "rules", "environment")]
     for k in order:
         item = checks[k]
         if not incomplete:
             versions[k] = digest([context, k, item, {f: files[f] for f in item["files"]},
                                   {d: versions[d] for d in item.get("needs", [])}])
+            if item.get("always"):
+                # Older version-only clients must also invalidate this entire chain.
+                versions[k] = digest([versions[k], nonce])
         why = list(common)
         if item.get("always"):
             why.append("always")
@@ -110,7 +117,10 @@ def schedule(files, plan, prior=None, results=None, full=False):
             rerun[k] = why
         else:
             reuse[k] = previous[k]["proof"]
+    required = list(rerun)
+    gate = dict(batch=scan_batch(nonce, versions, required), versions=versions.copy(), rerun=required)
     return dict(status="review" if rerun else "candidates_only", version=version, versions=versions,
+                gate=gate,
                 changes=changes, missing=missing, unmapped=extra, empty=empty,
                 removed_checks=sorted(old.keys()-checks.keys()), rerun=rerun, reuse_candidates=reuse)
 

@@ -1,6 +1,7 @@
 """Aggregate an already reviewed checklist. Reads UTF-8 JSON from stdin only."""
 import argparse
 from collections import Counter
+import hashlib
 import json
 import re
 import sys
@@ -23,9 +24,29 @@ def fingerprint(value):
     return value.lower()
 
 
-def summarize(data, *, bound=False):
+def scan_batch(nonce, versions, rerun):
+    """Bind the scan ID to its exact recheck list. Detect mix-ups, not forgery."""
+    raw = json.dumps([nonce, versions, rerun], sort_keys=True, separators=(",", ":"))
+    return nonce + hashlib.sha256(raw.encode()).hexdigest()[:32]
+
+
+def unpack_gate(gate):
+    if not isinstance(gate, dict) or set(gate) != {"batch", "versions", "rerun"}:
+        raise ValueError("supply the unmodified scan gate")
+    batch = fingerprint(gate["batch"])
+    versions, rerun = gate["versions"], gate["rerun"]
+    if (not isinstance(versions, dict) or not all(map(label, versions))
+            or not isinstance(rerun, list) or not all(map(label, rerun))
+            or len(rerun) != len(set(rerun)) or (versions and set(rerun) - versions.keys())):
+        raise ValueError("invalid gate versions or rerun list")
+    if batch != scan_batch(batch[:32], versions, rerun):
+        raise ValueError("scan gate has changed")
+    return batch, {k: fingerprint(v) for k, v in versions.items()}, set(rerun)
+
+
+def summarize(data, *, bound=False, fresh=False):
     fields = {"complete", "required", "checks"}
-    if not isinstance(data, dict) or set(data) not in (fields, fields | {"versions"}):
+    if not isinstance(data, dict) or set(data) - {"versions", "gate"} != fields:
         raise ValueError("supply complete, required, checks")
     complete, required, checks = data["complete"], data["required"], data["checks"]
     if type(complete) is not bool or not isinstance(required, list) or not isinstance(checks, dict):
@@ -36,7 +57,15 @@ def summarize(data, *, bound=False):
     if not isinstance(versions, dict) or versions.keys() - set(required):
         raise ValueError("supply current versions by requirement ID")
     versions = {k: fingerprint(v) for k, v in versions.items()}
-    bound = bound or "versions" in data or any(
+    fresh = fresh or "gate" in data or any(
+        isinstance(row, dict) and "batch" in row for row in checks.values())
+    batch, rerun = None, set()
+    if "gate" in data:
+        batch, current, rerun = unpack_gate(data["gate"])
+        if any(current.get(k) != v for k, v in versions.items()):
+            raise ValueError("versions disagree with the scan gate")
+        versions = current
+    bound = fresh or bound or "versions" in data or any(
         isinstance(row, dict) and "version" in row for row in checks.values())
     status, depth = Counter(), Counter()
     fix, pending, issues = {}, {}, {}
@@ -48,7 +77,7 @@ def summarize(data, *, bound=False):
             continue
         row = checks[item]
         keys = {"state", "depth", "basis"}
-        if not isinstance(row, dict) or set(row) - {"version"} not in (keys, keys | {"cause"}):
+        if not isinstance(row, dict) or set(row) - {"version", "batch"} not in (keys, keys | {"cause"}):
             raise ValueError("invalid row fields")
         state, level = row["state"], row["depth"]
         if state not in ("met", "partial", "missing", "conflict", "unknown"):
@@ -62,12 +91,17 @@ def summarize(data, *, bound=False):
             raise ValueError("give a cause for every unresolved item")
         if bound:
             evidence = fingerprint(row["version"]) if "version" in row else None
-            if item not in versions:
+            checked = fingerprint(row["batch"]) if "batch" in row else None
+            if fresh and batch is None:
+                issues[item] = "missing_gate"
+            elif item not in versions:
                 issues[item] = "missing_current_version"
             elif evidence is None:
                 issues[item] = "missing_evidence_version"
             elif evidence != versions[item]:
                 issues[item] = "stale_evidence"
+            elif item in rerun and checked != batch:
+                issues[item] = "missing_batch" if checked is None else "stale_batch"
             if item in issues:
                 status["unknown"] += 1
                 depth["none"] += 1
@@ -96,10 +130,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bound", action="store_true",
                         help="require matching current and evidence SHA-256s for each check")
+    parser.add_argument("--fresh", action="store_true",
+                        help="also require this scan's gate and batch on every mandatory recheck")
     args = parser.parse_args()
     try:
         obj = json.loads(sys.stdin.buffer.read().decode("utf-8-sig"), object_pairs_hook=unique)
-        result = summarize(obj, bound=args.bound)
+        result = summarize(obj, bound=args.bound, fresh=args.fresh)
     except (ValueError, RecursionError, OSError) as exc:
         print("Invalid checklist:", exc, file=sys.stderr)
         return 2

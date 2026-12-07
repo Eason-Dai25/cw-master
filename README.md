@@ -1,6 +1,6 @@
 ![CW Master](assets/header.svg)
 
-[![v3.9.1](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.9.1) [![193 tests passed](assets/tests.svg)](cw-master/references/benchmark.md)
+[![v4.0](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v4.0) [![236 tests passed](assets/tests.svg)](cw-master/references/benchmark.md)
 
 **简体中文** · [English](README.en.md) · [手动安装](#手动安装) · [一句话开始](#一句话开始) · [进阶用法](#进阶用法) · [更新记录](CHANGELOG.md)
 
@@ -20,7 +20,7 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 
 ### 手动安装
 
-1. [下载 v3.9.1 安装包](https://github.com/Eason-Dai25/cw-master/releases/download/v3.9.1/cw-master-v3.9.1.zip)并解压。找到直接包含 `SKILL.md` 的 `cw-master` 文件夹。
+1. [下载 v4.0 安装包](https://github.com/Eason-Dai25/cw-master/releases/download/v4.0/cw-master-v4.0.zip)并解压。找到直接包含 `SKILL.md` 的 `cw-master` 文件夹。
 2. 将整个文件夹放入对应的个人技能目录。升级前先把旧版备份到技能目录之外，保留本地修改，避免新旧文件混放。
 3. 确认文件路径后新开对话。若找不到技能，重新加载或重启 Agent。
 
@@ -42,11 +42,13 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 
 有评分表、课件、数据、模板、草稿或老师的反馈，就一起附上。Claude Code 用 `/cw-master` 替换 `$cw-master`，OpenCode 可以直接说“请加载 cw-master，完成这份作业”。
 
-- **还没动笔**，先拆解题目，匹配相关课件，再按指定语言和格式写出初稿。
-- **已有草稿**，先核对评分要求和教师反馈，再按优先级修改副本，保留原稿。
-- **准备交作业**，复核修改结果，检查报告、代码、截图和提交文件是否一致，按题目要求交付文件。
+- **还没动笔**，先[分清题目、课件和模板](cw-master/references/materials.md)，再按要求写初稿。遇到两份不同的终稿，会核对内容和版本。
+- **已有草稿**，先[逐项核对评分点和证据](cw-master/references/coverage.md)，优先补缺口。修改副本后，复查原来得分的依据有没有丢失。
+- **准备交作业**，检查报告、代码、截图和提交文件是否一致，再[排查占位符、失效引用和未处理的批注](cw-master/references/preflight.md)。
 
 缺少数据或个人经历时，先完成能做的部分，再告诉你需要补什么。运行程序需要授权，提交演练不会上传文件。[查看完整流程](cw-master/references/workflow.md)
+
+只改一句时，默认只处理这一句。想沿用自己的文风，可以附上本人样稿并明确允许参考。
 
 只想检查时说“**只检查这份 CW 能不能交，不改文件，不运行程序。**”
 
@@ -115,7 +117,7 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 
 [![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
 
-v3.9.1 发布前通过了 [193 项自动化工具测试](cw-master/references/benchmark.md)。要复现测试，请下载[完整仓库源码](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.9.1.zip)，在仓库根目录用 Python 3.10 或更高版本运行。建议使用独立虚拟环境。
+v4.0 发布前通过了 [236 项自动化工具测试](cw-master/references/benchmark.md)。要复现测试，请下载[完整仓库源码](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v4.0.zip)，在仓库根目录用 Python 3.10 或更高版本运行。建议使用独立虚拟环境。
 
 ```sh
 python -m pip install python-docx pypdf openpyxl Pillow
@@ -123,7 +125,7 @@ python -B cw-master/evals/run_tests.py
 python -B examples/canteen/check.py
 ```
 
-- [版本核对](cw-master/references/readiness.md)与[增量复查](cw-master/references/incremental.md)会检查旧证据是否仍适用。仅凭文件名相同不能沿用测试结果。
+- [版本核对](cw-master/references/readiness.md)与[增量复查](cw-master/references/incremental.md)会检查旧证据是否仍适用。正式汇总用 `readiness.py --fresh` 核对本轮批次。即使文件没变，要求重查的项目也要提供本轮证据。
 - [项目测试](cw-master/references/project-tests.md)支持为单文件 Python 命令行程序生成测试脚本。多文件工程需适配实际入口。临时目录无法阻止联网或写入外部文件，运行前应检查副作用。
 - [截图比对](cw-master/references/code-shot.md)需先读图或转录。验证程序运行情况还需要输入和日志。比对视频时另装 FFmpeg，并指定其可执行文件的绝对路径。
 
