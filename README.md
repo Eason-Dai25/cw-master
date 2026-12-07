@@ -1,41 +1,71 @@
-# CW Master v3.6
+![CW Master](assets/header.svg)
 
-CW Master 是一款课程作业助手，能帮你拆解题目、对照评分表审阅和修改报告、测试程序，并核对截图、运行结果和提交文件。
+[![v3.6.1](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.6.1) [![134 tests passed](assets/tests.svg)](cw-master/references/benchmark.md) [![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
 
-## 安装
+**简体中文** · [English](README.en.md) · [更新记录](CHANGELOG.md)
 
-下载 [v3.6 源码包](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.6.zip) 并解压。将里面含有 `SKILL.md` 的 `cw-master` 文件夹复制到 `~/.codex/skills/`。如果已经安装旧版，先备份原目录。新开对话后使用 `$cw-master`。
+CW Master 是一款课程作业助手。把题目、评分表和草稿放在一起，让它找出缺少证据的结论、复查修改后的程序，并核对报告、截图和提交文件是否一致。
 
-## 使用示例
+[**下载 v3.6.1 安装包**](https://github.com/Eason-Dai25/cw-master/releases/download/v3.6.1/cw-master-v3.6.1.zip)　·　[查看修复示例](examples/boundary/README.md)　·　[阅读技能入口](cw-master/SKILL.md)
 
-**只读审阅**
+## 第一次使用
 
-> 用 $cw-master 对照题面和评分表审阅这份作业，列出高风险缺项及对应证据。不要修改文件或运行程序。
+1. 下载上方安装包并解压。找到直接包含 `SKILL.md` 的 `cw-master` 文件夹。
+2. 把整个文件夹复制到下表中的技能目录。若已有旧版，先把旧文件夹移到技能目录之外备份，避免两版文件混在一起。
+3. 在 Codex 中新开对话，附上题目和草稿，输入下方提示。
 
-**修改和复评**
-
-> 用 $cw-master 在副本里修改报告，保留原稿。对比修改前后的评分项，独立复核受影响的结论，检查引用和版面。
-
-**代码和证据核验**
-
-> 用 $cw-master 在隔离副本里生成并运行边界测试，逐行核对报告中的代码截图。将本次实测与沿用的旧结果分开列出，不要上传作业。
-
-## v3.6 新增功能
-
-| 功能 | 使用范围 |
+| 系统 | 安装后应能找到的文件 |
 | --- | --- |
-| [生成项目测试](cw-master/references/project-tests.md) | 按接口与预期生成单文件 Python 命令行测试脚本。其他工程按项目适配。 |
-| [逐行核对截图](cw-master/references/code-shot.md) | 比较独立转录与源码，检查缩进、行号、缺行和字符差异。图像一致不能证明程序已运行。 |
-| [增量验收](cw-master/references/incremental.md) | 按文件内容和依赖关系安排复测。核实旧证据后再决定哪些结论可以保留。 |
+| Windows | `%USERPROFILE%\.codex\skills\cw-master\SKILL.md` |
+| macOS / Linux | `~/.codex/skills/cw-master/SKILL.md` |
 
-## 回归测试
+> 用 $cw-master 对照评分表只读检查这份作业。先列出最可能影响得分的三处问题，给出页码或代码行号，指出缺少的证据。不要修改文件或运行程序。
 
-完整工具回归需要 Python 3.10 或更高版本，以及 python-docx、pypdf、openpyxl 和 Pillow。可在仓库根目录执行以下命令。
+没有评分表时，可以先提供题面和教师的最新要求。没有依据的分项应标为待核。
+
+## 按任务选择用法
+
+| 我想做什么 | 可以直接发送的提示 |
+| --- | --- |
+| 理清要求 | 用 $cw-master 把题目拆成应交文件、评分项和每项所需的证据。 |
+| 修改报告 | 用 $cw-master 在副本里精简第 3 节，保留所有数字、引用和限制条件，改完逐项复查。 |
+| 验证程序 | 用 $cw-master 先检查副作用，再在隔离副本中运行正常输入和边界测试。列出预期值、实际值和失败位置。 |
+| 核对截图 | 用 $cw-master 逐行核对报告截图和最终源码。标出看不清的行，不要用源码补齐截图。 |
+| 检查提交包 | 用 $cw-master 按题面核对文件名、格式、压缩包内容和报告版本。区分本轮实测与沿用结果，不要上传。 |
+
+## 修复示例 · 为什么 8 个座位订不了？
+
+规则允许一次预订 1 到 8 个座位，包含两端。原程序接受 1 和 4，却把 8 判为越界。
+
+```diff
+- if 1 <= seats < 8:
++ if 1 <= seats <= 8:
+```
+
+| 同一组 7 个用例 | 输入 8 | 通过数 |
+| --- | --- | --- |
+| 修改前 | `OUT_OF_RANGE` | 6 / 7 |
+| 修改后 | `BOOKED` | 7 / 7 |
+
+[复现这个例子](examples/boundary/README.md)可以看到两版源码、共用测试输入和运行命令。示例使用合成数据，无需真实作业。
+
+## 验证范围
+
+- [项目测试](cw-master/references/project-tests.md)可以为单文件 Python 命令行程序生成测试脚本。多文件 Java 等工程需要按实际入口适配。生成脚本、预览和执行是三个步骤。
+- [截图比对](cw-master/references/code-shot.md)需要先独立读图或转录。截图相符只能说明可见内容一致，运行结果还需要输入和日志支持。
+- [增量验收](cw-master/references/incremental.md)会追踪受影响的检查项。只有旧证据可查、要求和依赖未变时，才可沿用先前结果。
+
+运行代码前检查副作用。临时目录无法阻止程序访问网络或写入外部文件。作业内容、个人贡献和披露请按课程要求如实核实。
+
+## 运行工具回归测试
+
+只做文字审阅时无需先跑测试。要验证全部辅助工具，请下载[仓库源码](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.6.1.zip)，在解压后的仓库根目录使用 Python 3.10 或更高版本。建议使用独立虚拟环境。
 
 ```sh
+python -m pip install python-docx pypdf openpyxl Pillow
 python -B cw-master/evals/run_tests.py
 ```
 
-生成测试脚本和运行作业是两个步骤。执行前应检查副作用，使用隔离副本。临时目录无法阻止程序访问网络或外部文件。
+如需实际比对视频，请另行安装 FFmpeg 并指定本机可执行文件的绝对路径。
 
-[技能入口](cw-master/SKILL.md) · [评测方法](cw-master/references/benchmark.md) · [提交检查](cw-master/references/submission-check.md)
+“134 项通过”指 v3.6.1 发布前的[自动化工具测试](cw-master/references/benchmark.md)，不代表作业分数。

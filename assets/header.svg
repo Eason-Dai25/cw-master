@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="214" viewBox="0 0 1060 214" role="img">
+<title>CW Master</title>
+<defs>
+ <linearGradient id="bg" x2="1" y2="0.4"><stop stop-color="#0D333D"/><stop offset="1" stop-color="#0B4549"/></linearGradient>
+ <pattern id="dots" width="23" height="23" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.4" fill="#B5F6E9" opacity=".19"/></pattern>
+</defs>
+<rect width="1060" height="214" rx="19" fill="url(#bg)"/>
+<rect x="632" y="12" width="414" height="190" rx="15" fill="url(#dots)"/>
+<g transform="translate(40 43)"><rect width="128" height="128" rx="30" fill="#0D333D"/>
+  <path d="M20 32Q44 31 64 45Q84 31 108 32V89Q84 88 64 103Q44 88 20 89Z" fill="#F0FBF7"/>
+  <path d="M64 45Q84 31 108 32V89Q84 88 64 103Z" fill="#8FE1D0"/>
+  <path d="M32 52Q42 53 49 57M32 65Q40 66 45 69" stroke="#0D5961" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M55 66L69 80L104 42" fill="none" stroke="#0D333D" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <path d="M83 20V44L91 38L99 44V20Z" fill="#FFC764"/></g>
+<text x="193" y="136" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="86" font-weight="700" letter-spacing="-3" fill="#F6FEFC">CW Master</text>
+<g fill="none" stroke-width="3.5" stroke-linecap="round">
+ <path d="M718 107H995" stroke="#8FE1D0"/>
+ <path d="M754 107C801 107 785 53 833 53H862C911 53 891 107 942 107" stroke="#F5BF63"/>
+ <path d="M754 107C801 107 785 161 833 161H862C911 161 891 107 942 107" stroke="#70BEB8"/>
+ <circle cx="750" cy="107" r="9" fill="#0B4549" stroke="#8FE1D0"/>
+ <circle cx="847" cy="53" r="8" fill="#F5BF63" stroke="#F5BF63"/>
+ <circle cx="847" cy="161" r="8" fill="#0B4549" stroke="#8FE1D0"/>
+ <circle cx="951" cy="107" r="24" fill="#8FE1D0" stroke="#8FE1D0"/>
+ <path d="M941 107L948 114L962 99" stroke="#0D333D" stroke-width="5" stroke-linejoin="round"/>
+</g></svg>

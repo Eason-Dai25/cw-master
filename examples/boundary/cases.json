@@ -1,0 +1,11 @@
+{
+  "cases": [
+    {"id": "typical",   "stdin": "4\n",   "expect": {"exit": 0, "stdout": "BOOKED"}},
+    {"id": "below_min", "stdin": "0\n",   "expect": {"exit": 1, "stderr": "OUT_OF_RANGE"}},
+    {"id": "min",       "stdin": "1\n",   "expect": {"exit": 0, "stdout": "BOOKED"}},
+    {"id": "max",       "stdin": "8\n",   "expect": {"exit": 0, "stdout": "BOOKED"}},
+    {"id": "above_max", "stdin": "9\n",   "expect": {"exit": 1, "stderr": "OUT_OF_RANGE"}},
+    {"id": "invalid",   "stdin": "two\n", "expect": {"exit": 1, "stderr": "INVALID"}},
+    {"id": "empty",     "stdin": "",      "expect": {"exit": 1, "stderr": "INVALID"}}
+  ]
+}

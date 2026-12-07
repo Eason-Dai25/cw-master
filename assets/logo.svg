@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img"><title>CW Master</title><rect width="128" height="128" rx="30" fill="#0D333D"/>
+  <path d="M20 32Q44 31 64 45Q84 31 108 32V89Q84 88 64 103Q44 88 20 89Z" fill="#F0FBF7"/>
+  <path d="M64 45Q84 31 108 32V89Q84 88 64 103Z" fill="#8FE1D0"/>
+  <path d="M32 52Q42 53 49 57M32 65Q40 66 45 69" stroke="#0D5961" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M55 66L69 80L104 42" fill="none" stroke="#0D333D" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <path d="M83 20V44L91 38L99 44V20Z" fill="#FFC764"/></svg>

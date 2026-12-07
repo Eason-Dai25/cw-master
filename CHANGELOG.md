@@ -1,0 +1,36 @@
+# 更新记录 · Changelog
+
+[简体中文](README.md) · [English](README.en.md)
+
+## [v3.6.1](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.6.1) · 2026-12-07
+
+本次更新集中在安装与使用体验。技能目录中仅更新版本标识，保留 v3.6 的操作流程和工具逻辑。
+
+This patch updates packaging and documentation. Only the version labels changed inside the skill. The v3.6 workflow and executable tools are unchanged.
+
+- 增加独立安装包和 SHA-256 校验值。Added a standalone skill ZIP and a SHA-256 checksum.
+- 提供双语安装指南及任务提示。Added setup instructions and example prompts in Chinese and English.
+- 增加[边界测试示例](examples/boundary/README.md)，使用同一套用例复现修复前后的结果。Added a reproducible before-and-after example using seven shared cases.
+- 在 Windows 和 Python 3.14.6 上运行 134 项工具回归，全部通过。All 134 tool tests passed on Windows with Python 3.14.6.
+
+## [v3.6](https://github.com/Eason-Dai25/cw-master/tree/v3.6)
+
+新增项目测试生成、代码截图逐行比对和基于依赖关系的增量验收。
+
+Added test generation for Python command-line scripts, line-by-line screenshot checks and dependency-based rechecks.
+
+## 更早版本 · Earlier versions
+
+以下为开发历程摘要。此前版本未全部发布为 GitHub 标签。
+
+These development milestones predate the first GitHub release. Some versions have no public tag.
+
+| 版本 | 主要变化 | Highlights |
+| --- | --- | --- |
+| 3.5 | 故障用例、跨文件追踪和改后验收 | Fault cases, cross-file evidence tracking and post-edit checks |
+| 3.4 | 轻量改稿、评分校准与动态复评 | Lightweight edits, score calibration and risk-based review |
+| 3.3 | 分项对照、独立复评与局部回滚 | Criterion-level comparison, independent review and selective rollback |
+| 3.2 | 演示证据、程序恢复与学术声明核查 | Demo evidence, recovery tests and disclosure review |
+| 3.1 | 按需摘要与跨轮复查 | On-demand summaries and follow-up checks |
+| 3.0 | 核对结果及修订内容，增加评测集 | Result verification, revision checks and evaluation cases |
+| 2.0 | 分项评分、版本与提交检查 | Rubric scoring, version comparison and submission checks |
