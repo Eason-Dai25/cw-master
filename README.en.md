@@ -51,7 +51,7 @@ These prompts use Codex. In Claude Code, use `/cw-master`. In OpenCode, ask the 
 | [Understand the brief](cw-master/references/review.md) | For each question, list the task, marks, evidence and files I need to submit. |
 | [Check lecture materials](cw-master/references/course-materials.md) | Use only this term’s slides. Which methods are required for Q2 and which are examples? |
 | [Draft coursework](cw-master/references/writing.md) | Write a complete first draft using the brief, rubric and attached materials. Follow the required structure and flag any missing information I need to supply. |
-| [Prioritize revisions](cw-master/references/priorities.md) | I have 30 minutes and 80 words left. What should I change first? What can I leave alone? |
+| [Prioritize revisions](cw-master/references/priorities.md) | Rank the revisions from highest to lowest priority. Use the rubric to explain the order, then tackle the most important changes first. |
 | [Revise a report](cw-master/references/writing.md) | Shorten section 3 in a copy. Keep my tone, key figures, citations and qualifications. |
 | [Test the code](cw-master/references/project-tests.md) | Check for side effects, then run boundary cases in an isolated copy. Compare the output with my screenshots. |
 | [Get a second review](cw-master/references/independent-review.md) | Reassess the revision independently using the same rubric. Then compare drafts and flag fixes and regressions. |
