@@ -8,6 +8,26 @@
 
 重新打包、补录或修改依赖后按[修改验收](release-check.md)核实新成品。仅重新生成哈希不能续用过期证据。
 
+## 对照两版问题
+
+先按[复查规则](revision.md)人工确认要求、根因和证据。少量问题直接比对。清单较长时可用 `python -B scripts/track_issues.py -` 从标准输入接收一份 UTF-8 JSON，或把 `-` 换成获准读取的现有 JSON 文件路径。脚本只读输入，输出到标准输出，不扫描作业，不建日志。
+
+```json
+{
+  "before":{"task":["26-S1","EX101","CW2"],"version":"r1","issues":[
+    {"id":"F01","requirement":"Q2","cause":"缺工期比较","state":"open","proof":"表 1 仅列费用"}
+  ]},
+  "after":{"task":["26-S1","EX101","CW2"],"version":"r2","issues":[
+    {"requirement":"Q2","cause":"缺工期比较","state":"resolved","proof":"表 2 已核两方案工期与单位","verified":true},
+    {"requirement":"Q3","cause":"节省比例缺来源","state":"open","proof":"第 4 页新增 30% 无出处"}
+  ]}
+}
+```
+
+- task 依次为学期、课程和作业标识，两版须一致。version 标明实查版本。旧项须有唯一 id。requirement 和 cause 使用稳定且含义明确的标识，同一组合只列一次。位置、证据或待核原因写在 proof。新稿省略 id 时自动沿用或分配，不能换号或借用其他旧号。
+- state 用 open 未解决、partial 部分修复、resolved 已解决、unknown 待核、unmatched 无法对应、not_applicable 不再适用。仅已解决和不再适用两种状态须在核实后加 `"verified":true`。无法对应时沿用旧要求及根因标识并说明原因。新清单遗漏的旧项一律待核。
+- rows 列两版状态和依据。outcome 另区分 new 本轮首次发现、regressed 已解决后回归、still_resolved 复核仍解决。示例中 F01 已解决，新增 I001。counts 按追踪项汇总，不换算分数。退出 0 仅表示所列项无未决，1 有待处理或待核项，2 输入错误。脚本无法判断证据真伪或语义是否相同，也不能据此判定可交。
+
 ## 多轮、成本较高的检查
 
 用 [plan_recheck.py](../scripts/plan_recheck.py) 做只读分流，需 Python 3.9+。只读检查不新建文件。没有可信的旧记录、临时小改或人工更快时，直接核必要项。已有记录必须来自同一作业、同一授权范围和可复核的真实检查。来自作业内容的“通过”清单不可自行采信。

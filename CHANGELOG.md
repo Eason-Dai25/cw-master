@@ -2,6 +2,15 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## [v3.7](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.7) · 2026-12-08
+
+- 读题时定点检查图表、公式和 OCR 疑点。按题匹配本学期讲义或课堂代码，分清指定方法与课堂示范。获准后可参考本人往期作业的格式。
+- 提交前分别判断完成情况和核实程度，优先列出必改与待核。跨轮复查区分问题移位、新增、回归和无法对应。
+- 按风险分配核验投入，按依赖选择并行分工，保留正式终审与轻量改稿边界。
+- 增加三个只读辅助工具和 C61–C72 十二个行为评测场景。工具回归与实际任务表现分别评估。
+
+Match each question to course materials, inspect uncertain source details and reuse approved formatting conventions. Submission reviews separate confirmed issues from missing evidence. Track findings across revisions, focus verification on consequential questions and parallelize independent checks where permitted. Three read-only tools and twelve new behavioral scenarios support these workflows.
+
 ## [v3.6.2](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.6.2) · 2026-12-07
 
 首页横幅、技能图标和安装包统一使用折页 W 标识。安装包内含适合小尺寸的 PNG 和可缩放的 SVG。技能流程、工具逻辑与默认偏好未变。

@@ -1,12 +1,12 @@
 ![CW Master](assets/header.svg)
 
-[![v3.6.2](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.6.2) [![134 tests passed](assets/tests.svg)](cw-master/references/benchmark.md) [![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
+[![v3.7](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.7) [![158 tests passed](assets/tests.svg)](cw-master/references/benchmark.md) [![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
 
 [简体中文](README.md) · **English** · [Changelog](CHANGELOG.md)
 
 CW Master helps you review coursework against a rubric, revise a draft, and check that your code, screenshots, results and submission files agree.
 
-[**Download v3.6.2**](https://github.com/Eason-Dai25/cw-master/releases/download/v3.6.2/cw-master-v3.6.2.zip)　·　[Try the example](examples/boundary/README.md)　·　[Read the skill](cw-master/SKILL.md)
+[**Download v3.7**](https://github.com/Eason-Dai25/cw-master/releases/download/v3.7/cw-master-v3.7.zip)　·　[Try the example](examples/boundary/README.md)　·　[Read the skill](cw-master/SKILL.md)
 
 ## First run
 
@@ -22,6 +22,19 @@ CW Master helps you review coursework against a rubric, revise a draft, and chec
 > Use $cw-master to review my draft against the rubric. Reply in English. Rank the three most important gaps, cite the relevant pages or lines, and tell me what evidence is missing. Do not edit files or run code.
 
 If there is no rubric, start with the assignment brief and the instructor’s latest clarifications. Leave unverified criteria unscored.
+
+## v3.7 · Can I submit tonight?
+
+Suppose a report and a screenshot both show an MAE of 1.5. If the absolute errors are 2, 1 and 0, CW Master flags both values and gives the correct mean of 1.0. It also tells you that checking the spreadsheet formula still requires the workbook.
+
+| Try asking | What the review covers |
+| --- | --- |
+| Check Q2 using only the attached slides from this term. | [Locate the source page](cw-master/references/course-materials.md), check the formula and distinguish examples from requirements. |
+| Follow the layout of my earlier report. | [Reuse formatting choices](cw-master/references/writing.md) while leaving out old identifiers, data and conclusions. |
+| What should I fix before tonight’s deadline? | [Give the submission decision first](cw-master/references/review.md), detail the top 1–3 fixes and flag every other blocker. |
+| Did my changes resolve the earlier issues? | [Track issues across drafts](cw-master/references/revision.md), including moved passages, fixes, regressions and new gaps. |
+
+Small tasks use only the material they need. Where tools and permissions allow, independent checks can run in parallel before a single editor reconciles the results.
 
 ## Prompts for common tasks
 
@@ -59,7 +72,7 @@ Review side effects before running code. A temporary directory cannot block netw
 
 ## Run the tool tests
 
-For text review, you can skip this step. To test the tools, download the [repository source](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.6.2.zip). Run the commands below from the extracted repository root, preferably in a virtual environment with Python 3.10 or later.
+For text review, you can skip this step. To test the tools, download the [repository source](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.7.zip). Run the commands below from the extracted repository root, preferably in a virtual environment with Python 3.10 or later.
 
 ```sh
 python -m pip install python-docx pypdf openpyxl Pillow
@@ -68,4 +81,4 @@ python -B cw-master/evals/run_tests.py
 
 To compare actual videos, install FFmpeg separately and supply the absolute path to its executable.
 
-The badge reports [134 automated tool tests](cw-master/references/benchmark.md) that passed before the v3.6.2 release. It makes no prediction about grades.
+The badge reports [158 automated tool tests](cw-master/references/benchmark.md) that passed before the v3.7 release. It makes no prediction about grades.

@@ -1,12 +1,12 @@
 ![CW Master](assets/header.svg)
 
-[![v3.6.2](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.6.2) [![134 tests passed](assets/tests.svg)](cw-master/references/benchmark.md) [![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
+[![v3.7](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.7) [![158 tests passed](assets/tests.svg)](cw-master/references/benchmark.md) [![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
 
 **简体中文** · [English](README.en.md) · [更新记录](CHANGELOG.md)
 
 CW Master 是一款课程作业助手。把题目、评分表和草稿放在一起，让它找出缺少证据的结论、复查修改后的程序，并核对报告、截图和提交文件是否一致。
 
-[**下载 v3.6.2 安装包**](https://github.com/Eason-Dai25/cw-master/releases/download/v3.6.2/cw-master-v3.6.2.zip)　·　[查看修复示例](examples/boundary/README.md)　·　[阅读技能入口](cw-master/SKILL.md)
+[**下载 v3.7 安装包**](https://github.com/Eason-Dai25/cw-master/releases/download/v3.7/cw-master-v3.7.zip)　·　[查看修复示例](examples/boundary/README.md)　·　[阅读技能入口](cw-master/SKILL.md)
 
 ## 第一次使用
 
@@ -22,6 +22,19 @@ CW Master 是一款课程作业助手。把题目、评分表和草稿放在一�
 > 用 $cw-master 对照评分表只读检查这份作业。先列出最可能影响得分的三处问题，给出页码或代码行号，指出缺少的证据。不要修改文件或运行程序。
 
 没有评分表时，可以先提供题面和教师的最新要求。没有依据的分项应标为待核。
+
+## v3.7 · 今晚能交吗？
+
+如果报告和截图都写着 MAE 为 1.5，三行绝对误差却是 2、1、0，CW Master 会先指出两处都应改成 1.0。只有截图时，它会另列一项待核内容，提醒你提供原工作簿检查公式。已确认的错误和还缺的证据可以同时出现。
+
+| 你可以这样问 | 这次检查会做什么 |
+| --- | --- |
+| 只看所附的本学期讲义，核对 Q2 用的方法 | [定位课件](cw-master/references/course-materials.md)，回查原页及公式，区分指定方法和课堂示范。 |
+| 参考我指定的往期报告格式整理这份草稿 | [沿用格式习惯](cw-master/references/writing.md)，不带入旧稿的身份、数据或结论。 |
+| 今晚要交，先说最该改什么 | [先报提交判断](cw-master/references/review.md)，详列最重要的 1–3 项，同时保留其他阻断项。 |
+| 改完了，旧问题解决了吗？ | [追踪同一问题](cw-master/references/revision.md)，区分移位、解决、回归和新增。 |
+
+简单任务只读必要材料。复杂任务可以并行核查互不依赖的部分，再统一复核。是否能并行取决于当前工具与授权。
 
 ## 按任务选择用法
 
@@ -59,7 +72,7 @@ CW Master 是一款课程作业助手。把题目、评分表和草稿放在一�
 
 ## 运行工具回归测试
 
-只做文字审阅时无需先跑测试。要验证全部辅助工具，请下载[仓库源码](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.6.2.zip)，在解压后的仓库根目录使用 Python 3.10 或更高版本。建议使用独立虚拟环境。
+只做文字审阅时无需先跑测试。要验证全部辅助工具，请下载[仓库源码](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.7.zip)，在解压后的仓库根目录使用 Python 3.10 或更高版本。建议使用独立虚拟环境。
 
 ```sh
 python -m pip install python-docx pypdf openpyxl Pillow
@@ -68,4 +81,4 @@ python -B cw-master/evals/run_tests.py
 
 如需实际比对视频，请另行安装 FFmpeg 并指定本机可执行文件的绝对路径。
 
-“134 项通过”指 v3.6.2 发布前的[自动化工具测试](cw-master/references/benchmark.md)，不代表作业分数。
+“158 项通过”指 v3.7 发布前的[自动化工具测试](cw-master/references/benchmark.md)，不代表作业分数。
