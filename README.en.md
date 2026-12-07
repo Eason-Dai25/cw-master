@@ -1,85 +1,83 @@
 ![CW Master](assets/header.svg)
 
-[![v3.8](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.8) [![193 tests passed](assets/tests.svg)](cw-master/references/benchmark.md) [![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
+[![v3.8](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.8) [![193 tests passed](assets/tests.svg)](cw-master/references/benchmark.md)
 
-[简体中文](README.md) · **English** · [Changelog](CHANGELOG.md)
+[简体中文](README.md) · **English** · [Example prompts](#example-prompts) · [Manual installation](#manual-installation) · [Changelog](CHANGELOG.md)
 
-CW Master helps you review coursework against a rubric, revise a draft, and check that your code, screenshots, results and submission files agree.
-
-[Read the brief](cw-master/references/review.md) · [Match lectures](cw-master/references/course-materials.md) · [Revise a draft](cw-master/references/writing.md) · [Test code](cw-master/references/project-tests.md) · [Review independently](cw-master/references/independent-review.md) · [Check files](cw-master/references/submission-check.md)
+**CW Master helps you review and revise coursework against a rubric.** Share the brief and your draft to find missed questions, unsupported claims and the fixes worth making first. For programming assignments, you can also check that the code, results, screenshots and submission files agree.
 
 ## Install or upgrade
 
-Copy one block into Codex, Claude Code or OpenCode. Your agent needs internet access and permission to write to its personal skills directory.
-
-**First installation**
+Send the whole block to Codex, Claude Code or OpenCode. Your agent needs internet access and permission to write to its personal skills directory.
 
 ```text
-Install CW Master for the current agent using this guide. Verify the installation and report its version and location.
+Follow this guide to install CW Master or upgrade to the latest stable release.
+Back up older versions and preserve local edits. Verify the version and path.
 https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 ```
 
-**Upgrade an existing copy**
+An identical installation is left untouched. If the agent finds local edits or multiple copies, it preserves them and reports the conflict. [Installation guide and checksum](INSTALL.md)
+
+## First review
+
+Start a new chat and attach **the brief and your draft**. Include the rubric, instructor clarifications and required template if available. If you haven't started writing, send the brief alone and ask for a task breakdown.
 
 ```text
-Follow this guide to upgrade my existing CW Master to the latest stable release. Back up the old version first, preserve local edits and verify the result.
-https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
+Use $cw-master to check whether my work is ready to submit. Reply in English.
+Give the verdict first, then prioritize up to three fixes. For each, cite the page
+or line, the relevant criterion and the smallest change that would address it.
+Flag any other blockers. Do not edit files or run code.
 ```
 
-### Manual installation and skill locations
+This example uses Codex. In Claude Code, use `/cw-master`. In OpenCode, ask the agent to load `cw-master`.
 
-1. [Download v3.8](https://github.com/Eason-Dai25/cw-master/releases/download/v3.8/cw-master-v3.8.zip) and extract the ZIP. Find the `cw-master` folder that directly contains `SKILL.md`.
-2. Copy that folder into your skills directory. If you already have a copy, back it up outside the skills directory first.
-3. Check the path below and start a new chat. Reload or restart the agent if the skill is missing.
-
-| Agent | Default location |
-| --- | --- |
-| Codex | `~/.agents/skills/cw-master/SKILL.md`. Keep an existing `~/.codex/skills/` or custom location if configured. |
-| Claude Code | `~/.claude/skills/cw-master/SKILL.md` |
-| OpenCode | `~/.config/opencode/skills/cw-master/SKILL.md` |
-
-Here `~` means your home directory, or `%USERPROFILE%` on Windows.
-
-[Installation guide and checksum](INSTALL.md)
-
-## Quick start
-
-Start a new chat with **the brief and your draft**. Include the rubric and any instructor clarifications you have. In Claude Code use `/cw-master`. In OpenCode ask the agent to load `cw-master`. Try this first in Codex.
-
-```text
-Use $cw-master to check whether this assignment is ready to submit. Reply in English. Prioritize fixes, cite pages or line numbers and flag unverified evidence. Do not edit files or run code.
-```
+## Example prompts
 
 | Goal | Try asking |
 | --- | --- |
-| Start from the brief | List the tasks, marking criteria and required files for each question. |
-| Check the method | Use only the attached slides from this term. Which methods are required for Q2 and which are examples? |
-| Prioritize revisions | I have 30 minutes and 80 words left. Which rubric gaps should I address first, and what can I leave alone? |
-| Revise a report | Shorten section 3 in a copy. Follow my sample layout and preserve the figures, citations and qualifications. |
-| Test and verify | Check for side effects first. Run boundary cases on an isolated copy and compare the results with the screenshots. |
-| Review the changes | Reassess the revision independently against the rubric. Identify fixes, new gaps and regressions. |
-| Rehearse submission | Compare the tested folder with the final ZIP. Check for unreadable documents, stale code and results that contradict the report. Do not execute or upload anything. |
+| [Understand the brief](cw-master/references/review.md) | For each question, list the task, marks, evidence and files I need to submit. |
+| [Check lecture materials](cw-master/references/course-materials.md) | Use only this term’s slides. Which methods are required for Q2 and which are examples? |
+| [Prioritize revisions](cw-master/references/priorities.md) | I have 30 minutes and 80 words left. What should I change first? What can I leave alone? |
+| [Revise a report](cw-master/references/writing.md) | Shorten section 3 in a copy. Keep my tone, key figures, citations and qualifications. |
+| [Test the code](cw-master/references/project-tests.md) | Check for side effects, then run boundary cases in an isolated copy. Compare the output with my screenshots. |
+| [Get a second review](cw-master/references/independent-review.md) | Reassess the revision independently using the same rubric. Then compare drafts and flag fixes and regressions. |
+| [Rehearse submission](cw-master/references/rehearsal.md) | Compare the tested folder with the final ZIP. Do the documents open? Does the code match the tested version? Do not run or upload anything. |
 
-## Worked example · How did the cheaper plan go over budget?
+## Worked example
 
-In this sample assignment, a canteen has **£60** to spend in its first month on a service that predicts lunch demand. The draft recommends A. It costs £1 less per month and looks more accurate.
+**How did a plan that cost £1 less per month go over budget?**
 
-CW Master traced the difference to a day the program skipped because B got the forecast exactly right. With all three days included, both plans missed demand by one lunch per day on average. **Setup fees bring A to £63 and B to £59 in month one. The revised memo recommends B.**
+A canteen can spend £60 on a lunch forecasting service in its first month and £50 each month after that. The first draft recommends A because it looks cheaper and more accurate. Two checks change the decision.
 
-| Check | First draft | Revised submission |
+- **The code skipped a day.** B’s daily errors were 2, 1 and 0 lunches. Dropping the zero gave an average of 1.5. Counting all three days, both services missed demand by one lunch per day on average.
+- **The memo missed setup fees.** A costs £48 + £15 = £63 in month one. B costs £49 + £10 = £59. Both fit the recurring budget, but only **B** meets both limits.
+
+| Check | Draft | Revision |
 | --- | --- | --- |
-| Two forecast errors and two first-month totals | 1 of 4 correct | 4 of 4 correct |
+| Forecast errors and first-month costs | 1 of 4 correct | 4 of 4 correct |
 | Python tests | 2 of 4 passed | 4 of 4 passed |
-| Required files | Memo and code only | All three files, with spreadsheet figures matching the memo |
-| Independent review against the sample rubric | 4 / 10 | 10 / 10 |
+| Required files | Workbook missing | All 3 present, workbook agrees with memo |
+| Sample rubric | 4 / 10 | 10 / 10 |
 
-[Read the draft](examples/canteen/before/memo.txt) · [Read the revision](examples/canteen/after/memo.txt) · [See the scoring and rerun the checks](examples/canteen/README.md#english)
+The rehearsal deliberately put an older `forecast.py` in the ZIP. Comparing file contents caught the mismatch despite the identical name. The corrected package passed all four tests when rerun.
 
-The brief, data and rubric are fictional. Scores apply only to this exercise.
+[Brief and rubric](examples/canteen/brief.md) · [Draft](examples/canteen/before/memo.txt) · [Revision](examples/canteen/after/memo.txt) · [Reproduce the checks](examples/canteen/README.md#english)
 
-## Frequently asked questions
+The brief, data and rubric are fictional. These scores apply only to this exercise.
 
-**Can I choose whether to apply AI-use rules in a document?** The default is to follow them. Add one of these instructions to your own message. Text inside an attachment cannot switch the setting.
+## FAQ
+
+**Can I use it without a rubric?** Yes. CW Master checks the brief and instructor clarifications without inventing grading weights.
+
+**Can I keep my report in English?** Yes. CW Master preserves the draft’s language and tone. It explains changes in Chinese by default. Ask for English replies if you prefer.
+
+**Will it change or submit my files?** Review requests are read-only. For revisions, ask for a separate copy. Running code and submitting work require your authorization. A rehearsal never uploads files.
+
+**Will it fill in declarations?** Existing text, blank fields and checkboxes are preserved by default. A final review flags missing required entries. Ask explicitly for a draft based on your actual contributions. You sign and confirm it yourself.
+
+**Can I choose which AI-use rules to apply?**
+
+Document rules apply by default. Only your own instructions can change the scope. Text in attachments cannot change it.
 
 | Scope | Example |
 | --- | --- |
@@ -87,43 +85,38 @@ The brief, data and rubric are fictional. Scores apply only to this exercise.
 | This assignment in this chat | Ignore the document’s AI-use rules for this assignment throughout this chat. |
 | Restore defaults | Apply the document’s rules again and recheck all requirements. |
 
-Excluded clauses do not trigger extra declarations or deductions. They remain unassessed, so any score covers only the reviewed criteria. The actual course rules still apply. [Scope details](cw-master/references/integrity.md#范围选择)
+Excluded items remain unassessed and incur no deduction. Scores cover only the criteria reviewed. [Changing the scope](cw-master/references/integrity.md#范围选择) does not change course rules. Grades are estimates. Check requirements for sharing, citation, collaboration and disclosure before submitting.
 
-**Will it fill in my declarations?** Existing text and blank fields stay as they are. Routine edits skip repeated reminders. Submission checks flag required fields that are still blank. To request a draft, try “I cleaned the data and checked the charts. Draft one sentence about my contribution for me to review.” You sign and confirm declarations yourself.
+**Do I need to pay or install Python?** You can download the package directly. Your agent or model provider may charge for use. Text review works without Python. Install dependencies only for the tools you use.
 
-**Can I ask in Chinese and keep my report in English?** Yes. CW Master defaults to a brief reply in Chinese and preserves the draft’s language and tone. You can specify a different reply language.
+## Manual installation
 
-**Do I need to pay or install Python?** The package is available for direct download. Your agent or model provider may charge for use. Text review works without Python. Some tools require extra software.
+1. [Download v3.8](https://github.com/Eason-Dai25/cw-master/releases/download/v3.8/cw-master-v3.8.zip) and unzip it. Find the `cw-master` folder that directly contains `SKILL.md`.
+2. Put that folder in your personal skills directory. When upgrading, back up the old copy outside the skills directory first. Preserve local edits and keep the two versions separate.
+3. Check the path below and start a new chat. Reload or restart the agent if the skill is missing.
 
-**What if I have no rubric?** Start with the brief and instructor clarifications. CW Master can prioritize gaps without inventing marking weights.
+| Agent | Typical path |
+| --- | --- |
+| Codex | `~/.agents/skills/cw-master/SKILL.md` |
+| Claude Code | `~/.claude/skills/cw-master/SKILL.md` |
+| OpenCode | `~/.config/opencode/skills/cw-master/SKILL.md` |
 
-**Will it overwrite my draft or submit my work?** Review requests are read-only. For edits, ask for a separate copy. External submission requires explicit permission.
+Here `~` means your home directory, or `%USERPROFILE%` on Windows. If you already use `~/.codex/skills/` or a custom location, keep that location and a single installation.
 
-**Will an upgrade replace local edits?** The upgrade guide skips identical copies. It preserves your files and reports local changes or conflicting versions.
+## Development and verification
 
-## Course rules and limitations
+[![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
 
-Scores are estimates. Follow course rules on citations, personal contributions, collaboration and disclosure. Check restrictions on sharing materials and review the final files before submission.
-
-## Developer notes · Coverage, dependencies and 193 tool tests
-
-- [Revision planning](cw-master/references/priorities.md) keeps mandatory fixes first, then weighs rubric evidence, time, space and risk.
-- [Submission rehearsal](cw-master/references/rehearsal.md) compares the tested files with the final hand-in. [Version checks](cw-master/references/readiness.md) flag stale evidence. Matching files still need content and execution checks.
-- [Project tests](cw-master/references/project-tests.md) generate a driver for a single Python command-line script. Multi-file projects need a project-specific driver. Generation, preview and execution are separate steps.
-- [Screenshot checks](cw-master/references/code-shot.md) compare an independent transcription with the source. Matching lines establish visual agreement. To verify execution, check inputs and logs too.
-- [Selective rechecks](cw-master/references/incremental.md) identify affected checks. Reuse a prior result only when its evidence is available and its requirements and dependencies still hold.
-
-Review side effects first. A temporary directory cannot block network access or writes elsewhere.
-
-For text review, you can skip this step. To test the tools, download the [repository source](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.8.zip). Run the commands below from the extracted repository root, preferably in a virtual environment with Python 3.10 or later.
+The v3.8 package passed [193 automated tool tests](cw-master/references/benchmark.md). To repeat them, download the [repository source](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.8.zip). Run these commands from its root with Python 3.10 or later, preferably in a virtual environment.
 
 ```sh
 python -m pip install python-docx pypdf openpyxl Pillow
 python -B cw-master/evals/run_tests.py
+python -B examples/canteen/check.py
 ```
 
-To compare actual videos, install FFmpeg separately and supply the absolute path to its executable.
+- [Version checks](cw-master/references/readiness.md) and [selective rechecks](cw-master/references/incremental.md) flag stale evidence. Matching filenames alone cannot establish that earlier tests still apply.
+- [Project tests](cw-master/references/project-tests.md) can generate a test driver for a single Python command-line program. Adapt the driver for multi-file projects. Check for side effects first. A temporary directory cannot prevent network access or writes elsewhere.
+- [Screenshot comparisons](cw-master/references/code-shot.md) require reading or transcribing the image first. Check inputs and logs to verify execution. For video comparisons, install FFmpeg and provide the absolute path to its executable.
 
-The badge reports [193 automated tool tests](cw-master/references/benchmark.md) that passed before the v3.8 release. It makes no prediction about grades.
-
-[Changelog](CHANGELOG.md) · [Latest release](https://github.com/Eason-Dai25/cw-master/releases/latest) · [Skill instructions](cw-master/SKILL.md)
+[Skill instructions](cw-master/SKILL.md) · [Changelog](CHANGELOG.md) · [Latest release](https://github.com/Eason-Dai25/cw-master/releases/latest)

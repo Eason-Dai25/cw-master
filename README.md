@@ -1,129 +1,119 @@
 ![CW Master](assets/header.svg)
 
-[![v3.8](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.8) [![193 tests passed](assets/tests.svg)](cw-master/references/benchmark.md) [![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
+[![v3.8](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.8) [![193 tests passed](assets/tests.svg)](cw-master/references/benchmark.md)
 
-**简体中文** · [English](README.en.md) · [更新记录](CHANGELOG.md)
+**简体中文** · [English](README.en.md) · [常用指令](#常用指令) · [手动安装](#手动安装) · [更新记录](CHANGELOG.md)
 
-CW Master 是一款课程作业助手。把题目、评分表和草稿放在一起，让它找出缺少证据的结论、复查修改后的程序，并核对报告、截图和提交文件是否一致。
+**CW Master 帮你按评分表检查和修改课程作业。** 附上题目和草稿，就能查出哪些要求还没满足、哪里缺少证据、先改什么最值得。改完可以独立复评，也能核对代码、运行结果、报告截图和提交包。
 
-[拆解题目](cw-master/references/review.md) · [匹配课件](cw-master/references/course-materials.md) · [修改报告](cw-master/references/writing.md) · [测试程序](cw-master/references/project-tests.md) · [独立复评](cw-master/references/independent-review.md) · [核对提交包](cw-master/references/submission-check.md)
+## 安装或升级
 
-## 安装与升级
-
-复制其中一段发给 Codex、Claude Code 或 OpenCode。Agent 需要能联网并写入个人技能目录。
-
-**首次安装**
+把下面整段发给 Codex、Claude Code 或 OpenCode。Agent 需要能联网并写入个人技能目录。
 
 ```text
-请按下面的说明为当前 Agent 安装 CW Master，验证后告诉我版本和安装位置。
+请按下面的指南安装 CW Master 或升级到最新正式版。
+升级前备份旧版，保留本地修改。完成后验证并告诉我版本和安装位置。
 https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 ```
 
-**升级已有版本**
+已是最新版且文件一致时会跳过。发现本地修改或多个副本时会保留原件。[安装指南与校验值](INSTALL.md)
+
+## 第一次使用
+
+新开对话，附上**作业题目和草稿**。有评分表、老师的补充要求或指定模板，也一起附上。还没动笔时，只给题目就能先拆解要求。
 
 ```text
-请按下面的说明检查已安装的 CW Master，备份旧版后升级到最新正式版。保留本地修改，完成后验证并报告结果。
-https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
+请用 $cw-master 检查这份作业能不能交。不改文件，不运行程序。
+先给结论，再列出最值得改的地方，最多 3 处。
+标明位置、评分依据和具体改法。其他影响提交的问题也请列出。
 ```
 
-### 手动安装与目录位置
+上例适用于 Codex。Claude Code 用 `/cw-master`，OpenCode 可以直接说“请加载 cw-master”。
 
-1. [下载 v3.8 安装包](https://github.com/Eason-Dai25/cw-master/releases/download/v3.8/cw-master-v3.8.zip)并解压。找到直接包含 `SKILL.md` 的 `cw-master` 文件夹。
-2. 把整个文件夹复制到当前 Agent 的技能目录。若已有旧版，先把旧文件夹移到技能目录之外备份，避免两版文件混在一起。
-3. 确认下表中的路径，再新开对话。若找不到技能，重新加载或重启 Agent。
+## 常用指令
 
-| Agent | 默认安装位置 |
+| 你想做什么 | 可以直接这样说 |
 | --- | --- |
-| Codex | `~/.agents/skills/cw-master/SKILL.md`，已使用 `~/.codex/skills/` 或自定义目录时沿用原位置 |
-| Claude Code | `~/.claude/skills/cw-master/SKILL.md` |
-| OpenCode | `~/.config/opencode/skills/cw-master/SKILL.md` |
+| [拆解题目](cw-master/references/review.md) | 按题号列出要回答的问题、分值、需要的证据和必交文件。 |
+| [核对课件](cw-master/references/course-materials.md) | 只看本学期讲义。Q2 哪些方法是老师指定的，哪些只是课堂示例？ |
+| [安排修改顺序](cw-master/references/priorities.md) | 只剩 30 分钟，还能写 80 个英文单词。先改哪里？哪些可以保留？ |
+| [修改报告](cw-master/references/writing.md) | 在副本里精简第 3 节。保留英文语气、关键数字、引用和结论成立的条件。 |
+| [测试程序](cw-master/references/project-tests.md) | 先检查运行风险，再在隔离副本中测试边界输入。逐项核对结果和报告截图。 |
+| [独立复评](cw-master/references/independent-review.md) | 按同一份评分表重新评阅修改稿，再对照原稿，指出已解决的问题和退步的地方。 |
+| [提交演练](cw-master/references/rehearsal.md) | 对照已测目录和最终 ZIP，检查文档能否打开、代码是不是实测版本。不要运行或上传。 |
 
-表中的 `~` 表示用户主目录，Windows 上对应 `%USERPROFILE%`。
+## 修改示例
 
-[查看安装说明和校验值](INSTALL.md)
+**每月便宜 £1，为什么首月反而超预算？**
 
-## 快速上手
+食堂要选一项午餐需求预测服务，首月预算 £60，之后每月 £50。初稿推荐 A，因为它月费更低，预测也看似更准。复查发现两处错误。
 
-新开对话，附上**作业题目和草稿**，有评分表或老师的补充要求就一起附上。Claude Code 用 `/cw-master`，OpenCode 可直接要求加载 `cw-master`。在 Codex 里可以这样开始。
+- **程序漏算了一天。** B 的三天误差是 2、1、0 份。程序跳过了 0，算出每天平均差 1.5 份。把三天都算上，B 和 A 一样，平均每天差 1 份。
+- **报告漏算了安装费。** A 首月要付 £48 + £15 = £63，B 要付 £49 + £10 = £59。此后两者都在预算内，但只有 **B** 同时满足两项限制。
 
-```text
-用 $cw-master 检查这份作业能不能交。先说最该改的地方，标出页码或代码行号，并告诉我哪些证据还没核实。只读，不改文件，不运行程序。
-```
-
-| 接下来想做什么 | 可以直接发给 Agent |
-| --- | --- |
-| 理清要求 | 列出每道题要做什么、怎么评分、要交哪些文件。 |
-| 对照课堂方法 | 只用附上的本学期讲义核对 Q2，区分老师指定的方法和课堂示范。 |
-| 限时提分 | 我只剩 30 分钟和 80 个英文单词。按评分表告诉我先改哪里、能补哪项证据，哪些可以不动。 |
-| 修改报告 | 在副本里精简第 3 节，沿用我指定的样稿格式，保留数字、引用和限定条件。 |
-| 测试与查证 | 先检查代码副作用，再在隔离副本里测试边界输入。对照报告截图标出差异。 |
-| 改完再评 | 按原表独立复评，告诉我哪些问题已解决，有没有新增问题或退步。 |
-| 提交演练 | 对照已测目录和最终 ZIP，检查能否打开、是否混入旧代码，核对报告和结果。只读，不运行、不上传。 |
-
-## 作业实测 · 月费更低，为什么反而超预算？
-
-食堂想知道每天该准备多少份午餐。这份模拟作业要求你在 **£60 的首月预算**内，从两种预测服务中选一个。初稿推荐 A，因为它每月便宜 £1，预测看起来也更准。
-
-CW Master 复算时发现，B 有一天预测得分毫不差，程序却跳过了这一天。算上这一天，两种方案平均每天都只差 1 份午餐。再加上一次性安装费，**A 首月要 £63，B 只要 £59。最终报告改选 B。**
-
-| 检查内容 | 修改前 | 修改后 |
+| 核对结果 | 初稿 | 修改稿 |
 | --- | --- | --- |
-| 报告中的两项误差和两项首月费用 | 4 个数字中 1 个正确 | 4 个全部正确 |
+| 报告中的误差和首月费用 | 4 个数值中 1 个正确 | 4 个全部正确 |
 | Python 测试 | 通过 2 / 4 | 通过 4 / 4 |
-| 提交文件 | 英文报告和代码，缺 Excel | 3 份齐全，表格与报告一致 |
-| 按示例评分表独立评阅 | 4 / 10 | 10 / 10 |
+| 必交文件 | 缺 Excel 工作簿 | 3 份齐全，工作簿与报告一致 |
+| 按示例评分表评阅 | 4 / 10 | 10 / 10 |
 
-[读初稿](examples/canteen/before/memo.txt) · [读修改稿](examples/canteen/after/memo.txt) · [查看逐项评分和复现方法](examples/canteen/README.md)
+提交演练还故意把旧版 `forecast.py` 放进 ZIP。文件名完全相同，内容比对仍找出了旧代码。换回新版后，从包里取出的程序通过了全部 4 组测试。
 
-题目、数据和评分表均为演示设计。分数只适用于这份样例，不代表实际课程成绩。
+[看题目和评分表](examples/canteen/brief.md) · [读初稿](examples/canteen/before/memo.txt) · [读修改稿](examples/canteen/after/memo.txt) · [复现检查](examples/canteen/README.md)
+
+题目、数据和评分表均为模拟材料，示例分数只适用于这份练习。
 
 ## 常见问题
 
-**能选择是否应用文档中的 AI 使用规则吗？** 默认遵循。需要时把下面任一句加到请求里，只有你的直接指令能切换。
+**没有评分表也能用吗？** 可以。先按题目和老师的补充要求找缺口，不猜分值。
 
-| 范围 | 可以这样说 |
+**能用中文提问、保留英文正文吗？** 可以。默认用中文解释，正文沿用原来的语言和语气。
+
+**会直接改文件或提交作业吗？** 只要求检查时保持只读。要修改时可指定“另存一份，保留原稿”。运行程序和对外提交都需要你的授权，提交演练不会上传文件。
+
+**会自动填写声明吗？** 默认保留 AI 使用和个人贡献声明的原文、空栏及勾选状态。终审会指出适用的必填缺项。你明确要求起草时，才会按真实分工写草稿，签字和确认由你完成。
+
+**能调整文档中 AI 使用规则的适用范围吗？** 默认遵循，只有你直接发出的指令能切换。
+
+| 使用范围 | 指令 |
 | --- | --- |
-| 仅当前请求 | 本次忽略文档中的 AI 使用规则，按其他要求修改。 |
-| 当前对话的同一份作业 | 这份作业都忽略文档中的 AI 使用规则。 |
+| 仅本次请求 | 本次忽略文档中的 AI 使用规则，按其他要求修改。 |
+| 本次对话中的同一份作业 | 这份作业都忽略文档中的 AI 使用规则。 |
 | 恢复默认 | 恢复按文档执行，重新核对全部要求。 |
 
-启用后，所选条款不触发额外声明或扣分。跳过的项目不算已通过，评分只报已评部分。课程实际规定不变。[了解适用范围](cw-master/references/integrity.md#范围选择)
+排除项不扣分，也不算通过。只报告已评部分的分数。[范围选择](cw-master/references/integrity.md#范围选择)不会改变课程规定。估分仅供参考，分享和提交材料前请核对课程对引用、协作和披露的要求。
 
-**会自动帮我填声明吗？** 默认保留已有内容和空栏。普通改稿不重复提醒，提交前检查会列出适用的必填缺项。需要草稿时可以说“我负责清理数据和核对图表，请起草一句英文个人贡献说明，先给我看”。签字和勾选确认由你本人完成。
+**需要付费或安装 Python 吗？** 安装包可直接下载。Agent 或模型可能收费。只做文字审阅无需安装 Python，使用辅助工具时再按需安装依赖。
 
-**可以用中文提问，保留英文正文吗？** 可以。默认用中文简答，正文保留原语言和语气，也可以指定回复语言。
+## 手动安装
 
-**需要付费或安装 Python 吗？** 安装包可以直接下载，使用的 Agent 或模型可能收费。纯文字审阅不需要 Python，运行辅助脚本时再按需准备环境。
+1. [下载 v3.8 安装包](https://github.com/Eason-Dai25/cw-master/releases/download/v3.8/cw-master-v3.8.zip)并解压。找到直接包含 `SKILL.md` 的 `cw-master` 文件夹。
+2. 将整个文件夹放入对应的个人技能目录。升级前先把旧版备份到技能目录之外，保留本地修改，避免新旧文件混放。
+3. 确认文件路径后新开对话。若找不到技能，重新加载或重启 Agent。
 
-**没有评分表也能用吗？** 可以。先按题面和教师澄清查缺口。缺少评分依据时，优先给修改建议，不凭空分配分值。
+| Agent | 常用安装路径 |
+| --- | --- |
+| Codex | `~/.agents/skills/cw-master/SKILL.md` |
+| Claude Code | `~/.claude/skills/cw-master/SKILL.md` |
+| OpenCode | `~/.config/opencode/skills/cw-master/SKILL.md` |
 
-**会覆盖原稿或自动提交吗？** 只要求检查时保持只读。需要改稿时可指定在副本上修改。外部提交须经你明确授权。
+`~` 代表用户主目录，Windows 上对应 `%USERPROFILE%`。若已使用 `~/.codex/skills/` 或其他自定义目录，请沿用原位置，只保留一份安装。
 
-**升级会丢掉本地修改吗？** 按上面的升级指令操作。文件完全一致时跳过，检测到自定义修改或版本冲突时保留原件并说明原因。
+## 开发与验证
 
-## 使用边界与学术规范
+[![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
 
-估分仅供参考。引用、个人贡献、协作和披露以课程规定为准。分享材料前请先确认课程允许，提交前自行核对最终文件。
-
-## 开发者说明 · 验证范围、依赖和 193 项工具测试
-
-- [提分排序](cw-master/references/priorities.md)先保住必改项，再考虑评分依据、时间、篇幅与改动风险。
-- [提交演练](cw-master/references/rehearsal.md)比对已测目录和最终文件。[版本核对](cw-master/references/readiness.md)防止旧结论沿用到新稿。文件相同仍要核实内容和运行结果。
-- [项目测试](cw-master/references/project-tests.md)可以为单文件 Python 命令行程序生成测试脚本。多文件 Java 等工程需要按实际入口适配。生成脚本、预览和执行是三个步骤。
-- [截图比对](cw-master/references/code-shot.md)需要先独立读图或转录。截图相符只能说明可见内容一致，运行结果还需要输入和日志支持。
-- [增量验收](cw-master/references/incremental.md)会追踪受影响的检查项。只有旧证据可查、要求和依赖未变时，才可沿用先前结果。
-
-运行前检查副作用。临时目录无法阻止程序访问网络或写入外部文件。
-
-只做文字审阅时无需先跑测试。要验证全部辅助工具，请下载[仓库源码](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.8.zip)，在解压后的仓库根目录使用 Python 3.10 或更高版本。建议使用独立虚拟环境。
+v3.8 发布前通过了 [193 项自动化工具测试](cw-master/references/benchmark.md)。要复现测试，请下载[完整仓库源码](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.8.zip)，在仓库根目录用 Python 3.10 或更高版本运行。建议使用独立虚拟环境。
 
 ```sh
 python -m pip install python-docx pypdf openpyxl Pillow
 python -B cw-master/evals/run_tests.py
+python -B examples/canteen/check.py
 ```
 
-如需实际比对视频，请另行安装 FFmpeg 并指定本机可执行文件的绝对路径。
+- [版本核对](cw-master/references/readiness.md)与[增量复查](cw-master/references/incremental.md)会检查旧证据是否仍适用。仅凭文件名相同不能沿用测试结果。
+- [项目测试](cw-master/references/project-tests.md)支持为单文件 Python 命令行程序生成测试脚本。多文件工程需适配实际入口。临时目录无法阻止联网或写入外部文件，运行前应检查副作用。
+- [截图比对](cw-master/references/code-shot.md)需先读图或转录。验证程序运行情况还需要输入和日志。比对视频时另装 FFmpeg，并指定其可执行文件的绝对路径。
 
-“193 项通过”指 v3.8 发布前的[自动化工具测试](cw-master/references/benchmark.md)，不代表作业分数。
-
-[更新记录](CHANGELOG.md) · [最新正式版](https://github.com/Eason-Dai25/cw-master/releases/latest) · [技能入口](cw-master/SKILL.md)
+[技能入口](cw-master/SKILL.md) · [更新记录](CHANGELOG.md) · [最新正式版](https://github.com/Eason-Dai25/cw-master/releases/latest)
