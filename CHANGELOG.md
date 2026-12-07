@@ -2,6 +2,12 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## [v3.9](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.9) · 2026-12-08
+
+用“使用 $cw-master 完成这份 CW。”即可从现有材料开始。按每项任务的进度选择拆题、课件匹配、起草、反馈修订、复评和交付检查。缺少材料时先完成不受影响的部分。只读、局部修改和执行限制继续生效。首页保留八条进阶指令，新增十个行为评测场景和两个触发样例。
+
+Start with “Use $cw-master to complete this assignment.” The skill works from the available brief, course materials, drafts and feedback through review and delivery. Narrow requests and execution limits still apply. The eight targeted prompts remain available. Added ten behavioral scenarios and two trigger examples.
+
 ## [v3.8](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.8) · 2026-12-08
 
 - 时间或字数有限时，先排必改项和前置步骤，再按评分收益、退步风险和耗时安排其余修改。

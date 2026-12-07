@@ -1,10 +1,10 @@
 ![CW Master](assets/header.svg)
 
-[![v3.8](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.8) [![193 tests passed](assets/tests.svg)](cw-master/references/benchmark.md)
+[![v3.9](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.9) [![193 tests passed](assets/tests.svg)](cw-master/references/benchmark.md)
 
-**简体中文** · [English](README.en.md) · [常用指令](#常用指令) · [手动安装](#手动安装) · [更新记录](CHANGELOG.md)
+**简体中文** · [English](README.en.md) · [一句话开始](#一句话开始) · [进阶用法](#进阶用法) · [手动安装](#手动安装) · [更新记录](CHANGELOG.md)
 
-**CW Master 帮你撰写、修改和检查课程作业。** 只有题目时，可以从拆解要求开始写初稿。已有草稿时，可以按评分表找出漏答和证据不足的地方，修改后独立复评。编程作业还可以核对代码、运行结果、截图和提交包。
+**把作业题目发给 CW Master，一句话就能开始。** 有草稿就接着改，有老师的反馈就逐条处理。完成后复核内容和提交文件，不用自己挑选每一步的指令。
 
 ## 安装或升级
 
@@ -18,31 +18,27 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 
 已是最新版且文件一致时会跳过。发现本地修改或多个副本时会保留原件。[安装指南与校验值](INSTALL.md)
 
-## 第一次使用
+## 一句话开始
 
-新开对话，附上**作业题目**。有评分表、课件、数据、指定模板或老师的补充要求，也一起附上。按你的进度选一条指令。
-
-**从零撰写 CW**
+新开对话，附上**作业题目**，复制这一句就可以了。
 
 ```text
-请用 $cw-master 根据题目、评分表和我提供的材料撰写这份 CW。
-先拆解要求，再按指定语言和格式完成初稿，最后逐项核对评分标准。
-缺少数据或个人经历的地方请标明，其他部分继续写。
+使用 $cw-master 完成这份 CW。
 ```
 
-**检查已有草稿**
+有评分表、课件、数据、模板、草稿或老师的反馈，就一起附上。Claude Code 用 `/cw-master` 替换 `$cw-master`，OpenCode 可以直接说“请加载 cw-master，完成这份作业”。
 
-附上草稿和相关文件，然后发送下面的指令。
+- **还没动笔**，先拆解题目，匹配相关课件，再按指定语言和格式写出初稿。
+- **已有草稿**，先核对评分要求和教师反馈，再按优先级修改副本，保留原稿。
+- **准备交作业**，复核修改结果，检查报告、代码、截图和提交文件是否一致，按题目要求交付文件。
 
-```text
-请用 $cw-master 检查这份作业能不能交。不改文件，不运行程序。
-先给结论，再列出最值得改的地方，最多 3 处。
-标明位置、评分依据和具体改法。其他影响提交的问题也请列出。
-```
+缺少数据或个人经历时，先完成能做的部分，再告诉你需要补什么。运行程序需要授权，提交演练不会上传文件。[查看完整流程](cw-master/references/workflow.md)
 
-以上指令适用于 Codex。Claude Code 用 `/cw-master`，OpenCode 可以直接说“请加载 cw-master”。
+只想检查时说“**只检查这份 CW 能不能交，不改文件，不运行程序。**”
 
-## 常用指令
+## 进阶用法
+
+只想做其中一步时，再从下表选一句。
 
 | 你想做什么 | 可以直接这样说 |
 | --- | --- |
@@ -101,7 +97,7 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 
 ## 手动安装
 
-1. [下载 v3.8 安装包](https://github.com/Eason-Dai25/cw-master/releases/download/v3.8/cw-master-v3.8.zip)并解压。找到直接包含 `SKILL.md` 的 `cw-master` 文件夹。
+1. [下载 v3.9 安装包](https://github.com/Eason-Dai25/cw-master/releases/download/v3.9/cw-master-v3.9.zip)并解压。找到直接包含 `SKILL.md` 的 `cw-master` 文件夹。
 2. 将整个文件夹放入对应的个人技能目录。升级前先把旧版备份到技能目录之外，保留本地修改，避免新旧文件混放。
 3. 确认文件路径后新开对话。若找不到技能，重新加载或重启 Agent。
 
@@ -117,7 +113,7 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 
 [![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
 
-v3.8 发布前通过了 [193 项自动化工具测试](cw-master/references/benchmark.md)。要复现测试，请下载[完整仓库源码](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.8.zip)，在仓库根目录用 Python 3.10 或更高版本运行。建议使用独立虚拟环境。
+v3.9 发布前通过了 [193 项自动化工具测试](cw-master/references/benchmark.md)。要复现测试，请下载[完整仓库源码](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.9.zip)，在仓库根目录用 Python 3.10 或更高版本运行。建议使用独立虚拟环境。
 
 ```sh
 python -m pip install python-docx pypdf openpyxl Pillow

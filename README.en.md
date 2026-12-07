@@ -1,10 +1,10 @@
 ![CW Master](assets/header.svg)
 
-[![v3.8](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.8) [![193 tests passed](assets/tests.svg)](cw-master/references/benchmark.md)
+[![v3.9](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.9) [![193 tests passed](assets/tests.svg)](cw-master/references/benchmark.md)
 
-[简体中文](README.md) · **English** · [Example prompts](#example-prompts) · [Manual installation](#manual-installation) · [Changelog](CHANGELOG.md)
+[简体中文](README.md) · **English** · [Quick start](#quick-start) · [Advanced prompts](#advanced-prompts) · [Manual installation](#manual-installation) · [Changelog](CHANGELOG.md)
 
-**CW Master helps you draft, revise and review coursework.** Start with the brief to write a first draft, or check an existing draft against the rubric and get an independent review after revisions. For programming assignments, you can also check that the code, results, screenshots and submission files agree.
+**Give CW Master the assignment brief and start with one prompt.** It picks up from your draft, works through instructor feedback and checks the finished files. You can leave the order of the steps to the agent.
 
 ## Install or upgrade
 
@@ -18,33 +18,27 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 
 An identical installation is left untouched. If the agent finds local edits or multiple copies, it preserves them and reports the conflict. [Installation guide and checksum](INSTALL.md)
 
-## Getting started
+## Quick start
 
-Start a new chat and attach **the assignment brief**. Include any rubric, lecture notes, data, required template or instructor clarifications. Choose the prompt that fits your progress.
-
-**Draft coursework from scratch**
+Start a new chat, attach **the assignment brief** and send this one line.
 
 ```text
-Use $cw-master to draft this assignment from the brief, rubric and my materials.
-Break down the requirements, write the first draft in the requested language
-and format, then check it against each criterion. Flag any missing data or
-personal experiences I need to supply and continue with the remaining sections.
+Use $cw-master to complete this assignment.
 ```
 
-**Review an existing draft**
+Include any rubric, lecture notes, data, template, draft or instructor feedback you have. In Claude Code, replace `$cw-master` with `/cw-master`. In OpenCode, say “Load cw-master and complete this assignment.”
 
-Attach your draft and supporting files, then send this prompt.
+- **Starting from scratch?** CW Master breaks down the brief, matches relevant course materials and drafts the work in the required language and format.
+- **Already have a draft?** It checks the rubric and feedback, then revises a copy in priority order and preserves the original.
+- **Getting ready to submit?** It reviews changes, checks the report against code, screenshots and other files, and prepares the deliverables in the requested format.
 
-```text
-Use $cw-master to check whether my work is ready to submit. Reply in English.
-Give the verdict first, then prioritize up to three fixes. For each, cite the page
-or line, the relevant criterion and the smallest change that would address it.
-Flag any other blockers. Do not edit files or run code.
-```
+If data or personal experience is missing, it completes the parts it can and tells you what to supply. Running code requires authorization. A submission rehearsal never uploads files. [See the full workflow](cw-master/references/workflow.md)
 
-These prompts use Codex. In Claude Code, use `/cw-master`. In OpenCode, ask the agent to load `cw-master`.
+For a read-only review, say “**Check whether this assignment is ready to submit. Do not edit files or run code.**”
 
-## Example prompts
+## Advanced prompts
+
+Choose a prompt below only if you want a particular step.
 
 | Goal | Try asking |
 | --- | --- |
@@ -105,7 +99,7 @@ Excluded items remain unassessed and incur no deduction. Scores cover only the c
 
 ## Manual installation
 
-1. [Download v3.8](https://github.com/Eason-Dai25/cw-master/releases/download/v3.8/cw-master-v3.8.zip) and unzip it. Find the `cw-master` folder that directly contains `SKILL.md`.
+1. [Download v3.9](https://github.com/Eason-Dai25/cw-master/releases/download/v3.9/cw-master-v3.9.zip) and unzip it. Find the `cw-master` folder that directly contains `SKILL.md`.
 2. Put that folder in your personal skills directory. When upgrading, back up the old copy outside the skills directory first. Preserve local edits and keep the two versions separate.
 3. Check the path below and start a new chat. Reload or restart the agent if the skill is missing.
 
@@ -121,7 +115,7 @@ Here `~` means your home directory, or `%USERPROFILE%` on Windows. If you alread
 
 [![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
 
-The v3.8 package passed [193 automated tool tests](cw-master/references/benchmark.md). To repeat them, download the [repository source](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.8.zip). Run these commands from its root with Python 3.10 or later, preferably in a virtual environment.
+The v3.9 package passed [193 automated tool tests](cw-master/references/benchmark.md). To repeat them, download the [repository source](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.9.zip). Run these commands from its root with Python 3.10 or later, preferably in a virtual environment.
 
 ```sh
 python -m pip install python-docx pypdf openpyxl Pillow
