@@ -4,7 +4,7 @@
 
 [简体中文](README.md) · **English** · [Example prompts](#example-prompts) · [Manual installation](#manual-installation) · [Changelog](CHANGELOG.md)
 
-**CW Master helps you review and revise coursework against a rubric.** Share the brief and your draft to find missed questions, unsupported claims and the fixes worth making first. For programming assignments, you can also check that the code, results, screenshots and submission files agree.
+**CW Master helps you draft, revise and review coursework.** Start with the brief to write a first draft, or check an existing draft against the rubric and get an independent review after revisions. For programming assignments, you can also check that the code, results, screenshots and submission files agree.
 
 ## Install or upgrade
 
@@ -18,9 +18,22 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 
 An identical installation is left untouched. If the agent finds local edits or multiple copies, it preserves them and reports the conflict. [Installation guide and checksum](INSTALL.md)
 
-## First review
+## Getting started
 
-Start a new chat and attach **the brief and your draft**. Include the rubric, instructor clarifications and required template if available. If you haven't started writing, send the brief alone and ask for a task breakdown.
+Start a new chat and attach **the assignment brief**. Include any rubric, lecture notes, data, required template or instructor clarifications. Choose the prompt that fits your progress.
+
+**Draft coursework from scratch**
+
+```text
+Use $cw-master to draft this assignment from the brief, rubric and my materials.
+Break down the requirements, write the first draft in the requested language
+and format, then check it against each criterion. Flag any missing data or
+personal experiences I need to supply and continue with the remaining sections.
+```
+
+**Review an existing draft**
+
+Attach your draft and supporting files, then send this prompt.
 
 ```text
 Use $cw-master to check whether my work is ready to submit. Reply in English.
@@ -29,7 +42,7 @@ or line, the relevant criterion and the smallest change that would address it.
 Flag any other blockers. Do not edit files or run code.
 ```
 
-This example uses Codex. In Claude Code, use `/cw-master`. In OpenCode, ask the agent to load `cw-master`.
+These prompts use Codex. In Claude Code, use `/cw-master`. In OpenCode, ask the agent to load `cw-master`.
 
 ## Example prompts
 
@@ -38,6 +51,7 @@ This example uses Codex. In Claude Code, use `/cw-master`. In OpenCode, ask the 
 | [Understand the brief](cw-master/references/review.md) | For each question, list the task, marks, evidence and files I need to submit. |
 | [Check lecture materials](cw-master/references/course-materials.md) | Use only this term’s slides. Which methods are required for Q2 and which are examples? |
 | [Prioritize revisions](cw-master/references/priorities.md) | I have 30 minutes and 80 words left. What should I change first? What can I leave alone? |
+| [Draft coursework](cw-master/references/writing.md) | Write a complete first draft using the brief, rubric and attached materials. Follow the required structure and flag any missing information I need to supply. |
 | [Revise a report](cw-master/references/writing.md) | Shorten section 3 in a copy. Keep my tone, key figures, citations and qualifications. |
 | [Test the code](cw-master/references/project-tests.md) | Check for side effects, then run boundary cases in an isolated copy. Compare the output with my screenshots. |
 | [Get a second review](cw-master/references/independent-review.md) | Reassess the revision independently using the same rubric. Then compare drafts and flag fixes and regressions. |

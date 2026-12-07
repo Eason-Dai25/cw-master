@@ -4,7 +4,7 @@
 
 **简体中文** · [English](README.en.md) · [常用指令](#常用指令) · [手动安装](#手动安装) · [更新记录](CHANGELOG.md)
 
-**CW Master 帮你按评分表检查和修改课程作业。** 附上题目和草稿，就能查出哪些要求还没满足、哪里缺少证据、先改什么最值得。改完可以独立复评，也能核对代码、运行结果、报告截图和提交包。
+**CW Master 帮你撰写、修改和检查课程作业。** 只有题目时，可以从拆解要求开始写初稿。已有草稿时，可以按评分表找出漏答和证据不足的地方，修改后独立复评。编程作业还可以核对代码、运行结果、截图和提交包。
 
 ## 安装或升级
 
@@ -20,7 +20,19 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 
 ## 第一次使用
 
-新开对话，附上**作业题目和草稿**。有评分表、老师的补充要求或指定模板，也一起附上。还没动笔时，只给题目就能先拆解要求。
+新开对话，附上**作业题目**。有评分表、课件、数据、指定模板或老师的补充要求，也一起附上。按你的进度选一条指令。
+
+**从零撰写 CW**
+
+```text
+请用 $cw-master 根据题目、评分表和我提供的材料撰写这份 CW。
+先拆解要求，再按指定语言和格式完成初稿，最后逐项核对评分标准。
+缺少数据或个人经历的地方请标明，其他部分继续写。
+```
+
+**检查已有草稿**
+
+附上草稿和相关文件，然后发送下面的指令。
 
 ```text
 请用 $cw-master 检查这份作业能不能交。不改文件，不运行程序。
@@ -28,7 +40,7 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 标明位置、评分依据和具体改法。其他影响提交的问题也请列出。
 ```
 
-上例适用于 Codex。Claude Code 用 `/cw-master`，OpenCode 可以直接说“请加载 cw-master”。
+以上指令适用于 Codex。Claude Code 用 `/cw-master`，OpenCode 可以直接说“请加载 cw-master”。
 
 ## 常用指令
 
@@ -37,6 +49,7 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 | [拆解题目](cw-master/references/review.md) | 按题号列出要回答的问题、分值、需要的证据和必交文件。 |
 | [核对课件](cw-master/references/course-materials.md) | 只看本学期讲义。Q2 哪些方法是老师指定的，哪些只是课堂示例？ |
 | [安排修改顺序](cw-master/references/priorities.md) | 只剩 30 分钟，还能写 80 个英文单词。先改哪里？哪些可以保留？ |
+| [撰写 CW](cw-master/references/writing.md) | 根据题目、评分表和所附材料，从零写出完整初稿。按要求组织各节，标出需要我补充的资料。 |
 | [修改报告](cw-master/references/writing.md) | 在副本里精简第 3 节。保留英文语气、关键数字、引用和结论成立的条件。 |
 | [测试程序](cw-master/references/project-tests.md) | 先检查运行风险，再在隔离副本中测试边界输入。逐项核对结果和报告截图。 |
 | [独立复评](cw-master/references/independent-review.md) | 按同一份评分表重新评阅修改稿，再对照原稿，指出已解决的问题和退步的地方。 |
