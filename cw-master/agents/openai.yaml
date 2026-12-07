@@ -1,6 +1,6 @@
 interface:
-  display_name: "CW Master v3.7 · 课程作业助手"
-  short_description: "按课件和评分表改稿、测试程序、独立复评，追踪新旧问题并核对提交材料"
+  display_name: "CW Master v3.7.1 · 课程作业助手"
+  short_description: "按课件和评分表改稿、测试与复评，可选择本次是否应用文档中的 AI 使用规则"
   icon_small: "./assets/icon-small.png"
   icon_large: "./assets/logo.svg"
   brand_color: "#08776F"

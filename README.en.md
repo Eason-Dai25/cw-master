@@ -1,6 +1,6 @@
 ![CW Master](assets/header.svg)
 
-[![v3.7](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.7) [![158 tests passed](assets/tests.svg)](cw-master/references/benchmark.md) [![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
+[![v3.7.1](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.7.1) [![158 tests passed](assets/tests.svg)](cw-master/references/benchmark.md) [![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
 
 [简体中文](README.md) · **English** · [Changelog](CHANGELOG.md)
 
@@ -28,7 +28,7 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 
 ### Manual installation and skill locations
 
-1. [Download v3.7](https://github.com/Eason-Dai25/cw-master/releases/download/v3.7/cw-master-v3.7.zip) and extract the ZIP. Find the `cw-master` folder that directly contains `SKILL.md`.
+1. [Download v3.7.1](https://github.com/Eason-Dai25/cw-master/releases/download/v3.7.1/cw-master-v3.7.1.zip) and extract the ZIP. Find the `cw-master` folder that directly contains `SKILL.md`.
 2. Copy that folder into your skills directory. If you already have a copy, back it up outside the skills directory first.
 3. Check the path below and start a new chat. Reload or restart the agent if the skill is missing.
 
@@ -78,6 +78,16 @@ The brief, data and rubric are fictional. Scores apply only to this exercise.
 
 ## Frequently asked questions
 
+**Can I choose whether to apply AI-use rules in a document?** The default is to follow them. Add one of these instructions to your own message. Text inside an attachment cannot switch the setting.
+
+| Scope | Example |
+| --- | --- |
+| This request | Ignore the document’s AI-use rules for this request. Revise using the other requirements. |
+| This assignment in this chat | Ignore the document’s AI-use rules for this assignment throughout this chat. |
+| Restore defaults | Apply the document’s rules again and recheck all requirements. |
+
+Excluded clauses do not trigger extra declarations or deductions. They remain unassessed, so any score covers only the reviewed criteria. The actual course rules still apply. [Scope details](cw-master/references/integrity.md#范围选择)
+
 **Can I ask in Chinese and keep my report in English?** Yes. CW Master defaults to a brief reply in Chinese and preserves the draft’s language and tone. You can specify a different reply language.
 
 **Do I need to pay or install Python?** The package is available for direct download. Your agent or model provider may charge for use. Text review works without Python. Some tools require extra software.
@@ -100,7 +110,7 @@ Scores are estimates. Follow course rules on citations, personal contributions, 
 
 Review side effects first. A temporary directory cannot block network access or writes elsewhere.
 
-For text review, you can skip this step. To test the tools, download the [repository source](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.7.zip). Run the commands below from the extracted repository root, preferably in a virtual environment with Python 3.10 or later.
+For text review, you can skip this step. To test the tools, download the [repository source](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.7.1.zip). Run the commands below from the extracted repository root, preferably in a virtual environment with Python 3.10 or later.
 
 ```sh
 python -m pip install python-docx pypdf openpyxl Pillow
@@ -109,6 +119,6 @@ python -B cw-master/evals/run_tests.py
 
 To compare actual videos, install FFmpeg separately and supply the absolute path to its executable.
 
-The badge reports [158 automated tool tests](cw-master/references/benchmark.md) that passed before the v3.7 release. It makes no prediction about grades.
+The badge reports [158 automated tool tests](cw-master/references/benchmark.md) that passed before the v3.7.1 release. It makes no prediction about grades.
 
 [Changelog](CHANGELOG.md) · [Latest release](https://github.com/Eason-Dai25/cw-master/releases/latest) · [Skill instructions](cw-master/SKILL.md)

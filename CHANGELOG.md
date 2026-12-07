@@ -2,6 +2,12 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## [v3.7.1](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.7.1) · 2026-12-08
+
+默认按文档处理 AI 使用条款。用户可以限定一次请求或本对话的同一作业，也可随时恢复。写作、评分、复评和提交核对使用相同范围。排除项不计零分或通过。新增 C73–C78 六个行为场景。
+
+Users can now exclude document AI-use rules for one request or one assignment in the current chat and restore them at any time. By default, the rules apply. Writing, scoring, reassessment and submission checks use the same scope. Excluded items remain unassessed. Added six behavioral scenarios.
+
 ## [v3.7](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.7) · 2026-12-08
 
 - 读题时定点检查图表、公式和 OCR 疑点。按题匹配本学期讲义或课堂代码，分清指定方法与课堂示范。获准后可参考本人往期作业的格式。
