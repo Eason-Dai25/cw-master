@@ -19,24 +19,24 @@ The target is exactly `<skills directory>/cw-master/SKILL.md`. Check all active 
 
 Before downloading, follow [GitHub Releases latest](https://github.com/Eason-Dai25/cw-master/releases/latest) or read the [latest release API](https://api.github.com/repos/Eason-Dai25/cw-master/releases/latest). Check the stable tag, ZIP name and any published SHA-256 against the pins below. If they disagree, refresh the [fixed guide URL](https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md) once and repeat the check using the refreshed pins. If the release cannot be confirmed or a conflict remains, stop without changing the installation. Never guess a new URL or checksum.
 
-- Version: `v3.7.2`
-- Package: https://github.com/Eason-Dai25/cw-master/releases/download/v3.7.2/cw-master-v3.7.2.zip
-- ZIP SHA-256: `755e5ce7ba3e8e2dc9fd6f23e26b9b008d4b97c12706e7d89aa6f078c0609c08`
-- Source: https://github.com/Eason-Dai25/cw-master/tree/0b36b710a7f32309e9bdfe900e280e5bfa9c43ca/cw-master
+- Version: `v3.8`
+- Package: https://github.com/Eason-Dai25/cw-master/releases/download/v3.8/cw-master-v3.8.zip
+- ZIP SHA-256: `d621bb819cbd4f72ba38ead264fb8760d4ba481a5f73ac54a9f6439355119811`
+- Source: https://github.com/Eason-Dai25/cw-master/tree/002dbf071f60e29824a3a60b4114a837c168d537/cw-master
 
 Stage outside all scanned skill directories on the target volume. Download into a fresh temporary directory over HTTPS. Verify the ZIP's SHA-256 **before** extracting. Stop on a mismatch. Extract only the single `cw-master/` tree. Reject absolute paths, traversal, duplicate paths, links and special files. Apply the same checks to any older ZIP used for comparison.
 
 If the release download is unavailable or the host requires a native installer, use the pinned source above. For example, with the bundled Codex skill installer, run this from its scripts directory, substituting a new empty staging directory for STAGING.
 
 ```sh
-python install-skill-from-github.py --repo Eason-Dai25/cw-master --ref 0b36b710a7f32309e9bdfe900e280e5bfa9c43ca --path cw-master --dest STAGING
+python install-skill-from-github.py --repo Eason-Dai25/cw-master --ref 002dbf071f60e29824a3a60b4114a837c168d537 --path cw-master --dest STAGING
 ```
 
 Alternatively, fetch that exact commit using Git, confirm its full commit ID and export just its `cw-master/` subtree. Do not substitute a moving branch or compare a GitHub source archive against the release ZIP hash. No downloaded code, dependency installation, credentials or coursework files are needed to install this skill.
 
 ## 3. Decide whether to change anything
 
-Confirm 80 regular files in staging. Check `SKILL.md` for `name: cw-master` and `# CW Master v3.7.2`. Require `agents/openai.yaml`, `assets/icon-small.png`, `assets/logo.svg`, `references/review.md`, `scripts/readiness.py` and `evals/run_tests.py`. Record all relative paths and each file's SHA-256, including hidden files. Use this full comparison for every tree check below. Never follow links or junctions.
+Confirm 88 regular files in staging. Check `SKILL.md` for `name: cw-master` and `# CW Master v3.8`. Require `agents/openai.yaml`, `assets/icon-small.png`, `assets/logo.svg`, `references/review.md`, `scripts/readiness.py` and `evals/run_tests.py`. Record all relative paths and each file's SHA-256, including hidden files. Use this full comparison for every tree check below. Never follow links or junctions.
 
 | Installed state | Action |
 | --- | --- |
@@ -46,7 +46,7 @@ Confirm 80 regular files in staging. Check `SKILL.md` for `name: cw-master` and 
 | Older version, explicit upgrade request | Verify the old copy against its own release as described below. |
 | Same version with differences, newer, unknown or unreadable version | Preserve the folder and report the reason. Never downgrade. |
 
-Read the version from the installed `SKILL.md` heading. Compare numeric components, treating an omitted patch as zero. A heading alone cannot establish that a copy is unmodified. For an upgrade, obtain the matching ZIP from [this repository's releases](https://github.com/Eason-Dai25/cw-master/releases) in separate staging. Verify its published SHA-256 and check its skill name and version. For example, `cw-master-v3.7.1.zip` has SHA-256 `29807a6639b598d223210754790630b92cb7a00626eb44e503c2fcd164242bdb`. If the baseline is unavailable, or any installed path is added, missing or changed, stop and report the differences. Preserve all local edits.
+Read the version from the installed `SKILL.md` heading. Compare numeric components, treating an omitted patch as zero. A heading alone cannot establish that a copy is unmodified. For an upgrade, obtain the matching ZIP from [this repository's releases](https://github.com/Eason-Dai25/cw-master/releases) in separate staging. Verify its published SHA-256 and check its skill name and version. For example, `cw-master-v3.7.2.zip` has SHA-256 `755e5ce7ba3e8e2dc9fd6f23e26b9b008d4b97c12706e7d89aa6f078c0609c08`. If the baseline is unavailable, or any installed path is added, missing or changed, stop and report the differences. Preserve all local edits.
 
 ## 4. Install, verify and recover
 
