@@ -17,6 +17,7 @@ MAX_EXPANDED = 512 * 1024**2
 MAX_XML = 4 * 1024**2
 MAX_BUFFERED_MEMBER = 32 * 1024**2
 MAX_ENTRIES = 10000
+COURSE_SOURCES = frozenset({"brief", "clarification", "rubric", "portal"})
 
 
 def linked(p):
@@ -59,10 +60,26 @@ def no_duplicate(pairs):
     return out
 
 
-def manifest(path):
+def manifest_basis(value):
+    """Check the caller's description of the list, never certify its source."""
+    if not isinstance(value, dict) or set(value) - {"source", "locator", "complete"}:
+        raise ValueError("invalid_manifest_basis")
+    source = value.get("source", "unknown")
+    locator = value.get("locator", "")
+    complete = value.get("complete", False)
+    if (not isinstance(source, str) or source not in COURSE_SOURCES | {"directory", "unknown"}
+            or not isinstance(locator, str) or type(complete) is not bool):
+        raise ValueError("invalid_manifest_basis")
+    located = bool(locator.strip())
+    return dict(source=source, located=located, complete=complete,
+                eligible=source in COURSE_SOURCES and located and complete)
+
+
+def manifest(path, *, include_basis=False):
     data = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=no_duplicate)
-    if not isinstance(data, dict) or set(data) - {"required", "archives"}:
+    if not isinstance(data, dict) or set(data) - {"required", "archives", "basis"}:
         raise ValueError("invalid_manifest")
+    basis = manifest_basis(data.get("basis", {}))
     required, archives = data.get("required"), data.get("archives", {})
     if not isinstance(archives, dict):
         raise ValueError("invalid_archives")
@@ -72,7 +89,7 @@ def manifest(path):
             raise ValueError("invalid_file_list")
     if any(k not in required or not k.lower().endswith(".zip") for k in archives):
         raise ValueError("archive_not_in_required")
-    return required, archives
+    return (required, archives, basis) if include_basis else (required, archives)
 
 
 def tags(z, name):
@@ -327,6 +344,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory")
     parser.add_argument("manifest")
+    parser.add_argument("--formal", action="store_true",
+                        help="Require a complete list with a course source and locator.")
     parser.add_argument("--anonymous", action="store_true")
     parser.add_argument("--inspect-pdf", action="store_true", help="Use optional pypdf for trusted local PDFs.")
     args = parser.parse_args()
@@ -334,8 +353,16 @@ def main():
         root, plan = local_path(args.directory), local_path(args.manifest)
         if not root.is_dir() or not plan.is_file() or any(root.samefile(p) for p in plan.parents):
             raise ValueError("use_separate_root_and_manifest")
-        required, archives = manifest(plan)
+        required, archives, basis = manifest(plan, include_basis=True)
         result = Audit(args.anonymous, args.inspect_pdf).run(root, required, archives)
+        result["basis"] = basis
+        result["scope"] = "structure_only"
+        if args.formal:
+            if basis["eligible"]:
+                result["scope"] = "declared_file_list_and_structure"
+            else:
+                result["status"] = "review"
+                result["errors"].append({"file": "", "issue": "manifest_basis_incomplete"})
         print(json.dumps(result, ensure_ascii=True))
         return int(bool(result["errors"]))
     except (OSError, RuntimeError, ValueError, OverflowError, RecursionError) as exc:

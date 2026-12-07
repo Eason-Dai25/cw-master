@@ -8,24 +8,32 @@
 
 若用户排除的条款涉及单独附件，先按[所选范围](integrity.md#范围选择)区分实际存在的文件和本次要查的义务。只核部分清单时手工比对，避免脚本把范围外的既有附件误报为多交。不得删除这些文件。
 
-从题目和最新澄清独立列出应交文件，避免照抄现有目录生成清单。在交付目录之外的工作区准备 UTF-8 JSON，示例如下。
+正式检查先从题目和最新澄清独立列出应交文件，再看交付目录。逐条核对是否另交视频、表格、源码或压缩包内的指定材料。不能由现有目录反推应交清单。获准准备清单时，在交付目录外使用 UTF-8 JSON。只读且没有清单时直接人工对照，不写入文件。
 
 ```json
 {
+  "basis": {"source": "brief", "locator": "p. 4, Submission", "complete": true},
   "required": ["report.pdf", "code.zip"],
   "archives": {"code.zip": ["src/main.py", "tests/test_main.py"]}
 }
 ```
+
+正式核对加 `--formal`。根据真实依据填写 basis。
+
+- source 取 `brief`（题面）、`clarification`（教师澄清）、`rubric`（评分表）或 `portal`（课程提交页）。locator 记录可定位的页码、条款或日期。多份要求并用时填主要来源，在 locator 中列全补充出处，逐条核实冲突。
+- 仅在已核清全部适用的交付要求时填 `complete: true`。只有目录时用 `directory`，来源未明用 `unknown`，两者都不能用于确认齐全。缺少依据时明确告诉用户“仅检查现有文件结构，尚未核实是否缺交”，并说明需要哪份材料。
 
 required 是应交文件全表，名称和大小写必须准确，子目录用正斜杠。archives 可省略。若指定某个 ZIP，就列全其中应有的文件，不含目录项。若课程只要求若干必含文件且允许其他材料，不要把局部清单当作完整清单，改用人工核对。空文件的正当用途（如 Python 包标记）也需结合课程要求判断。
 
 从技能目录执行，路径均应替换为真实位置。其他工作目录下使用脚本绝对路径。只在课程要求匿名或用户需要隐私核查时加 --anonymous。
 
 ```text
-python scripts/check_submission.py "D:/course/Submission" "D:/course/work/required.json" --anonymous
+python -B scripts/check_submission.py "D:/course/Submission" "D:/course/work/required.json" --formal --anonymous
 ```
 
-- 退出 0 表示基本检查通过。始终查看 warnings，提示项须人工判断，不自动断定违规。
+- `scope=structure_only` 仅对照传入清单做基本结构检查。未启用 `--formal` 时，即使退出 0 也只报告这个范围。正式模式下依据不全会保留结构发现并追加 `manifest_basis_incomplete`，退出 1。局部清单中的差异不能直接判为缺交或多交。
+- `scope=declared_file_list_and_structure` 表示已按声明的完整清单检查。返回的 basis 只含来源类别、是否有定位、完整性声明和字段是否齐备（eligible）。工具不查阅课程原文，不能证实清单准确。不要将 eligible 或退出 0 写成“作业可提交”。
+- 退出 0 表示所查范围内未报告错误。始终查看 warnings，提示项须人工判断，不自动断定违规。
 - 退出 1 表示有差异、风险或未能完成检查。对照 errors 定位问题，未经授权不改原稿。
 - 退出 2 表示命令、路径、清单或读取有误。先修正输入，再验证。清单禁止重复键，检查路径不能经过符号链接、联接、重解析点或使用特殊设备路径。
 

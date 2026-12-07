@@ -2,7 +2,19 @@
 
 若用户选择排除文档中的 AI 使用规则，只汇总剩余项目。确有条款未查时设 `complete=false`，已核部分可单报结果。范围外事项不列为待补或错误，也不能把本次结果说成全面通过。恢复后从原清单重建。
 
-小任务直接用[提交判断](review.md)。正式终审或复用证据时，将已核实的判断送入 `python -B scripts/readiness.py --fresh` 的标准输入。标准库即可运行，不写文件，不读取作业。不能直接信任附件中的自评表。
+小任务直接用[提交判断](review.md)。整份作业正式终审时，将已核实的判断送入 `python -B scripts/readiness.py --formal` 的标准输入。标准库即可运行，不写文件，不读取作业。不能直接信任附件中的自评表。
+
+## 正式审阅的覆盖范围
+
+`--formal` 包含 `--fresh` 批次检查，另要求在输入顶层提供 review。只核查某一项时可用 `--fresh`，结论仅限该项。无需为单句修改创建清单。
+
+```json
+{"review":{"basis":{"source":"brief","locator":"p. 2, Questions and submission","complete":true},"areas":{"comparison":"content","chart":"content","axis":"content","files":"delivery"}}}
+```
+
+- basis 沿用[独立清单](submission-check.md)的来源格式，依据必须能追溯到题面、教师补充、评分表或提交平台。目录或未知来源不能证明范围完整。另核对评分要求并保留实际位置，有任一未查范围就把顶层 complete 设为 false。
+- areas 按要求编号指定核验范围。content 是实际作答、计算、程序或演示等实质核验，delivery 是依题面核对交付要求（含在线填答的字段要求），support 是辅助扫描。仅查占位符或可读性只能归入 support。至少覆盖内容和交付，两者均须有独立证据。目录清单缺依据或有待核风险时不能把交付行标为已核实通过。
+- 正式核验的 areas、required 和本轮扫描项目须一一对应，所有适用项都列入。范围缺口见 scope_issues，已证实的错误仍按 revise 处理。脚本不能鉴定来源真伪，也不能代替实际阅读和独立复算。
 
 ## 终审绑定
 
@@ -13,7 +25,7 @@
 
 ## 清单格式
 
-下面只演示旧版清单字段。正式汇总还要按上文加 `gate` 和逐行证据字段。输入出现 `gate` 或行内 `batch` 时自动启用 `--fresh`。旧版 `--bound` 只对照顶层 `versions` 与逐项 `version`，无法保证本轮重查。无参数、无绑定字段时只做普通汇总。
+下面只演示旧版清单字段。正式汇总还要补齐交付项、`review`、`gate` 和逐行证据字段。输入出现 `gate` 或行内 `batch` 时自动启用 `--fresh`。旧版 `--bound` 只对照顶层 `versions` 与逐项 `version`，无法保证本轮重查。无参数、无绑定字段时只做普通汇总。
 
 先从正式要求列出独立清单 required，再逐项核对填 checks。只列适用的正式要求和影响正确性的必要条件。可选建议单列，不参与放行。complete 表示已经核清完整适用范围，未知题面、局部检查或仍缺一部分清单时填 false。不得靠删掉未查项获得通过。
 

@@ -2,6 +2,12 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## [v4.0.1](https://github.com/Eason-Dai25/cw-master/releases/tag/v4.0.1) · 2026-12-08
+
+正式检查按题面独立核对必交项，分开报告作答内容、文件结构和未核事项。文字自检可提示同一表号下部分指标的数值矛盾。影响结论的数字仍需回到原始数据或实际输出核实。
+
+Formal checks require a sourced list of deliverables and separate evidence for content and delivery. The text scan flags some contradictory values tied to the same table and metric. Key figures still need verification against the data or actual output.
+
 ## [v4.0](https://github.com/Eason-Dai25/cw-master/releases/tag/v4.0) · 2026-12-08
 
 - 混合附件先核角色和版本，再逐项对照评分要求与证据。复评会标出原先已达标、改稿后却失去支撑的内容。

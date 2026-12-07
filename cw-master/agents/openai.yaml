@@ -1,5 +1,5 @@
 interface:
-  display_name: "CW Master v4.0 · 课程作业助手"
+  display_name: "CW Master v4.0.1 · 课程作业助手"
   short_description: "从题目或草稿开始，按评分点核对证据、优先改关键问题并复查交付文件"
   icon_small: "./assets/icon-small.png"
   icon_large: "./assets/logo.svg"

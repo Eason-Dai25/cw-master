@@ -1,5 +1,6 @@
 """Read-only final text checks for explicitly named local coursework files."""
 import argparse
+from decimal import Decimal
 from io import BytesIO
 import json
 import logging
@@ -32,15 +33,77 @@ MAX_FILE = 64 * 1024**2
 MAX_FLAGS = 100
 
 
-def check_text(text, where, flag):
+METRICS = {
+    "mean": ("mean", "average", "平均值", "均值"),
+    "median": ("median", "中位数"),
+    "mae": ("mae", "平均绝对误差"),
+    "rmse": ("rmse", "均方根误差"),
+    "accuracy": ("accuracy", "准确率"),
+}
+ALIASES = {alias: key for key, names in METRICS.items() for alias in names}
+METRIC = "(" + "|".join(ALIASES) + ")"
+TABLE = r"(?:table\s*|表\s*)([0-9]{1,4}(?:\.[0-9]{1,3})?)"
+VALUE = (r"\s*(?:=|:|is|was|为|是)\s*"
+         r"([+-]?(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?)"
+         r"\s*(%|kg|g|m|cm|mm|ms|s|千克|克|米|秒)?")
+FORWARD = re.compile(TABLE + r"\s*(?::|中的|的|中|shows\s+(?:the\s+)?)?\s*" + METRIC + VALUE, re.I | re.ASCII)
+REVERSE = re.compile(r"(?:the\s+)?" + METRIC + r"\s*(?:in|of|from|见)\s*" + TABLE + VALUE, re.I | re.ASCII)
+END = re.compile(r"[。!?！？]|\.(?=\s|$)|$")
+CONTEXT = re.compile(r"^(?:#{1,6}\s|(?:group|cohort|period|quarter|year|sample|model|case|"
+                     r"scenario|chapter)\b|(?:19|20)[0-9]{2}\b|[A-Z0-9]组|第.{1,6}[组季期章])", re.I)
+
+
+class Claims:
+    """Compare only simple, explicit table references within the same file."""
+    def __init__(self):
+        self.first = {}
+        self.pairs = 0
+
+    def observe(self, text, where, flag):
+        if CONTEXT.match(text.lstrip()):
+            self.first.clear()
+            return
+        if "表" not in text and "table" not in text.casefold():
+            return
+        start = 0
+        for end in END.finditer(text):
+            sentence = text[start:end.start()].strip() if end.start() - start <= 200 else ""
+            start = end.end()
+            if not sentence:
+                continue
+            match = FORWARD.fullmatch(sentence)
+            if match:
+                table, metric, value, unit = match.groups()
+            else:
+                match = REVERSE.fullmatch(sentence)
+                if not match:
+                    continue
+                metric, table, value, unit = match.groups()
+            key = (table, ALIASES[metric.casefold()], unit)
+            number = Decimal(value.replace(",", ""))
+            if key in self.first:
+                self.pairs += 1
+                original, location = self.first[key]
+                if number != original:
+                    flag(where, "check_numeric_claim", location)
+            elif len(self.first) < 4096:
+                self.first[key] = (number, where)
+            else:
+                flag("file", "numeric_check_limit")
+                return
+
+
+def check_text(text, where, flag, claims):
     text = unicodedata.normalize("NFKC", text).replace("\u200b", "")
     if PLACEHOLDER.search(text):
         flag(where, "placeholder")
     if BROKEN.search(text):
         flag(where, "broken_reference")
+    if not where.startswith(("header", "footer", "footnotes", "endnotes", "comments")):
+        claims.observe(text, where, flag)
 
 
-def check_plain(text, md, flag):
+def check_plain(text, md, flag, claims):
     anchors, refs, fence = set(), [], None
     if not text.strip():
         flag("file", "no_readable_text")
@@ -65,7 +128,7 @@ def check_plain(text, md, flag):
             anchors.update(re.findall(r'<(?:a|h[1-6])\s+(?:id|name)=["\']([^"\']+)["\']', line, re.I))
             for target in re.findall(r"\]\(#([^\s)]+)\)", line):
                 refs.append((where, unquote(target)))
-        check_text(line, where, flag)
+        check_text(line, where, flag, claims)
     if fence:
         flag("file", "unclosed_code_fence")
     for where, target in refs:
@@ -73,7 +136,7 @@ def check_plain(text, md, flag):
             flag(where, "check_internal_anchor")
 
 
-def check_word(stream, flag):
+def check_word(stream, flag, claims):
     bookmarks, refs, visible = set(), [], False
     with ZipFile(stream) as doc:
         names = doc.namelist()
@@ -99,7 +162,7 @@ def check_word(stream, flag):
             for tag, el in nodes:
                 if tag == "p":
                     if text:
-                        check_text("".join(text), where, flag)
+                        check_text("".join(text), where, flag, claims)
                     n += 1
                     where = match[1] + ":p" + str(n)
                     text = []
@@ -129,7 +192,7 @@ def check_word(stream, flag):
                 elif tag == "showingPlcHdr" and el.get(ns + "val", "1") not in ("0", "false", "off"):
                     flag(where, "placeholder")
             if text:
-                check_text("".join(text), where, flag)
+                check_text("".join(text), where, flag, claims)
             if instructions:
                 flag(match[1], "incomplete_field")
     if not visible:
@@ -139,7 +202,7 @@ def check_word(stream, flag):
             flag(where, "check_internal_anchor")
 
 
-def check_pdf(stream, flag):
+def check_pdf(stream, flag, claims):
     try:
         from pypdf import PdfReader
     except ImportError:
@@ -155,21 +218,24 @@ def check_pdf(stream, flag):
         if not text.strip():
             flag(where, "no_readable_text")
         for line in text.splitlines():
-            check_text(line, where, flag)
+            check_text(line, where, flag, claims)
         if BROKEN.search(" ".join(text.split())):
             flag(where, "broken_reference")
 
 
 def scan(index, value):
     hits, seen = [], set()
+    claims = Claims()
 
-    def flag(where, issue):
+    def flag(where, issue, related=None):
         if len(hits) >= MAX_FLAGS:
             if len(hits) == MAX_FLAGS:
                 hits.append(dict(where="file", issue="more_findings_possible"))
-        elif (where, issue) not in seen:
-            seen.add((where, issue))
+        elif (where, issue, related) not in seen:
+            seen.add((where, issue, related))
             hits.append(dict(where=where, issue=issue))
+            if related is not None:
+                hits[-1]["related"] = related
 
     try:
         if str(value).replace("\\", "/").startswith("//"):
@@ -188,21 +254,22 @@ def scan(index, value):
         if len(contents) != before.st_size:
             raise ValueError
         if ext == ".docx":
-            check_word(BytesIO(contents), flag)
+            check_word(BytesIO(contents), flag, claims)
         elif ext == ".pdf":
-            check_pdf(BytesIO(contents), flag)
+            check_pdf(BytesIO(contents), flag, claims)
         else:
             text = contents.decode("utf-8-sig")
             if "\0" in text:
                 raise ValueError
-            check_plain(text, ext == ".md", flag)
+            check_plain(text, ext == ".md", flag, claims)
         after = path.lstat()
         if (not os.path.samestat(before, after) or before.st_mtime_ns != after.st_mtime_ns
                 or before.st_size != after.st_size):
             raise ValueError
     except Exception:
         return dict(index=index, status="error", issue="input_or_parser_error")
-    return dict(index=index, status="review" if hits else "no_flags", findings=hits)
+    return dict(index=index, status="review" if hits else "no_flags", findings=hits,
+                numeric_pairs_checked=claims.pairs)
 
 
 def main():
@@ -216,7 +283,9 @@ def main():
         rows = [scan(i, value) for i, value in enumerate(args.files, 1)]
     code = max(("no_flags", "review", "error").index(row["status"]) for row in rows)
     print(json.dumps(dict(files=rows, scope="text_and_selected_fields_only",
-                          manual=["rendering", "images", "citations", "completeness"])))
+                          submission_assessed=False,
+                          manual=["rendering", "images", "citations", "completeness",
+                                  "rubric", "numeric_accuracy", "cross_file_consistency"])))
     return code
 
 
