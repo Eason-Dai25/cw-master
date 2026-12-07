@@ -8,16 +8,30 @@ CW Master helps you review coursework against a rubric, revise a draft, and chec
 
 [**Download v3.7**](https://github.com/Eason-Dai25/cw-master/releases/download/v3.7/cw-master-v3.7.zip)　·　[Try the example](examples/boundary/README.md)　·　[Read the skill](cw-master/SKILL.md)
 
-## First run
+## Install with your agent
+
+Copy the entire block into Codex, Claude Code, OpenCode or another agent that supports skills.
+
+```text
+Install CW Master for the current agent. Fetch and follow the instructions below, then verify the installation.
+https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
+```
+
+Your agent needs network access and permission to write to its personal skills directory. The [installation guide](INSTALL.md) skips identical copies and protects local changes.
+
+## Manual installation and first use
 
 1. Download the ZIP above and extract it. Find the `cw-master` folder that directly contains `SKILL.md`.
 2. Copy that folder into your skills directory. If you already have a copy, back it up outside the skills directory first.
-3. Open a new chat in Codex, attach the brief and your draft, and try the prompt below.
+3. Open a new chat and attach the brief and draft. The prompt below uses Codex. In Claude Code use `/cw-master`. In OpenCode ask the agent to load `cw-master`.
 
-| System | Expected file after installation |
+| Agent | Default location |
 | --- | --- |
-| Windows | `%USERPROFILE%\.codex\skills\cw-master\SKILL.md` |
-| macOS / Linux | `~/.codex/skills/cw-master/SKILL.md` |
+| Codex | `~/.agents/skills/cw-master/SKILL.md`. Keep an existing `~/.codex/skills/` or custom location if configured. |
+| Claude Code | `~/.claude/skills/cw-master/SKILL.md` |
+| OpenCode | `~/.config/opencode/skills/cw-master/SKILL.md` |
+
+Here `~` means your home directory, or `%USERPROFILE%` on Windows.
 
 > Use $cw-master to review my draft against the rubric. Reply in English. Rank the three most important gaps, cite the relevant pages or lines, and tell me what evidence is missing. Do not edit files or run code.
 

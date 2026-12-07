@@ -8,16 +8,30 @@ CW Master 是一款课程作业助手。把题目、评分表和草稿放在一�
 
 [**下载 v3.7 安装包**](https://github.com/Eason-Dai25/cw-master/releases/download/v3.7/cw-master-v3.7.zip)　·　[查看修复示例](examples/boundary/README.md)　·　[阅读技能入口](cw-master/SKILL.md)
 
-## 第一次使用
+## 让 Agent 自动安装
+
+复制下面整段，发给 Codex、Claude Code、OpenCode 或其他支持技能的 Agent。
+
+```text
+请按这个链接里的说明为当前 Agent 安装 CW Master，安装后验证并告诉我结果。
+https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
+```
+
+Agent 需要能联网并写入个人技能目录。已安装相同版本时会跳过，遇到本地改动会保留原文件。[查看安装说明](INSTALL.md)
+
+## 手动安装与首次使用
 
 1. 下载上方安装包并解压。找到直接包含 `SKILL.md` 的 `cw-master` 文件夹。
-2. 把整个文件夹复制到下表中的技能目录。若已有旧版，先把旧文件夹移到技能目录之外备份，避免两版文件混在一起。
-3. 在 Codex 中新开对话，附上题目和草稿，输入下方提示。
+2. 把整个文件夹复制到当前 Agent 的技能目录。若已有旧版，先把旧文件夹移到技能目录之外备份，避免两版文件混在一起。
+3. 新开对话，附上题目和草稿。下方示例使用 Codex，Claude Code 可用 `/cw-master`，OpenCode 可直接要求加载 `cw-master`。
 
-| 系统 | 安装后应能找到的文件 |
+| Agent | 默认安装位置 |
 | --- | --- |
-| Windows | `%USERPROFILE%\.codex\skills\cw-master\SKILL.md` |
-| macOS / Linux | `~/.codex/skills/cw-master/SKILL.md` |
+| Codex | `~/.agents/skills/cw-master/SKILL.md`，已使用 `~/.codex/skills/` 或自定义目录时沿用原位置 |
+| Claude Code | `~/.claude/skills/cw-master/SKILL.md` |
+| OpenCode | `~/.config/opencode/skills/cw-master/SKILL.md` |
+
+表中的 `~` 表示用户主目录，Windows 上对应 `%USERPROFILE%`。
 
 > 用 $cw-master 对照评分表只读检查这份作业。先列出最可能影响得分的三处问题，给出页码或代码行号，指出缺少的证据。不要修改文件或运行程序。
 
