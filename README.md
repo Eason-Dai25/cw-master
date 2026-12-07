@@ -1,6 +1,6 @@
 ![CW Master](assets/header.svg)
 
-[![v3.7.2](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.7.2) [![158 tests passed](assets/tests.svg)](cw-master/references/benchmark.md) [![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
+[![v3.8](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.8) [![193 tests passed](assets/tests.svg)](cw-master/references/benchmark.md) [![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
 
 **简体中文** · [English](README.en.md) · [更新记录](CHANGELOG.md)
 
@@ -28,7 +28,7 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 
 ### 手动安装与目录位置
 
-1. [下载 v3.7.2 安装包](https://github.com/Eason-Dai25/cw-master/releases/download/v3.7.2/cw-master-v3.7.2.zip)并解压。找到直接包含 `SKILL.md` 的 `cw-master` 文件夹。
+1. [下载 v3.8 安装包](https://github.com/Eason-Dai25/cw-master/releases/download/v3.8/cw-master-v3.8.zip)并解压。找到直接包含 `SKILL.md` 的 `cw-master` 文件夹。
 2. 把整个文件夹复制到当前 Agent 的技能目录。若已有旧版，先把旧文件夹移到技能目录之外备份，避免两版文件混在一起。
 3. 确认下表中的路径，再新开对话。若找不到技能，重新加载或重启 Agent。
 
@@ -54,10 +54,11 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 | --- | --- |
 | 理清要求 | 列出每道题要做什么、怎么评分、要交哪些文件。 |
 | 对照课堂方法 | 只用附上的本学期讲义核对 Q2，区分老师指定的方法和课堂示范。 |
+| 限时提分 | 我只剩 30 分钟和 80 个英文单词。按评分表告诉我先改哪里、能补哪项证据，哪些可以不动。 |
 | 修改报告 | 在副本里精简第 3 节，沿用我指定的样稿格式，保留数字、引用和限定条件。 |
 | 测试与查证 | 先检查代码副作用，再在隔离副本里测试边界输入。对照报告截图标出差异。 |
 | 改完再评 | 按原表独立复评，告诉我哪些问题已解决，有没有新增问题或退步。 |
-| 核对提交包 | 按题面逐件检查文件名、版本和附件，区分本轮实测与沿用结果。不要上传。 |
+| 提交演练 | 对照已测目录和最终 ZIP，检查能否打开、是否混入旧代码，核对报告和结果。只读，不运行、不上传。 |
 
 ## 作业实测 · 月费更低，为什么反而超预算？
 
@@ -104,15 +105,17 @@ CW Master 复算时发现，B 有一天预测得分毫不差，程序却跳过�
 
 估分仅供参考。引用、个人贡献、协作和披露以课程规定为准。分享材料前请先确认课程允许，提交前自行核对最终文件。
 
-## 开发者说明 · 验证范围、依赖和 158 项工具测试
+## 开发者说明 · 验证范围、依赖和 193 项工具测试
 
+- [提分排序](cw-master/references/priorities.md)先保住必改项，再考虑评分依据、时间、篇幅与改动风险。
+- [提交演练](cw-master/references/rehearsal.md)比对已测目录和最终文件。[版本核对](cw-master/references/readiness.md)防止旧结论沿用到新稿。文件相同仍要核实内容和运行结果。
 - [项目测试](cw-master/references/project-tests.md)可以为单文件 Python 命令行程序生成测试脚本。多文件 Java 等工程需要按实际入口适配。生成脚本、预览和执行是三个步骤。
 - [截图比对](cw-master/references/code-shot.md)需要先独立读图或转录。截图相符只能说明可见内容一致，运行结果还需要输入和日志支持。
 - [增量验收](cw-master/references/incremental.md)会追踪受影响的检查项。只有旧证据可查、要求和依赖未变时，才可沿用先前结果。
 
 运行前检查副作用。临时目录无法阻止程序访问网络或写入外部文件。
 
-只做文字审阅时无需先跑测试。要验证全部辅助工具，请下载[仓库源码](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.7.2.zip)，在解压后的仓库根目录使用 Python 3.10 或更高版本。建议使用独立虚拟环境。
+只做文字审阅时无需先跑测试。要验证全部辅助工具，请下载[仓库源码](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.8.zip)，在解压后的仓库根目录使用 Python 3.10 或更高版本。建议使用独立虚拟环境。
 
 ```sh
 python -m pip install python-docx pypdf openpyxl Pillow
@@ -121,6 +124,6 @@ python -B cw-master/evals/run_tests.py
 
 如需实际比对视频，请另行安装 FFmpeg 并指定本机可执行文件的绝对路径。
 
-“158 项通过”指 v3.7.2 发布前的[自动化工具测试](cw-master/references/benchmark.md)，不代表作业分数。
+“193 项通过”指 v3.8 发布前的[自动化工具测试](cw-master/references/benchmark.md)，不代表作业分数。
 
 [更新记录](CHANGELOG.md) · [最新正式版](https://github.com/Eason-Dai25/cw-master/releases/latest) · [技能入口](cw-master/SKILL.md)

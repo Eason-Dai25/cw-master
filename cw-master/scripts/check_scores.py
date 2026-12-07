@@ -4,6 +4,7 @@ from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 import json
 from pathlib import Path
+import re
 import sys
 
 
@@ -33,12 +34,21 @@ def decimal_text(value, digits):
     return str(whole) if not tail else (str(whole) + "." + str(tail).zfill(digits).rstrip("0"))
 
 
-def calculate(text, digits=2, *, nodes=None):
-    """Optionally collect validated, unrounded rubric nodes for version comparison."""
+def calculate(text, digits=2, *, nodes=None, context=None):
+    """Optionally collect exact rubric nodes and comparison fingerprints."""
     if not 0 <= digits <= 10:
         raise ValueError("digits must be between 0 and 10")
     doc = json.loads(text, parse_float=Decimal, parse_int=Decimal,
                      parse_constant=Decimal, object_pairs_hook=unique_keys)
+    # Peel off comparison metadata after parsing once, never converting scores to floats.
+    if context is not None and isinstance(doc, dict) and set(doc) == {"context", "rubric"}:
+        meta = doc["context"]
+        if not isinstance(meta, dict) or set(meta) != {"rules", "scope", "version"}:
+            raise ValueError("context requires rules, scope and version")
+        if not all(isinstance(x, str) and re.fullmatch(r"[0-9a-fA-F]{64}", x) for x in meta.values()):
+            raise ValueError("context values must be SHA-256 fingerprints")
+        context.update({k: v.lower() for k, v in meta.items()})
+        doc = doc["rubric"]
 
     def visit(node, path, depth, parent=()):
         if depth > 32 or not isinstance(node, dict):

@@ -1,4 +1,4 @@
-"""Read-only checks for a dedicated submission directory. Standard library only."""
+"""Read-only checks for a submission directory and its ZIPs. Optional PDF parsing."""
 import argparse
 from io import BytesIO
 import json
@@ -15,7 +15,7 @@ OFFICE = {".docx": "word/document.xml", ".xlsx": "xl/workbook.xml",
           ".pptx": "ppt/presentation.xml"}
 MAX_EXPANDED = 512 * 1024**2
 MAX_XML = 4 * 1024**2
-MAX_OFFICE = 32 * 1024**2
+MAX_BUFFERED_MEMBER = 32 * 1024**2
 MAX_ENTRIES = 10000
 
 
@@ -134,7 +134,7 @@ class Audit:
         try:
             from pypdf import PdfReader
         except ImportError:
-            self.warn(label, "pypdf_unavailable_manual_open_required")
+            self.error(label, "pypdf_unavailable_manual_open_required")
             return
         previous = logging.root.manager.disable
         try:
@@ -169,6 +169,42 @@ class Audit:
             self.error(label, "pdf_parser_check_incomplete")
         finally:
             logging.disable(previous)
+
+    def check_pdf(self, stream, label, size, *, archived=False):
+        head = stream.read(1024)
+        stream.seek(max(0, size - 2048))
+        if not re.search(rb"%PDF-\d\.\d", head) or b"%%EOF" not in stream.read(2048):
+            self.error(label, "bad_pdf_markers")
+        elif self.inspect_pdf:
+            if archived and size > MAX_BUFFERED_MEMBER:
+                self.error(label, "archive_member_size_limit_unverified")
+            elif archived:
+                # Random access on a compressed stream can repeatedly decompress the file.
+                stream.seek(0)
+                self.pdf(BytesIO(stream.read(size)), label)
+            else:
+                self.pdf(stream, label)
+        if self.anonymous:
+            self.warn(label, "manual_pdf_privacy_check")
+
+    def documents(self, z, label, names):
+        # Only direct members, including members within folders. Never execute or extract.
+        for name in sorted(names):
+            member = label + "/" + name
+            ext = Path(name).suffix.lower()
+            size = z.getinfo(name).file_size
+            if ext in OFFICE:
+                if size > MAX_BUFFERED_MEMBER:
+                    self.error(member, "archive_member_size_limit_unverified")
+                else:
+                    self.package(BytesIO(z.read(name)), member, ext)
+            elif ext == ".pdf":
+                with z.open(name) as stream:
+                    self.check_pdf(stream, member, size, archived=True)
+            elif ext == ".zip":
+                self.warn(member, "nested_archive_manual_review")
+            elif self.anonymous and ext in (".doc", ".xls", ".ppt", ".xlsm", ".docm", ".pptm"):
+                self.warn(member, "manual_privacy_check")
 
     def inventory(self, prefix, expected, actual):
         by_key = {key(n): n for n in expected}
@@ -240,19 +276,14 @@ class Audit:
                         try:
                             tags(z, essential)
                         except ValueError:
-                            self.warn(label, "office_xml_scan_incomplete")
+                            self.error(label, "office_xml_scan_incomplete")
                         except (ET.ParseError, LookupError):
                             self.error(label, "bad_office_xml")
                     if self.anonymous:
                         for flag in sorted(privacy(z, names)):
                             self.warn(label, flag)
-                elif self.anonymous:
-                    for n in sorted(names):
-                        ext = Path(n).suffix.lower()
-                        if ext in OFFICE and z.getinfo(n).file_size <= MAX_OFFICE:
-                            self.package(BytesIO(z.read(n)), label + "/" + n, ext)
-                        elif ext in OFFICE or ext in (".pdf", ".zip", ".doc", ".xls", ".ppt", ".xlsm", ".docm", ".pptm"):
-                            self.warn(label + "/" + n, "manual_privacy_check")
+                else:
+                    self.documents(z, label, names)
         except (BadZipFile, OSError, RuntimeError, ValueError, EOFError, zlib.error, NotImplementedError):
             self.error(label, "unreadable_or_unsupported_zip")
 
@@ -280,19 +311,14 @@ class Audit:
                 self.error(label, "empty_file")
                 continue
             with p.open("rb") as stream:
-                head = stream.read(1024)
                 if ext == ".pdf":
-                    stream.seek(max(0, size - 2048))
-                    if not re.search(rb"%PDF-\d\.\d", head) or b"%%EOF" not in stream.read():
-                        self.error(label, "bad_pdf_markers")
-                    elif self.inspect_pdf:
-                        self.pdf(stream, label)
-                    if self.anonymous:
-                        self.warn(label, "manual_pdf_privacy_check")
+                    self.check_pdf(stream, label, size)
                 elif ext in OFFICE or ext == ".zip":
                     self.package(stream, label, ext, archives.get(label))
-                elif self.anonymous:
-                    self.warn(label, "manual_privacy_check")
+                else:
+                    stream.read(1024)
+                    if self.anonymous:
+                        self.warn(label, "manual_privacy_check")
         return {"status": "review" if self.errors else "basic_checks_passed",
                 "file_count": len(actual), "errors": self.errors, "warnings": self.warnings}
 

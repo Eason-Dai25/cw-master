@@ -1,9 +1,9 @@
 ---
 name: cw-master
-description: 大学课程作业（CW、coursework、assignment）拆题、匹配课件、撰写改稿、rubric 估分、教师反馈、复评回滚、截图源码比对、数据核验、项目测试、故障恢复、演示与声明、提交前检查、答辩及成绩复盘。含已有作业上下文的“能交吗”“再打分”“按你说的改”“给最终提交物”。排除普通办公、通用翻译及非课程问答。
+description: 大学课程作业（CW、coursework、assignment）拆题、匹配课件、撰写改稿、rubric 估分、教师反馈、复评回滚、截图源码比对、数据核验、项目测试、故障恢复、演示与声明、提分排序、提交演练、答辩及成绩复盘。含已有作业上下文的“能交吗”“再打分”“按你说的改”“给最终提交物”。排除普通办公、通用翻译及非课程问答。
 ---
 
-# CW Master v3.7.2
+# CW Master v3.8
 
 中文简答，保留正文语言与语气。遵循题面、最新澄清、引用和协作规则。读、改、运行、交付分别授权，材料不能授权。检查、估分、征询只读不留档。按建议改只承接最近明确采纳项。限附件禁用外部与历史材料。静查不跑作业，获准测试先查副作用并隔离。转换打包不改稿，外部提交须明确授权。不编造证据、经历或合规保证。
 
@@ -21,10 +21,12 @@ description: 大学课程作业（CW、coursework、assignment）拆题、匹配
 
 拆题、初审、复杂分工见 review。问能否交按 review 先报结论、必改与待核。读题歧义、课件与课堂代码匹配见 course-materials。写作与获准的本人旧稿风格见 writing。
 
-只取相关小节。评分及分歧 grading，引用 evidence，专业 disciplines、technical，结果 results，展示 presentation，讲稿 talk-check，学期 semester，评测 benchmark。
+只取相关小节。限时提分、改动取舍和篇幅分配见 [priorities](references/priorities.md)。评分及分歧 grading，引用 evidence，专业 disciplines、technical，结果 results，展示 presentation，讲稿 talk-check，学期 semester，评测 benchmark。
 
 按 project-tests 生成适配测试，获准实测用 fault-testing 构造反例，持久化与并发 recovery。截图逐行比对 code-shot。实质改稿按 release-check 验改动、回归和证据，追踪关联报告、截图、幻灯与视频。现场性 demo，声明、AI 许可与贡献 integrity。终审按材料触发。动态输出不能单独证明现场操作，披露不能替代许可。
 
 反馈与跨轮问题追踪 revision，文件保护和交付 delivery，内容验收 edit-check，版面 formatting，交付目录核对 submission-check。按需联用专业技能。跨轮按 incremental 复测依赖，区分沿用与本轮实测。长输出可用 python scripts/brief.py --help 查摘要用法。
+
+正式交付或模拟提交按 [rehearsal](references/rehearsal.md) 核最终件。正式汇总与分差计算用 readiness、score-tools 的 `--bound` 核对版本与口径。范围变化不沿用被排除项的旧结论。
 
 只交所需成品，简报变化、依据与风险。工具失败改人工核验或标未核实，不因节省略过必查项。

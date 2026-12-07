@@ -1,6 +1,6 @@
 ![CW Master](assets/header.svg)
 
-[![v3.7.2](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.7.2) [![158 tests passed](assets/tests.svg)](cw-master/references/benchmark.md) [![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
+[![v3.8](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.8) [![193 tests passed](assets/tests.svg)](cw-master/references/benchmark.md) [![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
 
 [简体中文](README.md) · **English** · [Changelog](CHANGELOG.md)
 
@@ -28,7 +28,7 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 
 ### Manual installation and skill locations
 
-1. [Download v3.7.2](https://github.com/Eason-Dai25/cw-master/releases/download/v3.7.2/cw-master-v3.7.2.zip) and extract the ZIP. Find the `cw-master` folder that directly contains `SKILL.md`.
+1. [Download v3.8](https://github.com/Eason-Dai25/cw-master/releases/download/v3.8/cw-master-v3.8.zip) and extract the ZIP. Find the `cw-master` folder that directly contains `SKILL.md`.
 2. Copy that folder into your skills directory. If you already have a copy, back it up outside the skills directory first.
 3. Check the path below and start a new chat. Reload or restart the agent if the skill is missing.
 
@@ -54,10 +54,11 @@ Use $cw-master to check whether this assignment is ready to submit. Reply in Eng
 | --- | --- |
 | Start from the brief | List the tasks, marking criteria and required files for each question. |
 | Check the method | Use only the attached slides from this term. Which methods are required for Q2 and which are examples? |
+| Prioritize revisions | I have 30 minutes and 80 words left. Which rubric gaps should I address first, and what can I leave alone? |
 | Revise a report | Shorten section 3 in a copy. Follow my sample layout and preserve the figures, citations and qualifications. |
 | Test and verify | Check for side effects first. Run boundary cases on an isolated copy and compare the results with the screenshots. |
 | Review the changes | Reassess the revision independently against the rubric. Identify fixes, new gaps and regressions. |
-| Check the submission | Verify filenames, versions and attachments against the brief. Separate fresh checks from prior evidence. Do not upload anything. |
+| Rehearse submission | Compare the tested folder with the final ZIP. Check for unreadable documents, stale code and results that contradict the report. Do not execute or upload anything. |
 
 ## Worked example · How did the cheaper plan go over budget?
 
@@ -104,15 +105,17 @@ Excluded clauses do not trigger extra declarations or deductions. They remain un
 
 Scores are estimates. Follow course rules on citations, personal contributions, collaboration and disclosure. Check restrictions on sharing materials and review the final files before submission.
 
-## Developer notes · Coverage, dependencies and 158 tool tests
+## Developer notes · Coverage, dependencies and 193 tool tests
 
+- [Revision planning](cw-master/references/priorities.md) keeps mandatory fixes first, then weighs rubric evidence, time, space and risk.
+- [Submission rehearsal](cw-master/references/rehearsal.md) compares the tested files with the final hand-in. [Version checks](cw-master/references/readiness.md) flag stale evidence. Matching files still need content and execution checks.
 - [Project tests](cw-master/references/project-tests.md) generate a driver for a single Python command-line script. Multi-file projects need a project-specific driver. Generation, preview and execution are separate steps.
 - [Screenshot checks](cw-master/references/code-shot.md) compare an independent transcription with the source. Matching lines establish visual agreement. To verify execution, check inputs and logs too.
 - [Selective rechecks](cw-master/references/incremental.md) identify affected checks. Reuse a prior result only when its evidence is available and its requirements and dependencies still hold.
 
 Review side effects first. A temporary directory cannot block network access or writes elsewhere.
 
-For text review, you can skip this step. To test the tools, download the [repository source](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.7.2.zip). Run the commands below from the extracted repository root, preferably in a virtual environment with Python 3.10 or later.
+For text review, you can skip this step. To test the tools, download the [repository source](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.8.zip). Run the commands below from the extracted repository root, preferably in a virtual environment with Python 3.10 or later.
 
 ```sh
 python -m pip install python-docx pypdf openpyxl Pillow
@@ -121,6 +124,6 @@ python -B cw-master/evals/run_tests.py
 
 To compare actual videos, install FFmpeg separately and supply the absolute path to its executable.
 
-The badge reports [158 automated tool tests](cw-master/references/benchmark.md) that passed before the v3.7.2 release. It makes no prediction about grades.
+The badge reports [193 automated tool tests](cw-master/references/benchmark.md) that passed before the v3.8 release. It makes no prediction about grades.
 
 [Changelog](CHANGELOG.md) · [Latest release](https://github.com/Eason-Dai25/cw-master/releases/latest) · [Skill instructions](cw-master/SKILL.md)

@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from zipfile import ZipFile
 
 
 HERE = Path(__file__).resolve().parent
@@ -107,6 +108,25 @@ def main(work):
                     require(sheet[cell].data_type == "f", f"Missing formula in {cell}")
             finally:
                 book.close()
+            package = work / "hand-in.zip"
+            for stale in (True, False):
+                with ZipFile(package, "w") as z:
+                    for name in FILES:
+                        source = HERE / "before" if stale and name == "forecast.py" else folder
+                        z.write(source / name, name)
+                result = tool("rehearse.py", folder, package)
+                require(result["changed"] == (["forecast.py"] if stale else []), "Wrong ZIP change list")
+                require(result["status"] == ("review" if stale else "matched"), "Wrong ZIP status")
+                print("  ZIP:", result["status"], result["changed"])
+            # Read only the three known members written by this example.
+            replay = work / "replay"
+            replay.mkdir()
+            with ZipFile(package) as z:
+                for name in FILES:
+                    (replay / name).write_bytes(z.read(name))
+            require(all(exercise(replay, work)), "The packaged code failed")
+            require(compare(replay, replay / "analysis.xlsx", work, cells=True) == expected,
+                    "Packaged workbook and memo differ")
     print("Expected differences reproduced. Assess the reasoning separately against brief.md.")
 
 

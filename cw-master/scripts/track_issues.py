@@ -57,12 +57,15 @@ def outcome(old, current):
     return state
 
 
-def compare(data):
+def compare(data, exclude_ids=()):
     mapping(data, ("before", "after"))
     before, after = data.get("before"), data.get("after")
     old, prior_ids = review(before, True)
     current, current_ids = review(after, False)
     require(before["task"] == after["task"], "Different assignments cannot be compared")
+    excluded = set(exclude_ids)
+    require(len(excluded) == len(exclude_ids) and excluded <= prior_ids,
+            "Each excluded ID must name a distinct baseline issue")
     reserved = prior_ids | current_ids
     rows, counts, seq = [], Counter(), 1
     for key in dict.fromkeys([*old, *current]):
@@ -78,13 +81,18 @@ def compare(data):
                 seq += 1
             name = f"I{seq:03d}"
             seq += 1
-        result = outcome(prev, now)
+        if name in excluded:
+            require(now is None, "Do not supply a current assessment for an excluded issue")
+            result = "excluded"
+        else:
+            result = outcome(prev, now)
         counts[result] += 1
         rows.append(dict(id=name, requirement=key[0], cause=key[1], outcome=result,
                          before=prev and prev["state"], before_proof=prev and prev["proof"],
                          after=now and now["state"], after_proof=now and now["proof"]))
-    pending = set(counts) - {"resolved", "still_resolved", "not_applicable"}
-    return dict(status="review" if pending else "no_pending", task=before["task"],
+    pending = set(counts) - {"resolved", "still_resolved", "not_applicable", "excluded"}
+    status = "review" if pending else ("scoped" if excluded else "no_pending")
+    return dict(status=status, task=before["task"],
                 before=before["version"], after=after["version"], counts=counts, rows=rows)
 
 
@@ -92,6 +100,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", nargs="?", default="-",
                         help="UTF-8 JSON with before and after reviews, or - for stdin (default)")
+    parser.add_argument("--exclude-id", action="append", default=[], metavar="ID",
+                        help="omit a baseline issue explicitly excluded by the user this round (repeatable)")
     args = parser.parse_args()
     try:
         if args.input == "-":
@@ -100,12 +110,12 @@ def main():
             path = checked_path(args.input)
             require(path.is_file(), "Expected a regular JSON file")
             raw = path.read_bytes()
-        result = compare(json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique_object))
+        result = compare(json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique_object), args.exclude_id)
     except (OSError, ValueError, RuntimeError) as exc:
         print(json.dumps(dict(status="error", error=str(exc))))
         return 2
     print(json.dumps(result, separators=(",", ":")))
-    return int(result["status"] == "review")
+    return {"review": 1, "scoped": 3, "no_pending": 0}[result["status"]]
 
 
 if __name__ == "__main__":

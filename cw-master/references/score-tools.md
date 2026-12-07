@@ -28,7 +28,15 @@
 
 ## 改前与改后对照
 
-同一规则下运行 [compare_scores.py](../scripts/compare_scores.py)。传两棵上述原始输入树，不传核算结果。例子为 python scripts/compare_scores.py before.json after.json --all。只读可改传单个 -，标准输入两行 UTF-8 紧凑 JSON，先旧后新。默认省略未变行，--all 展示全部，--digits 控制显示精度。
+正式对照用 [compare_scores.py](../scripts/compare_scores.py)，例如 `python scripts/compare_scores.py before.json after.json --bound --all`。只读时可用单个 `-` 代替两个文件，标准输入两行 UTF-8 紧凑 JSON，先旧后新。默认省略未变行，--all 展示全部，--digits 控制显示精度。
+
+每一侧用 `{"context":{"rules":"…","scope":"…","version":"…"},"rubric":{"name":"Report","max":10,"score":8}}`。rubric 放该次的原始输入树，不放核算结果。三个省略号需替换为当时的 SHA-256（64 位十六进制）。对下列内容使用同一序列化和散列方法，例如将键排序的 UTF-8 紧凑 JSON 作 SHA-256。
+
+- rules 包含课程与作业标识、适用评分表、题面和教师澄清，覆盖同名项的档位定义与扣分规则。
+- scope 包含审查范围、允许使用的材料类别及排除项，不混入分数或本轮稿件内容。
+- version 指当时核验的文件内容和证据版本，可用[跨轮复查](incremental.md)的完整版本指纹。跨稿允许不同，同稿双审必须相同。
+
+使用 --bound 或任一侧带 context 时核对两侧。缺少整份上下文或口径不符返回 incompatible，不计算改动分差或双审差距。字段残缺、摘要格式错误返回 error。不能用新口径给旧分补填指纹，可按新口径重新评阅两版。兼容模式下，两侧均用裸树且省略 --bound 仅比较结构和分数，不验证规则与范围。
 
 按完整名称路径匹配，顺序可变。叶子 delta 为原始分变化，根 delta 为按规则折算的总差，仅双方完整时提供。精确比较后才舍入，极小非零差额增加精度或显示分数。未经确认的局部样本不能推算全卷。
 
@@ -39,6 +47,6 @@
 
 ## 同一版本的两份评分
 
-运行 python scripts/compare_scores.py left.json right.json --raters 或使用 --raters - 传两行原始 JSON。先由审阅人核实稿件版本、规则和证据范围相同，脚本不能从分数推断这些条件。稿件已改用上面的跨版模式。
+运行 `python scripts/compare_scores.py left.json right.json --raters --bound` 或使用 `--raters --bound -` 传两行带上下文的 JSON。审阅人核实指纹来源及覆盖范围，脚本不能从分数推断这些条件。稿件已改用上面的跨版模式。
 
 按完整路径对齐，给出两边的独立汇总和原始分绝对差 gap。disputed 为有分差，pending 为任一方未评（含双方未评），agreed 仅表示数字相同。默认省略同分项，--all 列全表。出现分歧或待核为 review，退出 1。全可评且分数相同为 ok，退出 0。结构不兼容及输入错误沿用上述规则。不计算进退、平均分或裁定分。按[校准步骤](grading.md)回到原始证据。

@@ -2,6 +2,15 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## [v3.8](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.8) · 2026-12-08
+
+- 时间或字数有限时，先排必改项和前置步骤，再按评分收益、退步风险和耗时安排其余修改。
+- 提交演练逐件比对最终 ZIP 与已测目录，检查包内常用文档，标出同名旧版。食堂示例演示如何发现装错的源码，并从更正后的包里重跑测试。
+- 正式验收按依赖核对证据版本。评分口径或范围变化时停止计算分差。限定检查时可保留暂时排除的问题编号，恢复后重新核验。
+- Word 改稿会标出复选框和表单属性变化。新增 35 项工具测试和 C86–C95 十个行为场景。
+
+Plan revisions against time and word limits. Compare a final ZIP with tested files and check common documents inside it. The canteen example catches stale code and reruns the corrected package. Formal checks now compare evidence versions and scoring context. Excluded issues keep their IDs for later review. Word checks flag changes to form controls. Added 35 tool tests and ten behavioral scenarios.
+
 ## [v3.7.2](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.7.2) · 2026-12-08
 
 日常改稿保留声明原文和空栏，不重复提醒。提交前核对必填项。用户明确要求时才依据事实起草 AI 使用或贡献说明，签字与确认由本人完成。新增 C79–C85 七个行为场景。

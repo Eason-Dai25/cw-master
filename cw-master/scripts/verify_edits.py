@@ -78,6 +78,31 @@ def parse_plan(path):
     return edits, [clean(s) for s in protected]
 
 
+def form_controls(body, ns):
+    """Compare form semantics, not generated IDs, run styling or XML prefix choices."""
+    names = {"checkbox", "checkBox", "checked", "checkedState", "uncheckedState",
+             "default", "enabled", "name", "tag", "alias", "lock", "showingPlcHdr",
+             "text", "textInput", "maxLength", "type", "format", "date", "dateFormat",
+             "comboBox", "dropDownList", "listItem", "ddList", "listEntry", "result",
+             "dataBinding", "picture", "richText"}
+    for props in body.iter():
+        if props.tag not in (ns + "sdtPr", ns + "ffData"):
+            continue
+        settings = []
+        for node in props.iter():
+            name = node.tag.rsplit("}", 1)[-1]
+            if name not in names:
+                continue
+            attrs = dict(node.attrib)
+            if name in ("checked", "enabled", "showingPlcHdr"):
+                # On/off properties without a value mean true.
+                key = node.tag[:-len(name)] + "val"
+                value = attrs.get(key, "1")
+                attrs[key] = {"true": "1", "on": "1", "false": "0", "off": "0"}.get(value, value)
+            settings.append((node.tag, tuple(sorted(attrs.items()))))
+        yield props.tag, tuple(settings)
+
+
 def docx_units(p, flags):
     with ZipFile(p) as z:
         entries = z.infolist()
@@ -96,6 +121,8 @@ def docx_units(p, flags):
     require(root.tag == ns + "document", "invalid_docx_body")
     body = root.find(ns + "body")
     require(body is not None, "invalid_docx_body")
+    # The state stored in a control can change while its displayed glyph stays the same.
+    parts["form_controls"] = tuple(form_controls(body, ns))
     # Skip nested paragraphs embedded in drawings. Flag rather than counting them twice.
     tags = {e.tag.rsplit("}", 1)[-1] for e in body.iter()}
     if tags & {"del", "ins", "moveFrom", "moveTo", "txbxContent", "oMath", "altChunk",
@@ -245,6 +272,8 @@ def audit(a, b, plan):
     kind = "page" if ext == ".pdf" else "paragraph"
     before, parts_a = units(a, flags)
     after, parts_b = units(b, flags)
+    if parts_a.pop("form_controls", ()) != parts_b.pop("form_controls", ()):
+        flags.add("docx_form_controls_changed")
     if parts_a != parts_b:
         flags.add("docx_related_parts_changed")
     results, checks, full, same = diff(before, after, edits, protected, kind, flags)

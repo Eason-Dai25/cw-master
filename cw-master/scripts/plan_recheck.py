@@ -88,9 +88,13 @@ def schedule(files, plan, prior=None, results=None, full=False):
         if old.keys() - checks.keys():
             common.append("removed_checks")
 
-    rerun, reuse = {}, {}
+    rerun, reuse, versions = {}, {}, {}
+    context = [plan[k] for k in ("task", "rules", "environment")]
     for k in order:
         item = checks[k]
+        if not incomplete:
+            versions[k] = digest([context, k, item, {f: files[f] for f in item["files"]},
+                                  {d: versions[d] for d in item.get("needs", [])}])
         why = list(common)
         if item.get("always"):
             why.append("always")
@@ -106,7 +110,7 @@ def schedule(files, plan, prior=None, results=None, full=False):
             rerun[k] = why
         else:
             reuse[k] = previous[k]["proof"]
-    return dict(status="review" if rerun else "candidates_only", version=version,
+    return dict(status="review" if rerun else "candidates_only", version=version, versions=versions,
                 changes=changes, missing=missing, unmapped=extra, empty=empty,
                 removed_checks=sorted(old.keys()-checks.keys()), rerun=rerun, reuse_candidates=reuse)
 

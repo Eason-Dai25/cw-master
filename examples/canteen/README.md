@@ -31,6 +31,8 @@
 
 ## 本地复现
 
+脚本还会打两个同名 ZIP。第一个故意装入旧版 forecast.py，核对时会指出这个文件。第二个装入新版，再从包里取出文件，重跑四组输入并对照报告与工作簿。
+
 下载[包含本例的仓库源码](https://github.com/Eason-Dai25/cw-master/archive/refs/heads/main.zip)，解压后在仓库根目录运行以下命令。技能安装包只包含技能本身。需要 Python 3.10 或更新版本。
 
 ```sh
@@ -59,4 +61,4 @@ The [original program](before/forecast.py) skipped a day when B predicted demand
 
 Each reviewer received the [same brief and rubric](brief.md) and only one submission. The draft earned one point each for A's error, the recurring fees, a limitation about weekends and the two positive-only Python tests. The revision earned the other six points for B's error, first-month costs, a feasible recommendation, zero-error tests and two sets of workbook formulas. The practice score changed from **4/10 to 10/10**.
 
-Download the [repository source](https://github.com/Eason-Dai25/cw-master/archive/refs/heads/main.zip) and run the two commands above from the extracted repository root using Python 3.10+. The [checker](check.py) executes copies of the two bundled programs in a temporary folder. It checks the expected differences in file counts (2/3 to 3/3), memo figures (1/4 to 4/4) and Python cases (2/4 to 4/4). It also checks workbook inputs, formula presence and saved values. It does not recalculate Excel formulas or grade the written reasoning.
+Download the [repository source](https://github.com/Eason-Dai25/cw-master/archive/refs/heads/main.zip) and run the two commands above from the extracted repository root using Python 3.10+. The rehearsal detects stale code in a deliberately outdated ZIP, then replays the corrected package and checks its workbook against the memo. The [checker](check.py) executes copies of the two bundled programs in a temporary folder. It checks the expected differences in file counts (2/3 to 3/3), memo figures (1/4 to 4/4) and Python cases (2/4 to 4/4). It also checks workbook inputs, formula presence and saved values. It does not recalculate Excel formulas or grade the written reasoning.

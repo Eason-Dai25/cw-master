@@ -24,9 +24,9 @@ def display(value, digits):
     return ("-" if value < 0 else "") + text
 
 
-def read_tree(text, digits):
+def read_tree(text, digits, context=None):
     nodes = {}
-    name = calculate(text, digits, nodes=nodes)["name"]
+    name = calculate(text, digits, nodes=nodes, context=context)["name"]
     _, maximum, _, total, earned, covered = nodes[(name,)]
     summary = dict(name=name, earned=display(earned, digits) if covered else None,
                    max=display(maximum, digits), total=display(total, digits),
@@ -53,9 +53,10 @@ def compare_raters(left, right, out, show_all, digits):
     return out
 
 
-def compare(before, after, show_all=False, digits=2, *, raters=False):
-    left, a = read_tree(before, digits)
-    right, b = read_tree(after, digits)
+def compare(before, after, show_all=False, digits=2, *, raters=False, bound=False):
+    previous, current = {}, {}
+    left, a = read_tree(before, digits, previous)
+    right, b = read_tree(after, digits, current)
     if raters:
         counts = dict(agreed=0, disputed=0, pending=0)
         out = dict(status="incompatible", left=a, right=b, rows=[], counts=counts)
@@ -63,6 +64,14 @@ def compare(before, after, show_all=False, digits=2, *, raters=False):
         counts = dict.fromkeys(CATEGORIES, 0)
         out = dict(status="incompatible", before=a, after=b, delta=None, rows=[], counts=counts)
     differences = []
+    if bound or previous or current:
+        if not previous or not current:
+            differences.append(dict(path=[], changed=["missing_context"]))
+        else:
+            keys = ("rules", "scope", "version") if raters else ("rules", "scope")
+            changed = [key for key in keys if previous[key] != current[key]]
+            if changed:
+                differences.append(dict(path=[], changed=changed))
     for path in sorted(left.keys() | right.keys()):
         if path not in left or path not in right:
             reasons = ["added" if path in right else "removed"]
@@ -109,6 +118,8 @@ def main():
     parser.add_argument("after", nargs="?", help="second UTF-8 JSON file")
     parser.add_argument("--raters", action="store_true",
                         help="compare two judgments on the same work, flag disagreements without grading")
+    parser.add_argument("--bound", action="store_true",
+                        help="require context fingerprints on both rubric trees")
     parser.add_argument("--all", action="store_true", help="also include unchanged leaves")
     parser.add_argument("--digits", type=int, default=2, help="display precision (0 to 10)")
     args = parser.parse_args()
@@ -121,7 +132,8 @@ def main():
             pair = [Path(name).read_text(encoding="utf-8-sig") for name in (args.before, args.after)]
         else:
             raise ValueError("Pass two files or a single - for standard input.")
-        result = compare(*pair, show_all=args.all, digits=args.digits, raters=args.raters)
+        result = compare(*pair, show_all=args.all, digits=args.digits, raters=args.raters,
+                         bound=args.bound)
     except (InvalidOperation, OSError, RecursionError, ValueError) as exc:
         print(json.dumps(dict(status="error", error=str(exc))))
         return 2
