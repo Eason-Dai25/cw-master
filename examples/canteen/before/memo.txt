@@ -1,0 +1,13 @@
+Lunch forecast recommendation
+
+I recommend A. Its monthly fee is lower and it was more accurate over
+the three days. Both plans are within the first month's £60 budget.
+
+A mean absolute error: 1.0 lunches
+B mean absolute error: 1.5 lunches
+A first month: 48 GBP
+B first month: 49 GBP
+
+From the second month, A costs £48 per month and B costs £49. Both
+fit the £50 monthly limit. Three weekdays tell us little about weekends,
+when the number of customers may change.

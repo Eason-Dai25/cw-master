@@ -6,7 +6,7 @@
 
 CW Master helps you review coursework against a rubric, revise a draft, and check that your code, screenshots, results and submission files agree.
 
-[**Download v3.7**](https://github.com/Eason-Dai25/cw-master/releases/download/v3.7/cw-master-v3.7.zip)　·　[Try the example](examples/boundary/README.md)　·　[Read the skill](cw-master/SKILL.md)
+[**Download v3.7**](https://github.com/Eason-Dai25/cw-master/releases/download/v3.7/cw-master-v3.7.zip)　·　[Compare two drafts](examples/canteen/README.md#english)　·　[Read the skill](cw-master/SKILL.md)
 
 ## Install with your agent
 
@@ -18,6 +18,23 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 ```
 
 Your agent needs network access and permission to write to its personal skills directory. The [installation guide](INSTALL.md) skips identical copies and protects local changes.
+
+## Worked example · How did the cheaper plan go over budget?
+
+In this sample assignment, a canteen has **£60** to spend in its first month on a service that predicts lunch demand. The draft recommends A. It costs £1 less per month and looks more accurate.
+
+CW Master traced the difference to a day the program skipped because B got the forecast exactly right. With all three days included, both plans missed demand by one lunch per day on average. **Setup fees bring A to £63 and B to £59 in month one. The revised memo recommends B.**
+
+| Check | First draft | Revised submission |
+| --- | --- | --- |
+| Two forecast errors and two first-month totals | 1 of 4 correct | 4 of 4 correct |
+| Python tests | 2 of 4 passed | 4 of 4 passed |
+| Required files | Memo and code only | All three files, with spreadsheet figures matching the memo |
+| Independent review against the sample rubric | 4 / 10 | 10 / 10 |
+
+[Read the draft](examples/canteen/before/memo.txt) · [Read the revision](examples/canteen/after/memo.txt) · [See the scoring and rerun the checks](examples/canteen/README.md#english)
+
+The brief, data and rubric are fictional. Scores apply only to this exercise.
 
 ## Manual installation and first use
 
@@ -39,8 +56,6 @@ If there is no rubric, start with the assignment brief and the instructor’s la
 
 ## v3.7 · Can I submit tonight?
 
-Suppose a report and a screenshot both show an MAE of 1.5. If the absolute errors are 2, 1 and 0, CW Master flags both values and gives the correct mean of 1.0. It also tells you that checking the spreadsheet formula still requires the workbook.
-
 | Try asking | What the review covers |
 | --- | --- |
 | Check Q2 using only the attached slides from this term. | [Locate the source page](cw-master/references/course-materials.md), check the formula and distinguish examples from requirements. |
@@ -59,22 +74,6 @@ Small tasks use only the material they need. Where tools and permissions allow, 
 | Test a program | Use $cw-master to inspect side effects, then run normal and boundary cases in an isolated copy. Show expected and actual results and locate each failure. |
 | Check screenshots | Use $cw-master to compare the screenshots with the final source line by line. Flag illegible lines without reconstructing them from the source. |
 | Check a submission | Use $cw-master to verify filenames, formats, archive contents and report versions. Distinguish new tests from prior evidence. Do not upload anything. |
-
-## Worked example · Why can’t I book eight seats?
-
-A booking may contain 1 to 8 seats, inclusive. The original program accepts 1 and 4 but rejects 8. One comparison explains the failure.
-
-```diff
-- if 1 <= seats < 8:
-+ if 1 <= seats <= 8:
-```
-
-| Same seven cases | Input 8 | Passed |
-| --- | --- | --- |
-| Before | `OUT_OF_RANGE` | 6 / 7 |
-| After | `BOOKED` | 7 / 7 |
-
-[Run the example](examples/boundary/README.md) with the two scripts and a shared set of synthetic inputs. No student work is required.
 
 ## What the checks cover
 

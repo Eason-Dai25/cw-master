@@ -1,0 +1,21 @@
+Lunch forecast recommendation
+
+Choose B. Both services missed actual demand by one lunch per day on
+average. Only B fits both budgets. The setup fee makes A more expensive
+in the first month despite its lower monthly fee.
+
+A mean absolute error: 1.0 lunches
+B mean absolute error: 1.0 lunches
+A first month: 63 GBP
+B first month: 59 GBP
+
+A costs £48 plus £15 to start, which exceeds the £60 limit by £3.
+B costs £49 plus £10 to start, leaving £1. From the second month, A
+costs £48 per month and B costs £49. Both fit the £50 monthly limit.
+
+A's daily absolute errors were 1, 1 and 1. B's were 2, 1 and 0.
+Wednesday's exact forecast still counts as a day, so B's average is
+(2 + 1 + 0) / 3. See Results, cells F6:G9 and E14:E15 in analysis.xlsx.
+
+Three weekdays tell us little about weekends, when the number of
+customers may change. Check weekend demand before extending the trial.
