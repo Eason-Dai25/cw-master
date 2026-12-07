@@ -19,23 +19,6 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 
 Your agent needs network access and permission to write to its personal skills directory. The [installation guide](INSTALL.md) skips identical copies and protects local changes.
 
-## Worked example · How did the cheaper plan go over budget?
-
-In this sample assignment, a canteen has **£60** to spend in its first month on a service that predicts lunch demand. The draft recommends A. It costs £1 less per month and looks more accurate.
-
-CW Master traced the difference to a day the program skipped because B got the forecast exactly right. With all three days included, both plans missed demand by one lunch per day on average. **Setup fees bring A to £63 and B to £59 in month one. The revised memo recommends B.**
-
-| Check | First draft | Revised submission |
-| --- | --- | --- |
-| Two forecast errors and two first-month totals | 1 of 4 correct | 4 of 4 correct |
-| Python tests | 2 of 4 passed | 4 of 4 passed |
-| Required files | Memo and code only | All three files, with spreadsheet figures matching the memo |
-| Independent review against the sample rubric | 4 / 10 | 10 / 10 |
-
-[Read the draft](examples/canteen/before/memo.txt) · [Read the revision](examples/canteen/after/memo.txt) · [See the scoring and rerun the checks](examples/canteen/README.md#english)
-
-The brief, data and rubric are fictional. Scores apply only to this exercise.
-
 ## Manual installation and first use
 
 1. Download the ZIP above and extract it. Find the `cw-master` folder that directly contains `SKILL.md`.
@@ -74,6 +57,23 @@ Small tasks use only the material they need. Where tools and permissions allow, 
 | Test a program | Use $cw-master to inspect side effects, then run normal and boundary cases in an isolated copy. Show expected and actual results and locate each failure. |
 | Check screenshots | Use $cw-master to compare the screenshots with the final source line by line. Flag illegible lines without reconstructing them from the source. |
 | Check a submission | Use $cw-master to verify filenames, formats, archive contents and report versions. Distinguish new tests from prior evidence. Do not upload anything. |
+
+## Worked example · How did the cheaper plan go over budget?
+
+In this sample assignment, a canteen has **£60** to spend in its first month on a service that predicts lunch demand. The draft recommends A. It costs £1 less per month and looks more accurate.
+
+CW Master traced the difference to a day the program skipped because B got the forecast exactly right. With all three days included, both plans missed demand by one lunch per day on average. **Setup fees bring A to £63 and B to £59 in month one. The revised memo recommends B.**
+
+| Check | First draft | Revised submission |
+| --- | --- | --- |
+| Two forecast errors and two first-month totals | 1 of 4 correct | 4 of 4 correct |
+| Python tests | 2 of 4 passed | 4 of 4 passed |
+| Required files | Memo and code only | All three files, with spreadsheet figures matching the memo |
+| Independent review against the sample rubric | 4 / 10 | 10 / 10 |
+
+[Read the draft](examples/canteen/before/memo.txt) · [Read the revision](examples/canteen/after/memo.txt) · [See the scoring and rerun the checks](examples/canteen/README.md#english)
+
+The brief, data and rubric are fictional. Scores apply only to this exercise.
 
 ## What the checks cover
 
