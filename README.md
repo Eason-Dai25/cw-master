@@ -26,8 +26,7 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 ```
 
-<details>
-<summary>手动安装与目录位置</summary>
+### 手动安装与目录位置
 
 1. [下载 v3.7 安装包](https://github.com/Eason-Dai25/cw-master/releases/download/v3.7/cw-master-v3.7.zip)并解压。找到直接包含 `SKILL.md` 的 `cw-master` 文件夹。
 2. 把整个文件夹复制到当前 Agent 的技能目录。若已有旧版，先把旧文件夹移到技能目录之外备份，避免两版文件混在一起。
@@ -42,8 +41,6 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 表中的 `~` 表示用户主目录，Windows 上对应 `%USERPROFILE%`。
 
 [查看安装说明和校验值](INSTALL.md)
-
-</details>
 
 ## 快速上手
 
@@ -95,8 +92,7 @@ CW Master 复算时发现，B 有一天预测得分毫不差，程序却跳过�
 
 估分仅供参考。引用、个人贡献、协作和披露以课程规定为准。分享材料前请先确认课程允许，提交前自行核对最终文件。
 
-<details>
-<summary>开发者说明 · 验证范围、依赖和 158 项工具测试</summary>
+## 开发者说明 · 验证范围、依赖和 158 项工具测试
 
 - [项目测试](cw-master/references/project-tests.md)可以为单文件 Python 命令行程序生成测试脚本。多文件 Java 等工程需要按实际入口适配。生成脚本、预览和执行是三个步骤。
 - [截图比对](cw-master/references/code-shot.md)需要先独立读图或转录。截图相符只能说明可见内容一致，运行结果还需要输入和日志支持。
@@ -114,7 +110,5 @@ python -B cw-master/evals/run_tests.py
 如需实际比对视频，请另行安装 FFmpeg 并指定本机可执行文件的绝对路径。
 
 “158 项通过”指 v3.7 发布前的[自动化工具测试](cw-master/references/benchmark.md)，不代表作业分数。
-
-</details>
 
 [更新记录](CHANGELOG.md) · [最新正式版](https://github.com/Eason-Dai25/cw-master/releases/latest) · [技能入口](cw-master/SKILL.md)

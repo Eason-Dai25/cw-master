@@ -26,8 +26,7 @@ Follow this guide to upgrade my existing CW Master to the latest stable release.
 https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 ```
 
-<details>
-<summary>Manual installation and skill locations</summary>
+### Manual installation and skill locations
 
 1. [Download v3.7](https://github.com/Eason-Dai25/cw-master/releases/download/v3.7/cw-master-v3.7.zip) and extract the ZIP. Find the `cw-master` folder that directly contains `SKILL.md`.
 2. Copy that folder into your skills directory. If you already have a copy, back it up outside the skills directory first.
@@ -42,8 +41,6 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 Here `~` means your home directory, or `%USERPROFILE%` on Windows.
 
 [Installation guide and checksum](INSTALL.md)
-
-</details>
 
 ## Quick start
 
@@ -95,8 +92,7 @@ The brief, data and rubric are fictional. Scores apply only to this exercise.
 
 Scores are estimates. Follow course rules on citations, personal contributions, collaboration and disclosure. Check restrictions on sharing materials and review the final files before submission.
 
-<details>
-<summary>Developer notes · Coverage, dependencies and 158 tool tests</summary>
+## Developer notes · Coverage, dependencies and 158 tool tests
 
 - [Project tests](cw-master/references/project-tests.md) generate a driver for a single Python command-line script. Multi-file projects need a project-specific driver. Generation, preview and execution are separate steps.
 - [Screenshot checks](cw-master/references/code-shot.md) compare an independent transcription with the source. Matching lines establish visual agreement. To verify execution, check inputs and logs too.
@@ -114,7 +110,5 @@ python -B cw-master/evals/run_tests.py
 To compare actual videos, install FFmpeg separately and supply the absolute path to its executable.
 
 The badge reports [158 automated tool tests](cw-master/references/benchmark.md) that passed before the v3.7 release. It makes no prediction about grades.
-
-</details>
 
 [Changelog](CHANGELOG.md) · [Latest release](https://github.com/Eason-Dai25/cw-master/releases/latest) · [Skill instructions](cw-master/SKILL.md)
