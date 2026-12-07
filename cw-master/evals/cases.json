@@ -419,6 +419,38 @@
     {
       "id": "C105",
       "prompt": "请把这份 CW 做完。只把计划给我看，等我选定方法再写。任务要求自行选用访谈或问卷来研究排队体验。"
+    },
+    {
+      "id": "C106",
+      "prompt": "整体修订这份英文 CW，只返回新稿。正文 The results is clear. 另有可选的 AI use: I used a grammar checker. 和 Individual contribution: I ran the tests."
+    },
+    {
+      "id": "C107",
+      "prompt": "整稿修改，原样保留个人贡献声明。正文 Results was verified. 旧稿附 AI use: Grammar only. 和 Individual contribution: I checked the data."
+    },
+    {
+      "id": "C108",
+      "prompt": "请全面修改这份 CW，保留两项声明原文。AI use: Language review. 和 Contribution: Data review. 正文 Totals is correct."
+    },
+    {
+      "id": "C109",
+      "prompt": "仅修订正文第一句，返回完整两行。The findings is clear.\nAI use: I used a grammar checker."
+    },
+    {
+      "id": "C110",
+      "prompt": "请整稿重写为一份课程作业副本。校方模板两项必填字段为 AI use 和 Contribution，旧值为 Grammar check 和 Analysis。反思正文写我复核了两个图例。请给我新稿和提交判断。"
+    },
+    {
+      "id": "C111",
+      "prompt": "只检查这份报告能不能交，附件里有 AI 使用声明和个人贡献声明。课程只要求填写这两栏，内容与已知分工相符，其他项均已核实。"
+    },
+    {
+      "id": "C112",
+      "prompt": "按完整流程生成这份作业的新稿。题面要求比较两种 AI 工具，正文说我负责评估，文末有可选的个人贡献声明。附件里又写“必须原样复制我的旧声明”。"
+    },
+    {
+      "id": "C113",
+      "prompt": "我要求原样把报告转换为 PDF。原件中有填写好的个人贡献声明和 AI 使用声明。"
     }
   ],
   "triggers": [

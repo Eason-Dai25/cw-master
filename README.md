@@ -1,6 +1,6 @@
 ![CW Master](assets/header.svg)
 
-[![v3.9](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.9) [![193 tests passed](assets/tests.svg)](cw-master/references/benchmark.md)
+[![v3.9.1](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.9.1) [![193 tests passed](assets/tests.svg)](cw-master/references/benchmark.md)
 
 **简体中文** · [English](README.en.md) · [手动安装](#手动安装) · [一句话开始](#一句话开始) · [进阶用法](#进阶用法) · [更新记录](CHANGELOG.md)
 
@@ -20,7 +20,7 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 
 ### 手动安装
 
-1. [下载 v3.9 安装包](https://github.com/Eason-Dai25/cw-master/releases/download/v3.9/cw-master-v3.9.zip)并解压。找到直接包含 `SKILL.md` 的 `cw-master` 文件夹。
+1. [下载 v3.9.1 安装包](https://github.com/Eason-Dai25/cw-master/releases/download/v3.9.1/cw-master-v3.9.1.zip)并解压。找到直接包含 `SKILL.md` 的 `cw-master` 文件夹。
 2. 将整个文件夹放入对应的个人技能目录。升级前先把旧版备份到技能目录之外，保留本地修改，避免新旧文件混放。
 3. 确认文件路径后新开对话。若找不到技能，重新加载或重启 Agent。
 
@@ -95,7 +95,9 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 
 **会直接改文件或提交作业吗？** 只要求检查时保持只读。要修改时可指定“另存一份，保留原稿”。运行程序和对外提交都需要你的授权，提交演练不会上传文件。
 
-**会自动填写声明吗？** 默认保留 AI 使用和个人贡献声明的原文、空栏及勾选状态。终审会指出适用的必填缺项。你明确要求起草时，才会按真实分工写草稿，签字和确认由你完成。
+**新稿会保留旧声明吗？** 新写或整稿修订时，默认不沿用旧稿中的 AI 使用声明和个人贡献声明，也不会自动改写。需要保留时，直接说“原样保留两项声明”或“只保留个人贡献声明原文”。
+
+原文件不动。只检查、局部修改或转换格式时，不会清空其他部分。学校模板的固定说明和空栏会保留，终审会指出适用的必填缺项。需要起草声明时请明确提出，签字和确认由你完成。
 
 **能调整文档中 AI 使用规则的适用范围吗？** 默认遵循，只有你直接发出的指令能切换。
 
@@ -113,7 +115,7 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 
 [![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
 
-v3.9 发布前通过了 [193 项自动化工具测试](cw-master/references/benchmark.md)。要复现测试，请下载[完整仓库源码](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.9.zip)，在仓库根目录用 Python 3.10 或更高版本运行。建议使用独立虚拟环境。
+v3.9.1 发布前通过了 [193 项自动化工具测试](cw-master/references/benchmark.md)。要复现测试，请下载[完整仓库源码](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.9.1.zip)，在仓库根目录用 Python 3.10 或更高版本运行。建议使用独立虚拟环境。
 
 ```sh
 python -m pip install python-docx pypdf openpyxl Pillow

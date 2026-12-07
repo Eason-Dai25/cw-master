@@ -2,6 +2,12 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## [v3.9.1](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.9.1) · 2026-12-08
+
+新稿和整稿修订默认不沿用旧 AI 使用声明与个人贡献声明。明确指定后才保留相应原文。局部修改、只读检查和纯转换不清空其他内容。终审仍核对适用的必填项。
+
+New drafts and full revisions omit prior AI-use and individual contribution statements unless you ask to retain them. Reviews, targeted edits and format conversions leave unrelated content alone. Required entries are still checked.
+
 ## [v3.9](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.9) · 2026-12-08
 
 用“使用 $cw-master 完成这份 CW。”即可从现有材料开始。按每项任务的进度选择拆题、课件匹配、起草、反馈修订、复评和交付检查。缺少材料时先完成不受影响的部分。只读、局部修改和执行限制继续生效。首页保留八条进阶指令，新增十个行为评测场景和两个触发样例。

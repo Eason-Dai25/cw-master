@@ -1,5 +1,5 @@
 interface:
-  display_name: "CW Master v3.9 · 课程作业助手"
+  display_name: "CW Master v3.9.1 · 课程作业助手"
   short_description: "从题目或现有草稿接着做，自动衔接撰写、修改、复评和提交检查"
   icon_small: "./assets/icon-small.png"
   icon_large: "./assets/logo.svg"

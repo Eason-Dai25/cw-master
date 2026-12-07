@@ -1,6 +1,6 @@
 ![CW Master](assets/header.svg)
 
-[![v3.9](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.9) [![193 tests passed](assets/tests.svg)](cw-master/references/benchmark.md)
+[![v3.9.1](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.9.1) [![193 tests passed](assets/tests.svg)](cw-master/references/benchmark.md)
 
 [简体中文](README.md) · **English** · [Manual installation](#manual-installation) · [Quick start](#quick-start) · [Advanced prompts](#advanced-prompts) · [Changelog](CHANGELOG.md)
 
@@ -20,7 +20,7 @@ An identical installation is left untouched. If the agent finds local edits or m
 
 ### Manual installation
 
-1. [Download v3.9](https://github.com/Eason-Dai25/cw-master/releases/download/v3.9/cw-master-v3.9.zip) and unzip it. Find the `cw-master` folder that directly contains `SKILL.md`.
+1. [Download v3.9.1](https://github.com/Eason-Dai25/cw-master/releases/download/v3.9.1/cw-master-v3.9.1.zip) and unzip it. Find the `cw-master` folder that directly contains `SKILL.md`.
 2. Put that folder in your personal skills directory. When upgrading, back up the old copy outside the skills directory first. Preserve local edits and keep the two versions separate.
 3. Check the path below and start a new chat. Reload or restart the agent if the skill is missing.
 
@@ -95,7 +95,9 @@ The brief, data and rubric are fictional. These scores apply only to this exerci
 
 **Will it change or submit my files?** Review requests are read-only. For revisions, ask for a separate copy. Running code and submitting work require your authorization. A rehearsal never uploads files.
 
-**Will it fill in declarations?** Existing text, blank fields and checkboxes are preserved by default. A final review flags missing required entries. Ask explicitly for a draft based on your actual contributions. You sign and confirm it yourself.
+**Will old declarations carry over?** New drafts and full revisions omit earlier AI-use and individual contribution statements by default. They are not automatically rewritten. Ask “Keep both declarations verbatim” or “Keep only my individual contribution statement verbatim” to retain the original wording.
+
+The original file stays intact. A review, local edit or format conversion leaves unrelated content alone. Fixed template instructions and blank fields stay in place. Final checks flag missing required entries. Ask explicitly for a new draft of a declaration. You sign and confirm it yourself.
 
 **Can I choose which AI-use rules to apply?**
 
@@ -115,7 +117,7 @@ Excluded items remain unassessed and incur no deduction. Scores cover only the c
 
 [![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
 
-The v3.9 package passed [193 automated tool tests](cw-master/references/benchmark.md). To repeat them, download the [repository source](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.9.zip). Run these commands from its root with Python 3.10 or later, preferably in a virtual environment.
+The v3.9.1 package passed [193 automated tool tests](cw-master/references/benchmark.md). To repeat them, download the [repository source](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.9.1.zip). Run these commands from its root with Python 3.10 or later, preferably in a virtual environment.
 
 ```sh
 python -m pip install python-docx pypdf openpyxl Pillow
