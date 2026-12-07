@@ -1,6 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img"><title>CW Master</title><rect width="128" height="128" rx="30" fill="#0D333D"/>
-  <path d="M20 32Q44 31 64 45Q84 31 108 32V89Q84 88 64 103Q44 88 20 89Z" fill="#F0FBF7"/>
-  <path d="M64 45Q84 31 108 32V89Q84 88 64 103Z" fill="#8FE1D0"/>
-  <path d="M32 52Q42 53 49 57M32 65Q40 66 45 69" stroke="#0D5961" stroke-width="5" stroke-linecap="round" fill="none"/>
-  <path d="M55 66L69 80L104 42" fill="none" stroke="#0D333D" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
-  <path d="M83 20V44L91 38L99 44V20Z" fill="#FFC764"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">CW Master</title>
+  <rect width="128" height="128" rx="29" fill="#062F36"/>
+  <style>.compact{display:none}@media(max-width:24px){.compact{display:inline}.regular{display:none}}</style>
+  <g class="regular"><g transform="translate(6.4 10) scale(.9)"><g>
+    <path fill="#258F88" d="M48 91L61 72L80 96L76 102L64 107L52 102Z"/>
+    <path fill="#70E0C7" d="M60 75L66 63.6L80 80L100.8 46.8L116 39L99 91L76 102Z"/>
+    <path fill="#EFFFF9" d="M9 26L32 36L45.5 73L54.4 50L67.2 65L52 102L29 91Z"/>
+    <path fill="#FFCA63" d="M56 46L63 29L79 46L99 19L120 11L80 72Z"/>
+  </g></g></g>
+  <g class="compact"><g transform="translate(6.4 10) scale(.9)"><g>
+    <path fill="#70E0C7" d="M51 74L61 65L81 87L101 55L119 46L101 96L65 109Z"/>
+    <path fill="#F2FFFA" d="M4 23L30 34L44 74L53 52L70 71L54 106L24 93Z"/>
+    <path fill="#FFCA63" d="M56 39L65 19L79 35L99 11L123 6L80 69Z"/>
+  </g></g></g>
+</svg>
