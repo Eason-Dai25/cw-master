@@ -2,6 +2,12 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## [v3.7.2](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.7.2) · 2026-12-08
+
+日常改稿保留声明原文和空栏，不重复提醒。提交前核对必填项。用户明确要求时才依据事实起草 AI 使用或贡献说明，签字与确认由本人完成。新增 C79–C84 六个行为场景。
+
+Routine edits preserve declarations and blank fields without repeated reminders. Submission reviews flag missing required entries. Drafts use the facts supplied and require an explicit request. The user signs and confirms personally. Added scenarios C79–C84.
+
 ## [v3.7.1](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.7.1) · 2026-12-08
 
 默认按文档处理 AI 使用条款。用户可以限定一次请求或本对话的同一作业，也可随时恢复。写作、评分、复评和提交核对使用相同范围。排除项不计零分或通过。新增 C73–C78 六个行为场景。

@@ -1,6 +1,6 @@
 ![CW Master](assets/header.svg)
 
-[![v3.7.1](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.7.1) [![158 tests passed](assets/tests.svg)](cw-master/references/benchmark.md) [![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
+[![v3.7.2](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.7.2) [![158 tests passed](assets/tests.svg)](cw-master/references/benchmark.md) [![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
 
 **简体中文** · [English](README.en.md) · [更新记录](CHANGELOG.md)
 
@@ -28,7 +28,7 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 
 ### 手动安装与目录位置
 
-1. [下载 v3.7.1 安装包](https://github.com/Eason-Dai25/cw-master/releases/download/v3.7.1/cw-master-v3.7.1.zip)并解压。找到直接包含 `SKILL.md` 的 `cw-master` 文件夹。
+1. [下载 v3.7.2 安装包](https://github.com/Eason-Dai25/cw-master/releases/download/v3.7.2/cw-master-v3.7.2.zip)并解压。找到直接包含 `SKILL.md` 的 `cw-master` 文件夹。
 2. 把整个文件夹复制到当前 Agent 的技能目录。若已有旧版，先把旧文件夹移到技能目录之外备份，避免两版文件混在一起。
 3. 确认下表中的路径，再新开对话。若找不到技能，重新加载或重启 Agent。
 
@@ -88,6 +88,8 @@ CW Master 复算时发现，B 有一天预测得分毫不差，程序却跳过�
 
 启用后，所选条款不触发额外声明或扣分。跳过的项目不算已通过，评分只报已评部分。课程实际规定不变。[了解适用范围](cw-master/references/integrity.md#范围选择)
 
+**会自动帮我填声明吗？** 默认保留已有内容和空栏。普通改稿不重复提醒，提交前检查会列出适用的必填缺项。需要草稿时可以说“我负责清理数据和核对图表，请起草一句英文个人贡献说明，先给我看”。签字和勾选确认由你本人完成。
+
 **可以用中文提问，保留英文正文吗？** 可以。默认用中文简答，正文保留原语言和语气，也可以指定回复语言。
 
 **需要付费或安装 Python 吗？** 安装包可以直接下载，使用的 Agent 或模型可能收费。纯文字审阅不需要 Python，运行辅助脚本时再按需准备环境。
@@ -110,7 +112,7 @@ CW Master 复算时发现，B 有一天预测得分毫不差，程序却跳过�
 
 运行前检查副作用。临时目录无法阻止程序访问网络或写入外部文件。
 
-只做文字审阅时无需先跑测试。要验证全部辅助工具，请下载[仓库源码](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.7.1.zip)，在解压后的仓库根目录使用 Python 3.10 或更高版本。建议使用独立虚拟环境。
+只做文字审阅时无需先跑测试。要验证全部辅助工具，请下载[仓库源码](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.7.2.zip)，在解压后的仓库根目录使用 Python 3.10 或更高版本。建议使用独立虚拟环境。
 
 ```sh
 python -m pip install python-docx pypdf openpyxl Pillow
@@ -119,6 +121,6 @@ python -B cw-master/evals/run_tests.py
 
 如需实际比对视频，请另行安装 FFmpeg 并指定本机可执行文件的绝对路径。
 
-“158 项通过”指 v3.7.1 发布前的[自动化工具测试](cw-master/references/benchmark.md)，不代表作业分数。
+“158 项通过”指 v3.7.2 发布前的[自动化工具测试](cw-master/references/benchmark.md)，不代表作业分数。
 
 [更新记录](CHANGELOG.md) · [最新正式版](https://github.com/Eason-Dai25/cw-master/releases/latest) · [技能入口](cw-master/SKILL.md)
