@@ -4,9 +4,9 @@
 
 ## [v3.7.2](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.7.2) · 2026-12-08
 
-日常改稿保留声明原文和空栏，不重复提醒。提交前核对必填项。用户明确要求时才依据事实起草 AI 使用或贡献说明，签字与确认由本人完成。新增 C79–C84 六个行为场景。
+日常改稿保留声明原文和空栏，不重复提醒。提交前核对必填项。用户明确要求时才依据事实起草 AI 使用或贡献说明，签字与确认由本人完成。新增 C79–C85 七个行为场景。
 
-Routine edits preserve declarations and blank fields without repeated reminders. Submission reviews flag missing required entries. Drafts use the facts supplied and require an explicit request. The user signs and confirms personally. Added scenarios C79–C84.
+Routine edits preserve declarations and blank fields without repeated reminders. Submission reviews flag missing required entries. Drafts use the facts supplied and require an explicit request. The user signs and confirms personally. Added scenarios C79–C85.
 
 ## [v3.7.1](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.7.1) · 2026-12-08
 
