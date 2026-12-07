@@ -1,4 +1,7 @@
 interface:
-  display_name: "CW Master v3.6.1 · 课程作业助手"
+  display_name: "CW Master v3.6.2 · 课程作业助手"
   short_description: "轻量改稿、独立复评、生成项目测试、逐行核对源码截图并按改动增量验收"
+  icon_small: "./assets/icon-small.png"
+  icon_large: "./assets/logo.svg"
+  brand_color: "#08776F"
   default_prompt: "请用 $cw-master 按我的要求处理当前作业。若只要求检查，请保持只读。请按改动风险核验，只汇报必要变化。"

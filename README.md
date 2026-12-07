@@ -1,12 +1,12 @@
 ![CW Master](assets/header.svg)
 
-[![v3.6.1](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.6.1) [![134 tests passed](assets/tests.svg)](cw-master/references/benchmark.md) [![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
+[![v3.6.2](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.6.2) [![134 tests passed](assets/tests.svg)](cw-master/references/benchmark.md) [![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
 
 **简体中文** · [English](README.en.md) · [更新记录](CHANGELOG.md)
 
 CW Master 是一款课程作业助手。把题目、评分表和草稿放在一起，让它找出缺少证据的结论、复查修改后的程序，并核对报告、截图和提交文件是否一致。
 
-[**下载 v3.6.1 安装包**](https://github.com/Eason-Dai25/cw-master/releases/download/v3.6.1/cw-master-v3.6.1.zip)　·　[查看修复示例](examples/boundary/README.md)　·　[阅读技能入口](cw-master/SKILL.md)
+[**下载 v3.6.2 安装包**](https://github.com/Eason-Dai25/cw-master/releases/download/v3.6.2/cw-master-v3.6.2.zip)　·　[查看修复示例](examples/boundary/README.md)　·　[阅读技能入口](cw-master/SKILL.md)
 
 ## 第一次使用
 
@@ -59,7 +59,7 @@ CW Master 是一款课程作业助手。把题目、评分表和草稿放在一�
 
 ## 运行工具回归测试
 
-只做文字审阅时无需先跑测试。要验证全部辅助工具，请下载[仓库源码](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.6.1.zip)，在解压后的仓库根目录使用 Python 3.10 或更高版本。建议使用独立虚拟环境。
+只做文字审阅时无需先跑测试。要验证全部辅助工具，请下载[仓库源码](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.6.2.zip)，在解压后的仓库根目录使用 Python 3.10 或更高版本。建议使用独立虚拟环境。
 
 ```sh
 python -m pip install python-docx pypdf openpyxl Pillow
@@ -68,4 +68,4 @@ python -B cw-master/evals/run_tests.py
 
 如需实际比对视频，请另行安装 FFmpeg 并指定本机可执行文件的绝对路径。
 
-“134 项通过”指 v3.6.1 发布前的[自动化工具测试](cw-master/references/benchmark.md)，不代表作业分数。
+“134 项通过”指 v3.6.2 发布前的[自动化工具测试](cw-master/references/benchmark.md)，不代表作业分数。

@@ -2,6 +2,12 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## [v3.6.2](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.6.2) · 2026-12-07
+
+首页横幅、技能图标和安装包统一使用折页 W 标识。安装包内含适合小尺寸的 PNG 和可缩放的 SVG。技能流程、工具逻辑与默认偏好未变。
+
+The README banner and the installed skill now share the folded W mark. The ZIP includes a compact PNG and a scalable SVG. Workflows, tools and default preferences are unchanged.
+
 ## [v3.6.1](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.6.1) · 2026-12-07
 
 本次更新集中在安装与使用体验。技能目录中仅更新版本标识，保留 v3.6 的操作流程和工具逻辑。

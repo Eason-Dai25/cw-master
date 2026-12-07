@@ -1,12 +1,12 @@
 ![CW Master](assets/header.svg)
 
-[![v3.6.1](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.6.1) [![134 tests passed](assets/tests.svg)](cw-master/references/benchmark.md) [![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
+[![v3.6.2](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.6.2) [![134 tests passed](assets/tests.svg)](cw-master/references/benchmark.md) [![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
 
 [简体中文](README.md) · **English** · [Changelog](CHANGELOG.md)
 
 CW Master helps you review coursework against a rubric, revise a draft, and check that your code, screenshots, results and submission files agree.
 
-[**Download v3.6.1**](https://github.com/Eason-Dai25/cw-master/releases/download/v3.6.1/cw-master-v3.6.1.zip)　·　[Try the example](examples/boundary/README.md)　·　[Read the skill](cw-master/SKILL.md)
+[**Download v3.6.2**](https://github.com/Eason-Dai25/cw-master/releases/download/v3.6.2/cw-master-v3.6.2.zip)　·　[Try the example](examples/boundary/README.md)　·　[Read the skill](cw-master/SKILL.md)
 
 ## First run
 
@@ -59,7 +59,7 @@ Review side effects before running code. A temporary directory cannot block netw
 
 ## Run the tool tests
 
-For text review, you can skip this step. To test the tools, download the [repository source](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.6.1.zip). Run the commands below from the extracted repository root, preferably in a virtual environment with Python 3.10 or later.
+For text review, you can skip this step. To test the tools, download the [repository source](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v3.6.2.zip). Run the commands below from the extracted repository root, preferably in a virtual environment with Python 3.10 or later.
 
 ```sh
 python -m pip install python-docx pypdf openpyxl Pillow
@@ -68,4 +68,4 @@ python -B cw-master/evals/run_tests.py
 
 To compare actual videos, install FFmpeg separately and supply the absolute path to its executable.
 
-The badge reports [134 automated tool tests](cw-master/references/benchmark.md) that passed before the v3.6.1 release. It makes no prediction about grades.
+The badge reports [134 automated tool tests](cw-master/references/benchmark.md) that passed before the v3.6.2 release. It makes no prediction about grades.
