@@ -2,7 +2,7 @@
 
 [![v3.9](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.9) [![193 tests passed](assets/tests.svg)](cw-master/references/benchmark.md)
 
-[简体中文](README.md) · **English** · [Quick start](#quick-start) · [Advanced prompts](#advanced-prompts) · [Manual installation](#manual-installation) · [Changelog](CHANGELOG.md)
+[简体中文](README.md) · **English** · [Manual installation](#manual-installation) · [Quick start](#quick-start) · [Advanced prompts](#advanced-prompts) · [Changelog](CHANGELOG.md)
 
 **Give CW Master the assignment brief and start with one prompt.** It picks up from your draft, works through instructor feedback and checks the finished files. You can leave the order of the steps to the agent.
 
@@ -17,6 +17,20 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 ```
 
 An identical installation is left untouched. If the agent finds local edits or multiple copies, it preserves them and reports the conflict. [Installation guide and checksum](INSTALL.md)
+
+### Manual installation
+
+1. [Download v3.9](https://github.com/Eason-Dai25/cw-master/releases/download/v3.9/cw-master-v3.9.zip) and unzip it. Find the `cw-master` folder that directly contains `SKILL.md`.
+2. Put that folder in your personal skills directory. When upgrading, back up the old copy outside the skills directory first. Preserve local edits and keep the two versions separate.
+3. Check the path below and start a new chat. Reload or restart the agent if the skill is missing.
+
+| Agent | Typical path |
+| --- | --- |
+| Codex | `~/.agents/skills/cw-master/SKILL.md` |
+| Claude Code | `~/.claude/skills/cw-master/SKILL.md` |
+| OpenCode | `~/.config/opencode/skills/cw-master/SKILL.md` |
+
+Here `~` means your home directory, or `%USERPROFILE%` on Windows. If you already use `~/.codex/skills/` or a custom location, keep that location and a single installation.
 
 ## Quick start
 
@@ -96,20 +110,6 @@ Document rules apply by default. Only your own instructions can change the scope
 Excluded items remain unassessed and incur no deduction. Scores cover only the criteria reviewed. [Changing the scope](cw-master/references/integrity.md#范围选择) does not change course rules. Grades are estimates. Check requirements for sharing, citation, collaboration and disclosure before submitting.
 
 **Do I need to pay or install Python?** You can download the package directly. Your agent or model provider may charge for use. Text review works without Python. Install dependencies only for the tools you use.
-
-## Manual installation
-
-1. [Download v3.9](https://github.com/Eason-Dai25/cw-master/releases/download/v3.9/cw-master-v3.9.zip) and unzip it. Find the `cw-master` folder that directly contains `SKILL.md`.
-2. Put that folder in your personal skills directory. When upgrading, back up the old copy outside the skills directory first. Preserve local edits and keep the two versions separate.
-3. Check the path below and start a new chat. Reload or restart the agent if the skill is missing.
-
-| Agent | Typical path |
-| --- | --- |
-| Codex | `~/.agents/skills/cw-master/SKILL.md` |
-| Claude Code | `~/.claude/skills/cw-master/SKILL.md` |
-| OpenCode | `~/.config/opencode/skills/cw-master/SKILL.md` |
-
-Here `~` means your home directory, or `%USERPROFILE%` on Windows. If you already use `~/.codex/skills/` or a custom location, keep that location and a single installation.
 
 ## Development and verification
 

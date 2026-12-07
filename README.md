@@ -2,7 +2,7 @@
 
 [![v3.9](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v3.9) [![193 tests passed](assets/tests.svg)](cw-master/references/benchmark.md)
 
-**简体中文** · [English](README.en.md) · [一句话开始](#一句话开始) · [进阶用法](#进阶用法) · [手动安装](#手动安装) · [更新记录](CHANGELOG.md)
+**简体中文** · [English](README.en.md) · [手动安装](#手动安装) · [一句话开始](#一句话开始) · [进阶用法](#进阶用法) · [更新记录](CHANGELOG.md)
 
 **把作业题目发给 CW Master，一句话就能开始。** 有草稿就接着改，有老师的反馈就逐条处理。完成后复核内容和提交文件，不用自己挑选每一步的指令。
 
@@ -17,6 +17,20 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 ```
 
 已是最新版且文件一致时会跳过。发现本地修改或多个副本时会保留原件。[安装指南与校验值](INSTALL.md)
+
+### 手动安装
+
+1. [下载 v3.9 安装包](https://github.com/Eason-Dai25/cw-master/releases/download/v3.9/cw-master-v3.9.zip)并解压。找到直接包含 `SKILL.md` 的 `cw-master` 文件夹。
+2. 将整个文件夹放入对应的个人技能目录。升级前先把旧版备份到技能目录之外，保留本地修改，避免新旧文件混放。
+3. 确认文件路径后新开对话。若找不到技能，重新加载或重启 Agent。
+
+| Agent | 常用安装路径 |
+| --- | --- |
+| Codex | `~/.agents/skills/cw-master/SKILL.md` |
+| Claude Code | `~/.claude/skills/cw-master/SKILL.md` |
+| OpenCode | `~/.config/opencode/skills/cw-master/SKILL.md` |
+
+`~` 代表用户主目录，Windows 上对应 `%USERPROFILE%`。若已使用 `~/.codex/skills/` 或其他自定义目录，请沿用原位置，只保留一份安装。
 
 ## 一句话开始
 
@@ -94,20 +108,6 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 排除项不扣分，也不算通过。只报告已评部分的分数。[范围选择](cw-master/references/integrity.md#范围选择)不会改变课程规定。估分仅供参考，分享和提交材料前请核对课程对引用、协作和披露的要求。
 
 **需要付费或安装 Python 吗？** 安装包可直接下载。Agent 或模型可能收费。只做文字审阅无需安装 Python，使用辅助工具时再按需安装依赖。
-
-## 手动安装
-
-1. [下载 v3.9 安装包](https://github.com/Eason-Dai25/cw-master/releases/download/v3.9/cw-master-v3.9.zip)并解压。找到直接包含 `SKILL.md` 的 `cw-master` 文件夹。
-2. 将整个文件夹放入对应的个人技能目录。升级前先把旧版备份到技能目录之外，保留本地修改，避免新旧文件混放。
-3. 确认文件路径后新开对话。若找不到技能，重新加载或重启 Agent。
-
-| Agent | 常用安装路径 |
-| --- | --- |
-| Codex | `~/.agents/skills/cw-master/SKILL.md` |
-| Claude Code | `~/.claude/skills/cw-master/SKILL.md` |
-| OpenCode | `~/.config/opencode/skills/cw-master/SKILL.md` |
-
-`~` 代表用户主目录，Windows 上对应 `%USERPROFILE%`。若已使用 `~/.codex/skills/` 或其他自定义目录，请沿用原位置，只保留一份安装。
 
 ## 开发与验证
 
