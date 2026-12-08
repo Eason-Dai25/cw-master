@@ -9,7 +9,7 @@ import sys
 sys.dont_write_bytecode = True
 from check_files import checked_path, collect, unique_object, verify_location
 from check_release import mapping, paths, require
-from readiness import scan_batch
+from readiness import methods, scan_batch
 
 
 def digest(obj):
@@ -28,7 +28,9 @@ def validate(plan):
     require(isinstance(checks, dict) and checks, "Supply named checks")
     graph, tracked = {}, set()
     for label, item in checks.items():
-        mapping(item, ("files", "needs", "test", "always"))
+        mapping(item, ("files", "needs", "test", "always", "requires"))
+        if "requires" in item:
+            methods(item["requires"])
         require(text(label) and label == label.strip() and text(item.get("test")),
                 "Name each check and its test")
         require(type(item.get("always", False)) is bool, "Invalid always flag")
@@ -44,8 +46,13 @@ def outcomes(obj, version, checks):
     mapping(obj, ("version", "checks"))
     require(obj.get("version") == version, "Results do not match this version")
     rows = mapping(obj.get("checks"), checks)
-    for row in rows.values():
-        mapping(row, ("status", "proof"))
+    for k, row in rows.items():
+        mapping(row, ("status", "proof", "observed"))
+        needed = set(checks[k].get("requires", []))
+        observed = methods(row["observed"]) if "observed" in row else set()
+        require(not observed or needed, "Declare evidence kinds before recording them")
+        if row.get("status") == "pass":
+            require(needed <= observed, "Missing evidence for " + k)
         require(row.get("status") in ("pass", "fail", "unknown"), "Invalid result")
         require(isinstance(row.get("proof", ""), str), "Invalid proof")
     return rows
@@ -118,7 +125,10 @@ def schedule(files, plan, prior=None, results=None, full=False):
         else:
             reuse[k] = previous[k]["proof"]
     required = list(rerun)
-    gate = dict(batch=scan_batch(nonce, versions, required), versions=versions.copy(), rerun=required)
+    kinds = {k: c["requires"] for k, c in checks.items() if "requires" in c}
+    gate = dict(batch=scan_batch(nonce, versions, required, kinds), versions=versions.copy(), rerun=required)
+    if kinds:
+        gate["requires"] = kinds
     return dict(status="review" if rerun else "candidates_only", version=version, versions=versions,
                 gate=gate,
                 changes=changes, missing=missing, unmapped=extra, empty=empty,

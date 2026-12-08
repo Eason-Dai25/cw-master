@@ -27,14 +27,30 @@ def fingerprint(value):
     return value.lower()
 
 
-def scan_batch(nonce, versions, rerun):
+METHODS = frozenset(("archive", "inspect", "recompute", "run", "control",
+                     "frames", "asr", "listen", "author"))
+
+
+def methods(values):
+    """Evidence kinds are independent. A reconstruction cannot stand in for a run."""
+    if (not isinstance(values, list) or not values
+            or not all(isinstance(v, str) and v in METHODS for v in values)
+            or len(set(values)) != len(values)):
+        raise ValueError("expected distinct evidence kinds")
+    return set(values)
+
+
+def scan_batch(nonce, versions, rerun, requires=None):
     """Bind the scan ID to its exact recheck list. Detect mix-ups, not forgery."""
-    raw = json.dumps([nonce, versions, rerun], sort_keys=True, separators=(",", ":"))
+    fields = [nonce, versions, rerun]
+    if requires:
+        fields.append(requires)
+    raw = json.dumps(fields, sort_keys=True, separators=(",", ":"))
     return nonce + hashlib.sha256(raw.encode()).hexdigest()[:32]
 
 
 def unpack_gate(gate):
-    if not isinstance(gate, dict) or set(gate) != {"batch", "versions", "rerun"}:
+    if not isinstance(gate, dict) or set(gate) - {"requires"} != {"batch", "versions", "rerun"}:
         raise ValueError("supply the unmodified scan gate")
     batch = fingerprint(gate["batch"])
     versions, rerun = gate["versions"], gate["rerun"]
@@ -42,7 +58,12 @@ def unpack_gate(gate):
             or not isinstance(rerun, list) or not all(map(label, rerun))
             or len(rerun) != len(set(rerun)) or (versions and set(rerun) - versions.keys())):
         raise ValueError("invalid gate versions or rerun list")
-    if batch != scan_batch(batch[:32], versions, rerun):
+    requires = gate.get("requires", {})
+    if not isinstance(requires, dict) or requires.keys() - (versions.keys() | set(rerun)):
+        raise ValueError("unknown evidence requirement")
+    for kinds in requires.values():
+        methods(kinds)
+    if batch != scan_batch(batch[:32], versions, rerun, requires):
         raise ValueError("scan gate has changed")
     return batch, {k: fingerprint(v) for k, v in versions.items()}, set(rerun)
 
@@ -86,16 +107,19 @@ def summarize(data, *, bound=False, fresh=False, formal=False):
     formal = formal or "review" in data
     fresh = formal or fresh or "gate" in data or any(
         isinstance(row, dict) and "batch" in row for row in checks.values())
-    batch, rerun = None, set()
+    batch, rerun, requires = None, set(), {}
     if "gate" in data:
         batch, current, rerun = unpack_gate(data["gate"])
+        requires = data["gate"].get("requires", {})
+        if requires.keys() - set(required):
+            raise ValueError("evidence requirement omitted from checklist")
         if any(current.get(k) != v for k, v in versions.items()):
             raise ValueError("versions disagree with the scan gate")
         versions = current
     bound = fresh or bound or "versions" in data or any(
         isinstance(row, dict) and "version" in row for row in checks.values())
     status, depth = Counter(), Counter()
-    fix, pending, issues = {}, {}, {}
+    fix, pending, issues, gaps = {}, {}, {}, {}
     for item in required:
         if item not in checks:
             status["unknown"] += 1
@@ -104,8 +128,11 @@ def summarize(data, *, bound=False, fresh=False, formal=False):
             continue
         row = checks[item]
         keys = {"state", "depth", "basis"}
-        if not isinstance(row, dict) or set(row) - {"version", "batch"} not in (keys, keys | {"cause"}):
+        if not isinstance(row, dict) or set(row) - {"version", "batch", "observed"} not in (keys, keys | {"cause"}):
             raise ValueError("invalid row fields")
+        observed = methods(row["observed"]) if "observed" in row else set()
+        if observed and item not in requires:
+            raise ValueError("declare evidence kinds in the scan plan first")
         state, level = row["state"], row["depth"]
         if state not in ("met", "partial", "missing", "conflict", "unknown"):
             raise ValueError("invalid state")
@@ -134,6 +161,12 @@ def summarize(data, *, bound=False, fresh=False, formal=False):
                 depth["none"] += 1
                 pending[("binding", item)] = [item]
                 continue
+        if passed and item in requires and (lacking := set(requires[item]) - observed):
+            gaps[item] = sorted(lacking)
+            status["unknown"] += 1
+            depth["none"] += 1
+            pending[("evidence", item)] = [item]
+            continue
         status[state] += 1
         depth[level] += 1
         if passed:
@@ -147,7 +180,8 @@ def summarize(data, *, bound=False, fresh=False, formal=False):
     scope = scope_issues(data.get("review", {}), required, set(versions) | rerun) if formal else []
     incomplete = not complete or not required or bool(pending) or bool(scope)
     decision = "revise" if fix else ("incomplete" if incomplete else "ready")
-    return {**({"binding_issues": issues} if bound else {}),
+    return {**({"evidence_gaps": gaps} if requires else {}),
+            **({"binding_issues": issues} if bound else {}),
             **({"scope_issues": scope} if formal else {}),
             "decision": decision, "incomplete": incomplete, "required": len(required),
             "states": dict(status), "depths": dict(depth), "fix": groups_of(fix),
