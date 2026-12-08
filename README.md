@@ -1,6 +1,6 @@
 ![CW Master](assets/header.svg)
 
-[![v4.0.1](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v4.0.1) [![262 tests passed](assets/tests.svg)](cw-master/references/benchmark.md)
+[![v4.0.2](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v4.0.2) [![293 tests passed](assets/tests.svg)](cw-master/references/benchmark.md)
 
 **简体中文** · [English](README.en.md) · [手动安装](#手动安装) · [一句话开始](#一句话开始) · [进阶用法](#进阶用法) · [更新记录](CHANGELOG.md)
 
@@ -20,7 +20,7 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 
 ### 手动安装
 
-1. [下载 v4.0.1 安装包](https://github.com/Eason-Dai25/cw-master/releases/download/v4.0.1/cw-master-v4.0.1.zip)并解压。找到直接包含 `SKILL.md` 的 `cw-master` 文件夹。
+1. [下载 v4.0.2 安装包](https://github.com/Eason-Dai25/cw-master/releases/download/v4.0.2/cw-master-v4.0.2.zip)并解压。找到直接包含 `SKILL.md` 的 `cw-master` 文件夹。
 2. 将整个文件夹放入对应的个人技能目录。升级前先把旧版备份到技能目录之外，保留本地修改，避免新旧文件混放。
 3. 确认文件路径后新开对话。若找不到技能，重新加载或重启 Agent。
 
@@ -44,13 +44,13 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 
 - **还没动笔**，先[分清题目、课件和模板](cw-master/references/materials.md)，再按要求写初稿。遇到两份不同的终稿，会核对内容和版本。
 - **已有草稿**，先[逐项核对评分点和证据](cw-master/references/coverage.md)，优先补缺口。修改副本后，复查原来得分的依据有没有丢失。
-- **准备交作业**，按题面[核对必交文件](cw-master/references/submission-check.md)，复算或追溯关键数字，核对报告、程序和截图。另用[文字自检](cw-master/references/preflight.md)查占位符、断引用和部分数值矛盾。
+- **准备交作业**，按题面[核对必交文件](cw-master/references/submission-check.md)，复算或追溯关键数字，核对报告、程序和截图。可按指定标题[查找可能空着的必答题](cw-master/references/preflight.md)，再回原页核实。
 
 缺少数据或个人经历时，先完成能做的部分，再告诉你需要补什么。运行程序需要授权，提交演练不会上传文件。[查看完整流程](cw-master/references/workflow.md)
 
 只改一句时，默认只处理这一句。想沿用自己的文风，可以附上本人样稿并明确允许参考。
 
-如果只检查了文件格式，助手会说明内容和必交项还没核实。缺少原始数据时，会区分“数字有矛盾”和“已复算出正确值”。
+助手会分开说明哪些数字已复算、哪些程序实际跑过、哪些只看到了旧记录。录屏和提交代码不一致时，可以[定位到具体代码行](cw-master/references/source-proof.md)。
 
 只想检查时说“**只检查这份 CW 能不能交，不改文件，不运行程序。**”
 
@@ -119,7 +119,7 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 
 [![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
 
-v4.0.1 发布前通过了 [262 项自动化工具测试](cw-master/references/benchmark.md)。要复现测试，请下载[完整仓库源码](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v4.0.1.zip)，在仓库根目录用 Python 3.10 或更高版本运行。建议使用独立虚拟环境。
+v4.0.2 发布前通过了 [293 项自动化工具测试](cw-master/references/benchmark.md)。要复现测试，请下载[完整仓库源码](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v4.0.2.zip)，在仓库根目录用 Python 3.10 或更高版本运行。建议使用独立虚拟环境。
 
 ```sh
 python -m pip install python-docx pypdf openpyxl Pillow
@@ -128,7 +128,7 @@ python -B examples/canteen/check.py
 ```
 
 - [版本核对](cw-master/references/readiness.md)与[增量复查](cw-master/references/incremental.md)会检查旧证据是否仍适用。正式汇总用 `readiness.py --formal` 核对题面依据、内容、交付要求和本轮批次。即使文件没变，要求重查的项目也要提供本轮证据。
-- [项目测试](cw-master/references/project-tests.md)支持为单文件 Python 命令行程序生成测试脚本。多文件工程需适配实际入口。临时目录无法阻止联网或写入外部文件，运行前应检查副作用。
+- [故障测试](cw-master/references/fault-testing.md)可按需覆盖无效导出、超长输入、分组填补、重启后参考数据变化和写入后的重试。工具生成用例，实际运行需另行授权。\n- [项目测试](cw-master/references/project-tests.md)支持为单文件 Python 命令行程序生成测试脚本。多文件工程需适配实际入口。临时目录无法阻止联网或写入外部文件，运行前应检查副作用。
 - [截图比对](cw-master/references/code-shot.md)需先读图或转录。验证程序运行情况还需要输入和日志。比对视频时另装 FFmpeg，并指定其可执行文件的绝对路径。
 
 [技能入口](cw-master/SKILL.md) · [更新记录](CHANGELOG.md) · [最新正式版](https://github.com/Eason-Dai25/cw-master/releases/latest)

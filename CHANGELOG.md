@@ -2,6 +2,12 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## [v4.0.2](https://github.com/Eason-Dai25/cw-master/releases/tag/v4.0.2) · 2026-12-08
+
+按指定标题提示可能漏答的章节。复查计划可以指定需要的证据，分开记录复算、实跑、历史材料和音视频核验。可逐字节核对 ZIP 内的源码与实测副本，并标出画面摘录中只与旧版一致的行。新增无效导出、极端输入、长列表和分组填补测试，强化重启与提交后故障检查。
+
+Check specified headings for missing text. Tie a review to the evidence it needs, distinguishing recalculation, execution, older records and media checks. Compare an archived source file with a tested copy and locate lines matching only a previous version. New probes cover invalid exports, extreme values, long lists and grouped imputation, with additional restart and recovery checks.
+
 ## [v4.0.1](https://github.com/Eason-Dai25/cw-master/releases/tag/v4.0.1) · 2026-12-08
 
 正式检查按题面独立核对必交项，分开报告作答内容、文件结构和未核事项。文字自检可提示同一表号下部分指标的数值矛盾。影响结论的数字仍需回到原始数据或实际输出核实。

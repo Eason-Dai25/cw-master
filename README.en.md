@@ -1,6 +1,6 @@
 ![CW Master](assets/header.svg)
 
-[![v4.0.1](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v4.0.1) [![262 tests passed](assets/tests.svg)](cw-master/references/benchmark.md)
+[![v4.0.2](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v4.0.2) [![293 tests passed](assets/tests.svg)](cw-master/references/benchmark.md)
 
 [简体中文](README.md) · **English** · [Manual installation](#manual-installation) · [Quick start](#quick-start) · [Advanced prompts](#advanced-prompts) · [Changelog](CHANGELOG.md)
 
@@ -20,7 +20,7 @@ An identical installation is left untouched. If the agent finds local edits or m
 
 ### Manual installation
 
-1. [Download v4.0.1](https://github.com/Eason-Dai25/cw-master/releases/download/v4.0.1/cw-master-v4.0.1.zip) and unzip it. Find the `cw-master` folder that directly contains `SKILL.md`.
+1. [Download v4.0.2](https://github.com/Eason-Dai25/cw-master/releases/download/v4.0.2/cw-master-v4.0.2.zip) and unzip it. Find the `cw-master` folder that directly contains `SKILL.md`.
 2. Put that folder in your personal skills directory. When upgrading, back up the old copy outside the skills directory first. Preserve local edits and keep the two versions separate.
 3. Check the path below and start a new chat. Reload or restart the agent if the skill is missing.
 
@@ -44,13 +44,13 @@ Include any rubric, lecture notes, data, template, draft or instructor feedback 
 
 - **Starting from scratch?** CW Master [sorts the brief, notes and templates](cw-master/references/materials.md) and drafts in the required format. It checks conflicting versions before choosing a draft.
 - **Already have a draft?** It [matches evidence to each criterion](cw-master/references/coverage.md), revises a copy in priority order and checks whether supporting evidence was lost.
-- **Getting ready to submit?** It [checks deliverables against the brief](cw-master/references/submission-check.md), traces key figures to their sources and checks code and screenshots. The [text scan](cw-master/references/preflight.md) flags placeholders, broken references and some conflicting values.
+- **Getting ready to submit?** It [checks deliverables against the brief](cw-master/references/submission-check.md), traces key figures to their sources and checks code and screenshots. A [targeted text scan](cw-master/references/preflight.md) can flag required headings with no readable answer for visual review.
 
 If data or personal experience is missing, it completes the parts it can and tells you what to supply. Running code requires authorization. A submission rehearsal never uploads files. [See the full workflow](cw-master/references/workflow.md)
 
 A one-sentence edit stays local. To match your writing style, attach a sample of your own work and ask the agent to use it as a style reference.
 
-A format check leaves content and completeness unverified. If underlying data is missing, the review distinguishes a discrepancy from a verified correction.
+The review separates recalculated figures, actual runs and historical records. If a recording shows earlier code, you can [check specific lines against the submission](cw-master/references/source-proof.md).
 
 For a read-only review, say “**Check whether this assignment is ready to submit. Do not edit files or run code.**”
 
@@ -121,7 +121,7 @@ Excluded items remain unassessed and incur no deduction. Scores cover only the c
 
 [![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
 
-The v4.0.1 package passed [262 automated tool tests](cw-master/references/benchmark.md). To repeat them, download the [repository source](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v4.0.1.zip). Run these commands from its root with Python 3.10 or later, preferably in a virtual environment.
+The v4.0.2 package passed [293 automated tool tests](cw-master/references/benchmark.md). To repeat them, download the [repository source](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v4.0.2.zip). Run these commands from its root with Python 3.10 or later, preferably in a virtual environment.
 
 ```sh
 python -m pip install python-docx pypdf openpyxl Pillow
@@ -130,7 +130,7 @@ python -B examples/canteen/check.py
 ```
 
 - [Version checks](cw-master/references/readiness.md) and [selective rechecks](cw-master/references/incremental.md) flag stale evidence. Use `readiness.py --formal` to check the source of requirements, coverage of content and deliverables, and evidence from the current review. Mandatory rechecks need evidence from the current review even when files are unchanged.
-- [Project tests](cw-master/references/project-tests.md) can generate a test driver for a single Python command-line program. Adapt the driver for multi-file projects. Check for side effects first. A temporary directory cannot prevent network access or writes elsewhere.
+- [Fault tests](cw-master/references/fault-testing.md) cover invalid exports, long inputs, grouped imputation, reference changes across restarts and retries after a write. The planner only generates cases. Running them requires authorization.\n- [Project tests](cw-master/references/project-tests.md) can generate a test driver for a single Python command-line program. Adapt the driver for multi-file projects. Check for side effects first. A temporary directory cannot prevent network access or writes elsewhere.
 - [Screenshot comparisons](cw-master/references/code-shot.md) require reading or transcribing the image first. Check inputs and logs to verify execution. For video comparisons, install FFmpeg and provide the absolute path to its executable.
 
 [Skill instructions](cw-master/SKILL.md) · [Changelog](CHANGELOG.md) · [Latest release](https://github.com/Eason-Dai25/cw-master/releases/latest)
