@@ -1,6 +1,6 @@
 ![CW Master](assets/header.svg)
 
-[![v4.0.2](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v4.0.2) [![293 tests passed](assets/tests.svg)](cw-master/references/benchmark.md)
+[![v4.0.3](assets/release.svg)](https://github.com/Eason-Dai25/cw-master/releases/tag/v4.0.3) [![315 tests passed](assets/tests.svg)](cw-master/references/benchmark.md)
 
 **简体中文** · [English](README.en.md) · [手动安装](#手动安装) · [一句话开始](#一句话开始) · [进阶用法](#进阶用法) · [更新记录](CHANGELOG.md)
 
@@ -20,7 +20,7 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 
 ### 手动安装
 
-1. [下载 v4.0.2 安装包](https://github.com/Eason-Dai25/cw-master/releases/download/v4.0.2/cw-master-v4.0.2.zip)并解压。找到直接包含 `SKILL.md` 的 `cw-master` 文件夹。
+1. [下载 v4.0.3 安装包](https://github.com/Eason-Dai25/cw-master/releases/download/v4.0.3/cw-master-v4.0.3.zip)并解压。找到直接包含 `SKILL.md` 的 `cw-master` 文件夹。
 2. 将整个文件夹放入对应的个人技能目录。升级前先把旧版备份到技能目录之外，保留本地修改，避免新旧文件混放。
 3. 确认文件路径后新开对话。若找不到技能，重新加载或重启 Agent。
 
@@ -65,6 +65,8 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 | [撰写 CW](cw-master/references/writing.md) | 根据题目、评分表和所附材料，从零写出完整初稿。按要求组织各节，标出需要我补充的资料。 |
 | [安排修改顺序](cw-master/references/priorities.md) | 请按优先级从高到低列出修改项，结合评分标准说明排序理由，先改最重要的部分。 |
 | [修改报告](cw-master/references/writing.md) | 在副本里精简第 3 节。保留英文语气、关键数字、引用和结论成立的条件。 |
+| [核对论证与引用](cw-master/references/evidence.md) | 对照评分表修改英文讨论，控制在 250 词内。逐条核对引文，指出哪些结论超出了原文范围。 |
+| [复算正文数字](cw-master/references/results.md) | 检查成功率、百分比与百分点。若要同时满足几个条件，现有数字能证明达到门槛吗？ |
 | [测试程序](cw-master/references/project-tests.md) | 先检查运行风险，再在隔离副本中测试边界输入。逐项核对结果和报告截图。 |
 | [独立复评](cw-master/references/independent-review.md) | 按同一份评分表重新评阅修改稿，再对照原稿，指出已解决的问题和退步的地方。 |
 | [提交演练](cw-master/references/rehearsal.md) | 对照已测目录和最终 ZIP，检查文档能否打开、代码是不是实测版本。不要运行或上传。 |
@@ -119,7 +121,7 @@ https://raw.githubusercontent.com/Eason-Dai25/cw-master/main/INSTALL.md
 
 [![Python 3.10+](assets/python.svg)](cw-master/evals/run_tests.py)
 
-v4.0.2 发布前通过了 [293 项自动化工具测试](cw-master/references/benchmark.md)。要复现测试，请下载[完整仓库源码](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v4.0.2.zip)，在仓库根目录用 Python 3.10 或更高版本运行。建议使用独立虚拟环境。
+v4.0.3 发布前通过了 [315 项自动化工具测试](cw-master/references/benchmark.md)。要复现测试，请下载[完整仓库源码](https://github.com/Eason-Dai25/cw-master/archive/refs/tags/v4.0.3.zip)，在仓库根目录用 Python 3.10 或更高版本运行。建议使用独立虚拟环境。
 
 ```sh
 python -m pip install python-docx pypdf openpyxl Pillow
@@ -127,8 +129,10 @@ python -B cw-master/evals/run_tests.py
 python -B examples/canteen/check.py
 ```
 
+- [文字自检](cw-master/references/preflight.md)只能复算部分明确的短句。引用工具核对已填写的记录，来源是否真实、原文能否支撑结论仍要回到原文核实。
 - [版本核对](cw-master/references/readiness.md)与[增量复查](cw-master/references/incremental.md)会检查旧证据是否仍适用。正式汇总用 `readiness.py --formal` 核对题面依据、内容、交付要求和本轮批次。即使文件没变，要求重查的项目也要提供本轮证据。
-- [故障测试](cw-master/references/fault-testing.md)可按需覆盖无效导出、超长输入、分组填补、重启后参考数据变化和写入后的重试。工具生成用例，实际运行需另行授权。\n- [项目测试](cw-master/references/project-tests.md)支持为单文件 Python 命令行程序生成测试脚本。多文件工程需适配实际入口。临时目录无法阻止联网或写入外部文件，运行前应检查副作用。
+- [故障测试](cw-master/references/fault-testing.md)可按需覆盖无效导出、超长输入、分组填补、重启后参考数据变化和写入后的重试。工具生成用例，实际运行需另行授权。
+- [项目测试](cw-master/references/project-tests.md)支持为单文件 Python 命令行程序生成测试脚本。多文件工程需适配实际入口。临时目录无法阻止联网或写入外部文件，运行前应检查副作用。
 - [截图比对](cw-master/references/code-shot.md)需先读图或转录。验证程序运行情况还需要输入和日志。比对视频时另装 FFmpeg，并指定其可执行文件的绝对路径。
 
 [技能入口](cw-master/SKILL.md) · [更新记录](CHANGELOG.md) · [最新正式版](https://github.com/Eason-Dai25/cw-master/releases/latest)

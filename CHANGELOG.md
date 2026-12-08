@@ -2,6 +2,12 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## [v4.0.3](https://github.com/Eason-Dai25/cw-master/releases/tag/v4.0.3) · 2026-12-08
+
+让英文改稿紧扣评分要求和证据。逐条核对文献能支持哪项主张，提示改稿后失效的引文和只能看到摘要的来源。文字自检能复算部分中英文成功率、变化幅度和门槛判断。多个条件须同时成立时，可用配对记录核算共同达标次数，只有各项汇总时保留范围。
+
+Revise academic prose against the rubric and the available evidence. Check citation records for stale claims and limited access to sources. Recalculate common statements about rates, percentage changes and thresholds in English and Chinese. For joint conditions, use paired counts when available and report bounds when only marginal totals are known.
+
 ## [v4.0.2](https://github.com/Eason-Dai25/cw-master/releases/tag/v4.0.2) · 2026-12-08
 
 按指定标题提示可能漏答的章节。复查计划可以指定需要的证据，分开记录复算、实跑、历史材料和音视频核验。可逐字节核对 ZIP 内的源码与实测副本，并标出画面摘录中只与旧版一致的行。新增无效导出、极端输入、长列表和分组填补测试，强化重启与提交后故障检查。
