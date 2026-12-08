@@ -17,6 +17,7 @@ from zipfile import ZipFile
 sys.dont_write_bytecode = True
 from check_files import checked_path
 from check_submission import MAX_ENTRIES, tags
+from semantic_math import Arithmetic
 
 
 PLACEHOLDER = re.compile(
@@ -59,8 +60,10 @@ class Claims:
     def __init__(self):
         self.first = {}
         self.pairs = 0
+        self.math = Arithmetic()
 
     def observe(self, text, where, flag):
+        self.math.observe(text, where, flag)
         if CONTEXT.match(text.lstrip()):
             self.first.clear()
             return
@@ -356,7 +359,7 @@ def scan(index, value, titles=()):
     except Exception:
         return dict(index=index, status="error", issue="input_or_parser_error")
     return dict(index=index, status="review" if hits else "no_flags", findings=hits,
-                numeric_pairs_checked=claims.pairs)
+                numeric_pairs_checked=claims.pairs, arithmetic=claims.math.summary())
 
 
 def main():
